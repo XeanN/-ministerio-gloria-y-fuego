@@ -28,6 +28,18 @@ type SiteConfig = {
   schedule: ScheduleItem[];
   /** Ruta en /public de la imagen QR de Yape/Plin — PENDIENTE */
   donationQrImage: string | null;
+  /** Cuentas y medios de colaboración opcionales — PENDIENTES hasta confirmación oficial */
+  donationAccounts: {
+    yapeNumber: string | null;
+    plinNumber: string | null;
+    holderName: string | null;
+    bcpAccount: string | null;
+    bcpCci: string | null;
+    interbankAccount: string | null;
+    interbankCci: string | null;
+    paypalUrl: string | null;
+    internationalCardUrl: string | null;
+  };
 };
 
 export const siteConfig: SiteConfig = {
@@ -35,7 +47,7 @@ export const siteConfig: SiteConfig = {
   shortName: "Gloria y Fuego",
   description:
     "Casa de oración en Lima, Perú. Transmisiones en vivo, enseñanzas bíblicas y peticiones de oración. La oración es gratuita y la comunidad es para todos.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://ministerio-gloria-y-fuego.angel-xp-pb.workers.dev",
   locale: "es_PE",
   city: "Lima, Perú",
   address: "Av. Samuel Alcázar 348, Rímac 15093, Lima, Perú",
@@ -48,6 +60,17 @@ export const siteConfig: SiteConfig = {
   whatsappNumber: "51946131892",
   schedule: [{ day: "Domingos", time: "9:00 a. m. – 1:00 p. m.", label: "En vivo por Facebook" }],
   donationQrImage: null,
+  donationAccounts: {
+    yapeNumber: null,
+    plinNumber: null,
+    holderName: null,
+    bcpAccount: null,
+    bcpCci: null,
+    interbankAccount: null,
+    interbankCci: null,
+    paypalUrl: null,
+    internationalCardUrl: null,
+  },
 };
 
 export const mainNav = [
@@ -56,7 +79,7 @@ export const mainNav = [
   { href: "/ensenanzas", label: "Enseñanzas" },
   { href: "/predicas", label: "Prédicas" },
   { href: "/recursos", label: "Recursos" },
-  { href: "/recursos/biblia", label: "Biblia" },
+  { href: "/biblia", label: "Biblia" },
   { href: "/actividades", label: "Actividades" },
   { href: "/juegos", label: "Juegos" },
   { href: "/comunidad", label: "Comunidad" },
@@ -64,6 +87,51 @@ export const mainNav = [
   { href: "/colabora", label: "Colabora" },
   { href: "/contacto", label: "Contacto" },
   { href: "/nosotros", label: "Nosotros" },
+] as const;
+
+export type HeaderNavItem =
+  | { kind: "link"; href: string; label: string }
+  | {
+      kind: "dropdown";
+      id: string;
+      label: string;
+      items: readonly { href: string; label: string; description: string }[];
+    };
+
+export const headerNav: readonly HeaderNavItem[] = [
+  { kind: "link", href: "/", label: "Inicio" },
+  { kind: "link", href: "/nosotros", label: "Nosotros" },
+  {
+    kind: "dropdown",
+    id: "contenido",
+    label: "Contenido",
+    items: [
+      { href: "/en-vivo", label: "En Vivo", description: "Transmisión dominical y horarios" },
+      { href: "/predicas", label: "Prédicas", description: "Mensajes en video para volver a ver" },
+      { href: "/ensenanzas", label: "Enseñanzas", description: "Artículos y devocionales bíblicos" },
+    ],
+  },
+  {
+    kind: "dropdown",
+    id: "recursos",
+    label: "Recursos",
+    items: [
+      { href: "/biblia", label: "Biblia RVR1960", description: "Lector limpio por libro y capítulo" },
+      { href: "/juegos", label: "Juegos Bíblicos", description: "Trivias y dinámicas para aprender" },
+      { href: "/recursos", label: "Materiales", description: "Guías y documentos descargables" },
+    ],
+  },
+  {
+    kind: "dropdown",
+    id: "comunidad",
+    label: "Comunidad",
+    items: [
+      { href: "/comunidad", label: "Comunidad", description: "Historias y vida de iglesia" },
+      { href: "/actividades", label: "Actividades", description: "Próximos encuentros y reuniones" },
+      { href: "/contacto", label: "Contacto", description: "Dirección en Rímac y WhatsApp" },
+    ],
+  },
+  { kind: "link", href: "/colabora", label: "Colabora" },
 ] as const;
 
 export function whatsappLink(message?: string): string | null {

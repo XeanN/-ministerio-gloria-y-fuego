@@ -1,6 +1,31 @@
-import { ContentList } from "@/components/content/content-list";
+import { SermonsArchive, type SermonListItem } from "@/components/sermons/SermonsArchive";
 import { getPublishedSermons } from "@/lib/content/public-data";
+import { getPublicSettings } from "@/lib/content/settings";
+import { normalizeVideoEmbedUrl } from "@/lib/content/video";
+import { pageMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Prédicas", description: "Archivo de prédicas y mensajes del Ministerio Gloria y Fuego." };
-export default async function SermonsPage() { const items = await getPublishedSermons(); return <ContentList title="Prédicas" intro="Mensajes y transmisiones anteriores publicados por el ministerio." items={items.map((item) => ({ title: item.title, slug: item.slug, description: item.description || item.speaker }))} basePath="/predicas" />; }
+export const metadata = pageMetadata({
+  title: "Prédicas",
+  description: "Archivo audiovisual de prédicas y mensajes bíblicos del Ministerio Gloria y Fuego.",
+  path: "/predicas",
+});
+
+export default async function SermonsPage() {
+  const [items, settings] = await Promise.all([getPublishedSermons(), getPublicSettings()]);
+
+  const serialized: SermonListItem[] = items.map((item) => ({
+    id: item.id,
+    title: item.title,
+    slug: item.slug,
+    description: item.description,
+    speaker: item.speaker,
+    scripture: item.scripture,
+    publishedAt: item.publishedAt ? item.publishedAt.toISOString() : null,
+    videoUrl: item.videoUrl,
+    embedUrl: normalizeVideoEmbedUrl(item.videoUrl),
+  }));
+
+  return <SermonsArchive sermons={serialized} facebookUrl={settings.facebookUrl ?? siteConfig.facebookUrl} />;
+}

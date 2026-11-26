@@ -1,6 +1,24 @@
-import { ContentList } from "@/components/content/content-list";
+import { TeachingsPath, type TeachingPostItem } from "@/components/teachings/TeachingsPath";
 import { getPublishedPosts } from "@/lib/content/public-data";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Enseñanzas", description: "Reflexiones y enseñanzas del Ministerio Gloria y Fuego." };
-export default async function TeachingsPage() { const items = await getPublishedPosts(); return <ContentList title="Enseñanzas" intro="Reflexiones y materiales preparados por el equipo del ministerio." items={items.map((item) => ({ ...item, description: item.excerpt }))} basePath="/ensenanzas" />; }
+export const metadata = pageMetadata({
+  title: "Enseñanzas",
+  description: "Estudios bíblicos y series formativas por enfoque espiritual del Ministerio Gloria y Fuego.",
+  path: "/ensenanzas",
+});
+
+export default async function TeachingsPage() {
+  const items = await getPublishedPosts();
+  const serialized: TeachingPostItem[] = items.map((item) => ({
+    id: item.id,
+    title: item.title,
+    slug: item.slug,
+    excerpt: item.excerpt,
+    body: item.body,
+    publishedAt: item.publishedAt ? item.publishedAt.toISOString() : null,
+  }));
+
+  return <TeachingsPath posts={serialized} />;
+}
