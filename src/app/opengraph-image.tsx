@@ -17,11 +17,12 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: 80,
-          background: "radial-gradient(ellipse at 50% 120%, #456F64 0%, #18343B 68%)",
-          color: "#F7F5EF",
+          background:
+            "radial-gradient(ellipse at 80% 20%, rgba(200, 138, 54, 0.24) 0%, transparent 48%), radial-gradient(ellipse at 25% 110%, #4A6B5D 0%, #1B365D 68%)",
+          color: "#FAF8F5",
         }}
       >
-        <div style={{ fontSize: 28, letterSpacing: 8, color: "#C6A66B", textTransform: "uppercase" }}>
+        <div style={{ fontSize: 28, letterSpacing: 8, color: "#C88A36", textTransform: "uppercase" }}>
           Casa de oración · Lima, Perú
         </div>
         <div style={{ fontSize: 88, fontWeight: 700, marginTop: 24 }}>Ministerio Gloria y Fuego</div>

@@ -23,7 +23,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-white font-semibold text-sm transition-colors"
+        className="inline-flex min-h-11 items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-[#FAF8F5] transition-colors hover:opacity-95"
         style={{ background: "#1B365D" }}
       >
         ← Volver al inicio

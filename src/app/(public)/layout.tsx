@@ -10,7 +10,7 @@ export default function PublicLayout({
     <>
       <a
         href="#contenido"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-calm-dark focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-[#1B365D] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-[#FAF8F5] focus:shadow-[0_10px_30px_-10px_rgba(27,54,93,0.4)]"
       >
         Saltar al contenido
       </a>

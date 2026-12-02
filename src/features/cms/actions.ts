@@ -133,7 +133,7 @@ export async function updateGameStatus(formData: FormData) {
   revalidatePath("/juegos"); revalidatePath("/admin/juegos");
 }
 
-type ManagedContent = "content" | "sermons" | "resources" | "events" | "streams";
+export type ManagedContent = "content" | "sermons" | "resources" | "events" | "streams";
 export async function updateContentStatus(module: ManagedContent, formData: FormData) {
   const definition = definitions[module];
   const actor = await requirePermission(definition.permission);
@@ -205,4 +205,70 @@ export async function updateTestimonialStatus(formData: FormData) {
   await getDb().update(testimonials).set({ status: status.data }).where(eq(testimonials.id, id.data));
   await getDb().insert(auditLogs).values({ id: crypto.randomUUID(), actorId: actor.user.id, action: `status_${status.data}`, entity: "testimonial", entityId: id.data });
   revalidatePath("/comunidad"); revalidatePath("/admin/testimonios");
+}
+
+const updateContentSchema = z.object({
+  id: z.string().uuid(),
+  title: z.string().trim().min(2).max(180),
+  slug: z.string().trim().min(2).max(180).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).optional(),
+  description: z.string().trim().max(5000).optional(),
+  body: z.string().trim().max(50000).optional(),
+  location: z.string().trim().max(240).optional(),
+  url: z.string().url().refine((v) => v.startsWith("https://"), "Debe usar HTTPS").optional().or(z.literal("")),
+  status: z.enum(["draft", "published"]),
+  speaker: z.string().trim().max(120).optional(),
+  scripture: z.string().trim().max(240).optional(),
+  startsAt: z.string().optional(),
+  endsAt: z.string().optional(),
+  coverUrl: z.string().url().optional().or(z.literal("")),
+  categoryId: z.string().uuid().optional().or(z.literal("")),
+});
+
+export async function updateContent(module: ManagedContent, formData: FormData) {
+  const definition = definitions[module];
+  const actor = await requirePermission(definition.permission);
+  const parsed = updateContentSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) throw new Error("Revisa los campos del formulario.");
+  const v = parsed.data;
+  const db = getDb();
+  const publishedAt = v.status === "published" ? new Date() : null;
+
+  if (module === "content") {
+    await db.update(posts).set({ title: v.title, ...(v.slug ? { slug: v.slug } : {}), excerpt: v.description || null, body: v.body ?? "", status: v.status, publishedAt, coverUrl: v.coverUrl || null, categoryId: v.categoryId || null, updatedAt: new Date() }).where(eq(posts.id, v.id));
+  } else if (module === "sermons") {
+    if (v.url && !isAllowedVideoUrl(v.url)) throw new Error("Usa un enlace válido de YouTube o Facebook.");
+    await db.update(sermons).set({ title: v.title, ...(v.slug ? { slug: v.slug } : {}), description: v.description || null, speaker: v.speaker || null, ...(v.url ? { videoUrl: v.url } : {}), scripture: v.scripture || null, status: v.status, publishedAt, updatedAt: new Date() }).where(eq(sermons.id, v.id));
+  } else if (module === "resources") {
+    await db.update(resources).set({ title: v.title, ...(v.slug ? { slug: v.slug } : {}), description: v.description || null, ...(v.url ? { fileUrl: v.url } : {}), status: v.status, updatedAt: new Date() }).where(eq(resources.id, v.id));
+  } else if (module === "events") {
+    const startsAt = v.startsAt && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v.startsAt) ? new Date(`${v.startsAt}:00-05:00`) : undefined;
+    const endsAt = v.endsAt && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v.endsAt) ? new Date(`${v.endsAt}:00-05:00`) : null;
+    await db.update(events).set({ title: v.title, ...(v.slug ? { slug: v.slug } : {}), description: v.description || null, location: v.location || null, ...(startsAt ? { startsAt } : {}), endsAt, status: v.status, updatedAt: new Date() }).where(eq(events.id, v.id));
+  } else if (module === "streams") {
+    if (v.url && !isAllowedVideoUrl(v.url)) throw new Error("Usa un enlace HTTPS válido de YouTube o Facebook.");
+    await db.update(liveStreams).set({ title: v.title, ...(v.url ? { url: v.url, platform: new URL(v.url).hostname } : {}), status: v.status, isLive: v.status === "published", updatedAt: new Date() }).where(eq(liveStreams.id, v.id));
+  }
+
+  await db.insert(auditLogs).values({ id: crypto.randomUUID(), actorId: actor.user.id, action: "update", entity: module, entityId: v.id });
+  revalidatePath(definition.path);
+  revalidatePath("/");
+}
+
+const updateUserSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().trim().min(2).max(120),
+  role: z.enum(["admin", "editor", "intercessor", "treasurer"]),
+  banned: z.string().optional(),
+});
+
+export async function updateUser(formData: FormData) {
+  const actor = await requirePermission("users:manage");
+  const parsed = updateUserSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) throw new Error("Verifica los datos enviados.");
+  const { id, name, role, banned } = parsed.data;
+  if (id === actor.user.id) throw new Error("No puedes modificar tu propia cuenta desde aquí.");
+  const { user } = await import("@/lib/db/schema");
+  await getDb().update(user).set({ name, role, banned: banned === "on", updatedAt: new Date() }).where(eq(user.id, id));
+  await getDb().insert(auditLogs).values({ id: crypto.randomUUID(), actorId: actor.user.id, action: "update_user", entity: "user", entityId: id });
+  revalidatePath("/admin/usuarios");
 }

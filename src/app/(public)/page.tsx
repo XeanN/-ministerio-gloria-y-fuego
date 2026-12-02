@@ -162,7 +162,7 @@ export default function HomePage() {
             {/* Bloque principal de video con portada elegante */}
             <div className="lg:col-span-7">
               <CommunityVideoPlayer
-                src="/images/WhatsApp%20Video%202026-11-22%20at%203.10.52%20PM.mp4"
+                src={process.env.NEXT_PUBLIC_COMMUNITY_VIDEO_URL ?? "/images/comunidad-gloria-y-fuego.mp4"}
                 poster="/images/reunion-gloria-y-fuego.jpeg"
                 title="Un momento de oración y adoración"
                 caption="Encuentros presenciales llenos de paz y unidad en Lima"

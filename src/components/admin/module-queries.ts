@@ -1,0 +1,185 @@
+// Consultas de base de datos para AdminModulePage agrupadas por módulo CMS.
+// Consume: schema, drizzle. Provee: Row type, fetchModuleRows, fetchCategories.
+
+import { getDb } from "@/lib/db";
+import { events, liveStreams, posts, resources, sermons, categories as categoriesTable, expenses } from "@/lib/db/schema";
+import { ilike, and, eq, desc } from "drizzle-orm";
+import type { CMSModule } from "@/features/cms/actions";
+
+export type Row = {
+  id: string;
+  title: string;
+  status: string;
+  detail: string;
+  slug?: string | null;
+  body?: string | null;
+  description?: string | null;
+  coverUrl?: string | null;
+  categoryId?: string | null;
+  speaker?: string | null;
+  scripture?: string | null;
+  videoUrl?: string | null;
+  fileUrl?: string | null;
+  location?: string | null;
+  startsAt?: Date | null;
+  endsAt?: Date | null;
+  url?: string | null;
+};
+
+export function toDatetimeLocal(date: Date | null | undefined): string {
+  if (!date) return "";
+  return new Date(date.getTime() - 5 * 60 * 60 * 1000).toISOString().slice(0, 16);
+}
+
+export async function fetchCategories(): Promise<{ id: string; name: string }[]> {
+  const db = getDb();
+  return db.select({ id: categoriesTable.id, name: categoriesTable.name }).from(categoriesTable);
+}
+
+export async function fetchModuleRows(
+  module: CMSModule,
+  q: string,
+  sf: string,
+): Promise<{ rows: Row[]; cats: { id: string; name: string }[] }> {
+  const db = getDb();
+  let rows: Row[] = [];
+  let cats: { id: string; name: string }[] = [];
+
+  if (module === "content") {
+    cats = await fetchCategories();
+    const where = and(
+      q ? ilike(posts.title, `%${q}%`) : undefined,
+      sf !== "all" ? eq(posts.status, sf) : undefined,
+    );
+    rows = (
+      await db
+        .select({
+          id: posts.id,
+          title: posts.title,
+          status: posts.status,
+          detail: posts.slug,
+          slug: posts.slug,
+          body: posts.body,
+          description: posts.excerpt,
+          coverUrl: posts.coverUrl,
+          categoryId: posts.categoryId,
+        })
+        .from(posts)
+        .where(where)
+        .orderBy(desc(posts.createdAt))
+    ).map((r) => ({ ...r, status: r.status ?? "draft", detail: `/${r.detail}` }));
+  }
+
+  if (module === "sermons") {
+    const where = and(
+      q ? ilike(sermons.title, `%${q}%`) : undefined,
+      sf !== "all" ? eq(sermons.status, sf) : undefined,
+    );
+    rows = (
+      await db
+        .select({
+          id: sermons.id,
+          title: sermons.title,
+          status: sermons.status,
+          detail: sermons.speaker,
+          slug: sermons.slug,
+          description: sermons.description,
+          speaker: sermons.speaker,
+          videoUrl: sermons.videoUrl,
+          scripture: sermons.scripture,
+        })
+        .from(sermons)
+        .where(where)
+        .orderBy(desc(sermons.createdAt))
+    ).map((r) => ({
+      ...r,
+      status: r.status ?? "draft",
+      detail: r.detail ?? "Predicador pendiente",
+    }));
+  }
+
+  if (module === "resources") {
+    const where = and(
+      q ? ilike(resources.title, `%${q}%`) : undefined,
+      sf !== "all" ? eq(resources.status, sf) : undefined,
+    );
+    rows = (
+      await db
+        .select({
+          id: resources.id,
+          title: resources.title,
+          status: resources.status,
+          detail: resources.fileType,
+          slug: resources.slug,
+          description: resources.description,
+          fileUrl: resources.fileUrl,
+        })
+        .from(resources)
+        .where(where)
+        .orderBy(desc(resources.createdAt))
+    ).map((r) => ({ ...r, status: r.status ?? "draft", detail: r.detail ?? "archivo" }));
+  }
+
+  if (module === "events") {
+    const where = and(
+      q ? ilike(events.title, `%${q}%`) : undefined,
+      sf !== "all" ? eq(events.status, sf) : undefined,
+    );
+    rows = (
+      await db
+        .select({
+          id: events.id,
+          title: events.title,
+          status: events.status,
+          detail: events.startsAt,
+          slug: events.slug,
+          description: events.description,
+          location: events.location,
+          startsAt: events.startsAt,
+          endsAt: events.endsAt,
+        })
+        .from(events)
+        .where(where)
+        .orderBy(desc(events.createdAt))
+    ).map((r) => ({
+      ...r,
+      status: r.status ?? "draft",
+      detail: new Date(r.detail).toLocaleString("es-PE"),
+    }));
+  }
+
+  if (module === "streams") {
+    rows = (
+      await db
+        .select({
+          id: liveStreams.id,
+          title: liveStreams.title,
+          status: liveStreams.status,
+          detail: liveStreams.platform,
+          url: liveStreams.url,
+        })
+        .from(liveStreams)
+        .orderBy(desc(liveStreams.createdAt))
+    ).map((r) => ({ ...r, status: r.status ?? "draft", detail: r.detail ?? "Plataforma" }));
+  }
+
+  if (module === "expenses") {
+    rows = (
+      await db
+        .select({
+          id: expenses.id,
+          title: expenses.description,
+          status: expenses.category,
+          detail: expenses.spentAt,
+        })
+        .from(expenses)
+        .orderBy(desc(expenses.createdAt))
+    ).map((r) => ({
+      ...r,
+      status: r.status ?? "General",
+      detail: new Date(r.detail).toLocaleDateString("es-PE"),
+    }));
+  }
+
+  return { rows, cats };
+}

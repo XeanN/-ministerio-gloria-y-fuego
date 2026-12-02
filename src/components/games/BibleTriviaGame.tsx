@@ -1,197 +1,42 @@
 "use client";
+// Juego de trivia bíblica por niveles (Semilla, Discípulo, Sabiduría) con filtro temático.
+// Consume: trivia-data.ts. Provee el componente interactivo para la página /juegos.
 
-import { useState } from "react";
-import { ArrowRight, Award, BookOpen, CheckCircle2, Flame, RotateCcw, Sparkles, XCircle } from "lucide-react";
-
-type TriviaQuestion = {
-  id: string;
-  prompt: string;
-  options: readonly string[];
-  answerIndex: number;
-  verseRef: string;
-  verseText: string;
-};
-
-type TriviaLevel = {
-  id: "semilla" | "discipulo" | "sabiduria";
-  name: string;
-  badge: string;
-  description: string;
-  pointsPerQuestion: number;
-  questions: readonly TriviaQuestion[];
-};
-
-const levels: readonly TriviaLevel[] = [
-  {
-    id: "semilla",
-    name: "Nivel 1 · Semilla",
-    badge: "Básico",
-    description: "Historias fundamentales de la Biblia ideales para niños y primeros pasos.",
-    pointsPerQuestion: 10,
-    questions: [
-      {
-        id: "s1",
-        prompt: "¿Quién construyó el arca por instrucción de Dios?",
-        options: ["Moisés", "Noé", "Abraham", "José"],
-        answerIndex: 1,
-        verseRef: "Génesis 6:13-14",
-        verseText: "«Hazte un arca de madera de gofer; harás aposentos en el arca, y la calafatearás con brea por dentro y por fuera.»",
-      },
-      {
-        id: "s2",
-        prompt: "¿En qué ciudad nació Jesús?",
-        options: ["Nazaret", "Jerusalén", "Belén", "Jericó"],
-        answerIndex: 2,
-        verseRef: "Mateo 2:1",
-        verseText: "«Cuando Jesús nació en Belén de Judea en días del rey Herodes...»",
-      },
-      {
-        id: "s3",
-        prompt: "¿Con qué alimento multiplicado dio de comer Jesús a una gran multitud?",
-        options: ["Trigo y uvas", "Cinco panes y dos peces", "Miel y leche", "Higos y aceitunas"],
-        answerIndex: 1,
-        verseRef: "Juan 6:9-11",
-        verseText: "«Aquí está un muchacho, que tiene cinco panes de cebada y dos pececillos...»",
-      },
-      {
-        id: "s4",
-        prompt: "¿Cuál es el primer libro de toda la Biblia?",
-        options: ["Éxodo", "Salmos", "Génesis", "Mateo"],
-        answerIndex: 2,
-        verseRef: "Génesis 1:1",
-        verseText: "«En el principio creó Dios los cielos y la tierra.»",
-      },
-      {
-        id: "s5",
-        prompt: "¿A quién llamó Jesús diciendo «Venid en pos de mí, y os haré pescadores de hombres»?",
-        options: ["Simón Pedro y Andrés", "Zaqueo y Nicodemo", "Lázaro y Esteban", "Pablo y Bernabé"],
-        answerIndex: 0,
-        verseRef: "Mateo 4:18-19",
-        verseText: "«Y les dijo: Venid en pos de mí, y os haré pescadores de hombres.»",
-      },
-    ],
-  },
-  {
-    id: "discipulo",
-    name: "Nivel 2 · Discípulo",
-    badge: "Intermedio",
-    description: "Enseñanzas de Jesús, salmos y hechos clave de la iglesia primitiva.",
-    pointsPerQuestion: 15,
-    questions: [
-      {
-        id: "d1",
-        prompt: "¿Cuál es la primera bienaventuranza que pronunció Jesús en el Sermón del Monte?",
-        options: [
-          "Bienaventurados los mansos",
-          "Bienaventurados los pobres en espíritu",
-          "Bienaventurados los pacificadores",
-          "Bienaventurados los de limpio corazón",
-        ],
-        answerIndex: 1,
-        verseRef: "Mateo 5:3",
-        verseText: "«Bienaventurados los pobres en espíritu, porque de ellos es el reino de los cielos.»",
-      },
-      {
-        id: "d2",
-        prompt: "¿Cuántos días estuvo Lázaro en el sepulcro antes de que Jesús lo resucitara?",
-        options: ["Dos días", "Tres días", "Cuatro días", "Siete días"],
-        answerIndex: 2,
-        verseRef: "Juan 11:17",
-        verseText: "«Vino, pues, Jesús, y halló que hacía ya cuatro días que Lázaro estaba en el sepulcro.»",
-      },
-      {
-        id: "d3",
-        prompt: "¿Qué fruto del Espíritu menciona primero el apóstol Pablo en Gálatas 5:22?",
-        options: ["Paz", "Gozo", "Paciencia", "Amor"],
-        answerIndex: 3,
-        verseRef: "Gálatas 5:22",
-        verseText: "«Mas el fruto del Espíritu es amor, gozo, paz, paciencia, benignidad, bondad, fe...»",
-      },
-      {
-        id: "d4",
-        prompt: "¿En qué fiesta descendió el Espíritu Santo sobre los discípulos en Jerusalén?",
-        options: ["Pascua", "Pentecostés", "Tabernáculos", "Purim"],
-        answerIndex: 1,
-        verseRef: "Hechos 2:1-4",
-        verseText: "«Cuando llegó el día de Pentecostés, estaban todos unánimes juntos.»",
-      },
-      {
-        id: "d5",
-        prompt: "¿Qué libro de la Biblia contiene el verso «Lámpara es a mis pies tu palabra, y lumbrera a mi camino»?",
-        options: ["Proverbios", "Eclesiastés", "Salmos", "Isaías"],
-        answerIndex: 2,
-        verseRef: "Salmos 119:105",
-        verseText: "«Lámpara es a mis pies tu palabra, y lumbrera a mi camino.»",
-      },
-    ],
-  },
-  {
-    id: "sabiduria",
-    name: "Nivel 3 · Sabiduría",
-    badge: "Desafío",
-    description: "Detalles proféticos, cartas apostólicas y personajes del Antiguo y Nuevo Testamento.",
-    pointsPerQuestion: 20,
-    questions: [
-      {
-        id: "w1",
-        prompt: "¿Qué profeta vio un valle de huesos secos que cobraron vida por el Espíritu de Dios?",
-        options: ["Jeremías", "Ezequiel", "Isaías", "Oseas"],
-        answerIndex: 1,
-        verseRef: "Ezequiel 37:1-5",
-        verseText: "«La mano de Jehová vino sobre mí, y me llevó en el Espíritu de Jehová, y me puso en medio de un valle que estaba lleno de huesos.»",
-      },
-      {
-        id: "w2",
-        prompt: "¿A qué iglesia escribió Pablo que mantuvieran la paz que sobrepasa todo entendimiento?",
-        options: ["Éfeso", "Corinto", "Filipos", "Colosas"],
-        answerIndex: 2,
-        verseRef: "Filipenses 4:7",
-        verseText: "«Y la paz de Dios, que sobrepasa todo entendimiento, guardará vuestros corazones y vuestros pensamientos en Cristo Jesús.»",
-      },
-      {
-        id: "w3",
-        prompt: "¿Quién dijo «Yo y mi casa serviremos a Jehová»?",
-        options: ["Caleb", "Josué", "Gedeón", "Samuel"],
-        answerIndex: 1,
-        verseRef: "Josué 24:15",
-        verseText: "«...pero yo y mi casa serviremos a Jehová.»",
-      },
-      {
-        id: "w4",
-        prompt: "¿Qué mujer fue jueza y profetisa en Israel, recordada junto a Barac en un cántico de victoria?",
-        options: ["Rut", "Débora", "Ester", "Ana"],
-        answerIndex: 1,
-        verseRef: "Jueces 4:4",
-        verseText: "«Gobernaba en aquel tiempo a Israel una mujer, Débora, profetisa, mujer de Lapidot.»",
-      },
-      {
-        id: "w5",
-        prompt: "Según Hebreos 11:1, ¿qué es la fe?",
-        options: [
-          "La certeza de lo que se espera, la convicción de lo que no se ve",
-          "El cumplimiento estricto de los sacrificios",
-          "La sabiduría acumulada de los antiguos",
-          "El silencio frente a las pruebas",
-        ],
-        answerIndex: 0,
-        verseRef: "Hebreos 11:1",
-        verseText: "«Es, pues, la fe la certeza de lo que se espera, la convicción de lo que no se ve.»",
-      },
-    ],
-  },
-];
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Award,
+  BookOpen,
+  CheckCircle2,
+  Flame,
+  RotateCcw,
+  Sparkles,
+  XCircle,
+} from "lucide-react";
+import {
+  THEME_OPTIONS,
+  TRIVIA_LEVELS,
+  type TriviaTheme,
+} from "./trivia-data";
 
 export function BibleTriviaGame() {
   const [levelIndex, setLevelIndex] = useState(0);
+  const [selectedTheme, setSelectedTheme] = useState<TriviaTheme>("Todos los temas");
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [score, setScore] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
   const [streak, setStreak] = useState(0);
 
-  const currentLevel = levels[levelIndex];
-  const isFinished = questionIndex >= currentLevel.questions.length;
-  const currentQuestion = currentLevel.questions[questionIndex];
+  const currentLevel = TRIVIA_LEVELS[levelIndex];
+  const filteredQuestions = useMemo(() => {
+    if (selectedTheme === "Todos los temas") return currentLevel.questions;
+    return currentLevel.questions.filter((q) => q.theme === selectedTheme);
+  }, [currentLevel, selectedTheme]);
+
+  const isFinished = questionIndex >= filteredQuestions.length;
+  const currentQuestion = filteredQuestions[questionIndex];
 
   function selectLevel(index: number) {
     setLevelIndex(index);
@@ -201,13 +46,20 @@ export function BibleTriviaGame() {
     setStreak(0);
   }
 
+  function selectTheme(theme: TriviaTheme) {
+    setSelectedTheme(theme);
+    setQuestionIndex(0);
+    setSelectedOption(null);
+    setCorrectCount(0);
+  }
+
   function handleAnswer(optionIdx: number) {
     if (selectedOption !== null || !currentQuestion) return;
     setSelectedOption(optionIdx);
     if (optionIdx === currentQuestion.answerIndex) {
-      setScore((value) => value + currentLevel.pointsPerQuestion);
-      setCorrectCount((value) => value + 1);
-      setStreak((value) => value + 1);
+      setScore((v) => v + currentLevel.pointsPerQuestion);
+      setCorrectCount((v) => v + 1);
+      setStreak((v) => v + 1);
     } else {
       setStreak(0);
     }
@@ -215,7 +67,7 @@ export function BibleTriviaGame() {
 
   function nextQuestion() {
     setSelectedOption(null);
-    setQuestionIndex((value) => value + 1);
+    setQuestionIndex((v) => v + 1);
   }
 
   function resetLevel() {
@@ -225,9 +77,14 @@ export function BibleTriviaGame() {
     setStreak(0);
   }
 
-  const progress = isFinished
-    ? 100
-    : Math.round(((questionIndex + (selectedOption !== null ? 1 : 0)) / currentLevel.questions.length) * 100);
+  const progress =
+    filteredQuestions.length === 0
+      ? 0
+      : isFinished
+        ? 100
+        : Math.round(
+            ((questionIndex + (selectedOption !== null ? 1 : 0)) / filteredQuestions.length) * 100,
+          );
 
   return (
     <section
@@ -240,13 +97,12 @@ export function BibleTriviaGame() {
         <div>
           <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-[#4A6B5D] uppercase">
             <BookOpen className="size-4 text-[#C88A36]" aria-hidden />
-            Aprende jugando por niveles
+            Aprende jugando por niveles y temáticas
           </p>
           <h2 id="trivia-titulo" className="mt-1.5 font-serif text-3xl font-semibold text-[#1F2421]">
             Trivia Bíblica
           </h2>
         </div>
-
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2 rounded-2xl bg-[#F2EFE9] px-4 py-2">
             <Flame className="size-4 text-[#C88A36]" aria-hidden />
@@ -267,14 +123,14 @@ export function BibleTriviaGame() {
 
       {/* Selector de niveles */}
       <div className="mt-6 grid gap-3 sm:grid-cols-3">
-        {levels.map((lvl, idx) => {
+        {TRIVIA_LEVELS.map((lvl, idx) => {
           const active = idx === levelIndex;
           return (
             <button
               key={lvl.id}
               type="button"
               onClick={() => selectLevel(idx)}
-              className={`cursor-pointer rounded-2xl border p-4 text-left transition ${
+              className={`min-h-24 cursor-pointer rounded-2xl border p-4 text-left transition ${
                 active
                   ? "border-[#1B365D] bg-[#1B365D] text-[#FAF8F5] shadow-[0_10px_30px_-12px_rgba(27,54,93,0.45)]"
                   : "border-[#1B365D]/10 bg-[#F2EFE9] text-[#1F2421] hover:bg-[#EEF3F0]"
@@ -290,9 +146,33 @@ export function BibleTriviaGame() {
                   {lvl.badge}
                 </span>
               </div>
-              <p className={`mt-1.5 text-xs leading-5 ${active ? "text-[#FAF8F5]/80" : "text-[#525B56]"}`}>
+              <p
+                className={`mt-1.5 text-xs leading-5 ${active ? "text-[#FAF8F5]/80" : "text-[#525B56]"}`}
+              >
                 {lvl.description}
               </p>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Selector de temática */}
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <span className="mr-1 text-xs font-semibold tracking-wider text-[#525B56] uppercase">Tema:</span>
+        {THEME_OPTIONS.map((theme) => {
+          const active = selectedTheme === theme;
+          return (
+            <button
+              key={theme}
+              type="button"
+              onClick={() => selectTheme(theme)}
+              className={`min-h-10 cursor-pointer rounded-full px-4 text-xs font-semibold transition ${
+                active
+                  ? "bg-[#4A6B5D] text-[#FAF8F5]"
+                  : "border border-[#1B365D]/12 bg-[#FAF8F5] text-[#525B56] hover:bg-[#EEF3F0] hover:text-[#1B365D]"
+              }`}
+            >
+              {theme}
             </button>
           );
         })}
@@ -304,7 +184,7 @@ export function BibleTriviaGame() {
           <span>
             {isFinished
               ? `${currentLevel.name} completado`
-              : `Pregunta ${questionIndex + 1} de ${currentLevel.questions.length} · +${currentLevel.pointsPerQuestion} pts`}
+              : `Pregunta ${questionIndex + 1} de ${filteredQuestions.length} · +${currentLevel.pointsPerQuestion} pts`}
           </span>
           <span>{progress}%</span>
         </div>
@@ -316,18 +196,19 @@ export function BibleTriviaGame() {
         </div>
       </div>
 
-      {/* Cuerpo del juego */}
+      {/* Resultado o pregunta activa */}
       {isFinished ? (
         <div className="mt-8 rounded-3xl border border-[#4A6B5D]/20 bg-[#EEF3F0] p-8 text-center">
           <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-[#FAF8F5] text-[#C88A36] shadow-sm">
             <Sparkles className="size-7" aria-hidden />
           </span>
           <h3 className="mt-4 font-serif text-3xl font-semibold text-[#1F2421]">
-            ¡Completaste el {currentLevel.name}!
+            ¡Completaste {currentLevel.name}!
           </h3>
           <p className="mt-2 text-base text-[#525B56]">
-            Acertaste <strong className="font-semibold text-[#1F2421]">{correctCount}</strong> de{" "}
-            {currentLevel.questions.length} preguntas. Puntaje total acumulado:{" "}
+            Acertaste{" "}
+            <strong className="font-semibold text-[#1F2421]">{correctCount}</strong> de{" "}
+            {filteredQuestions.length} preguntas. Puntaje total acumulado:{" "}
             <strong className="font-semibold text-[#1B365D]">{score} pts</strong>.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -339,13 +220,13 @@ export function BibleTriviaGame() {
               <RotateCcw className="size-4" aria-hidden />
               Repetir nivel
             </button>
-            {levelIndex < levels.length - 1 && (
+            {levelIndex < TRIVIA_LEVELS.length - 1 && (
               <button
                 type="button"
                 onClick={() => selectLevel(levelIndex + 1)}
                 className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-[#C88A36] px-6 text-sm font-semibold text-[#FAF8F5] transition hover:bg-[#B07628]"
               >
-                Ir a {levels[levelIndex + 1].name}
+                Ir a {TRIVIA_LEVELS[levelIndex + 1].name}
                 <ArrowRight className="size-4" aria-hidden />
               </button>
             )}
@@ -354,6 +235,12 @@ export function BibleTriviaGame() {
       ) : (
         currentQuestion && (
           <div className="mt-8 space-y-6">
+            <div className="flex items-center gap-2">
+              <span className="rounded-full bg-[#EEF3F0] px-3 py-1 text-xs font-semibold text-[#385448]">
+                {currentQuestion.theme}
+              </span>
+            </div>
+
             <h3 className="font-serif text-2xl leading-snug font-semibold text-[#1F2421] sm:text-[1.7rem]">
               {currentQuestion.prompt}
             </h3>
@@ -362,8 +249,8 @@ export function BibleTriviaGame() {
               {currentQuestion.options.map((option, idx) => {
                 const answered = selectedOption !== null;
                 const isCorrectOption = idx === currentQuestion.answerIndex;
-                const isChosenWrong = answered && selectedOption === idx && !isCorrectOption;
-
+                const isChosenWrong =
+                  answered && selectedOption === idx && !isCorrectOption;
                 return (
                   <button
                     key={`${currentQuestion.id}-${idx}`}
@@ -382,7 +269,9 @@ export function BibleTriviaGame() {
                     {answered && isCorrectOption && (
                       <CheckCircle2 className="size-5 shrink-0 text-[#4A6B5D]" aria-hidden />
                     )}
-                    {isChosenWrong && <XCircle className="size-5 shrink-0 text-[#C88A36]" aria-hidden />}
+                    {isChosenWrong && (
+                      <XCircle className="size-5 shrink-0 text-[#C88A36]" aria-hidden />
+                    )}
                   </button>
                 );
               })}
@@ -400,9 +289,13 @@ export function BibleTriviaGame() {
                       ? `¡Excelente! +${currentLevel.pointsPerQuestion} puntos`
                       : `La respuesta correcta es: ${currentQuestion.options[currentQuestion.answerIndex]}`}
                   </p>
-                  <span className="rounded-full bg-[#FAF8F5] px-3 py-1 text-xs font-semibold text-[#1B365D]">
-                    {currentQuestion.verseRef}
-                  </span>
+                  <Link
+                    href={`/biblia?ref=${encodeURIComponent(currentQuestion.verseRef)}`}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#FAF8F5] px-3 py-1 text-xs font-semibold text-[#1B365D] transition hover:bg-[#1B365D] hover:text-[#FAF8F5]"
+                  >
+                    <BookOpen className="size-3.5 text-[#C88A36]" aria-hidden />
+                    {currentQuestion.verseRef} (RVR1960)
+                  </Link>
                 </div>
 
                 <p className="mt-3 font-serif text-base leading-relaxed text-[#1F2421] italic">
@@ -415,7 +308,9 @@ export function BibleTriviaGame() {
                     onClick={nextQuestion}
                     className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-[#1B365D] px-6 text-sm font-semibold text-[#FAF8F5] transition hover:bg-[#284875]"
                   >
-                    {questionIndex + 1 === currentLevel.questions.length ? "Ver resultado" : "Siguiente pregunta"}
+                    {questionIndex + 1 === filteredQuestions.length
+                      ? "Ver resultado"
+                      : "Siguiente pregunta"}
                     <ArrowRight className="size-4" aria-hidden />
                   </button>
                 </div>

@@ -75,7 +75,11 @@ export default async function ActivitiesPage() {
             <h2 id="agenda-especial" className="mt-3 font-serif text-3xl font-semibold text-[#1F2421] sm:text-4xl">Próximos encuentros especiales</h2>
             <p className="mt-3 text-sm leading-7 text-[#525B56]">Las fechas y detalles de esta agenda vienen de los eventos publicados por el equipo del ministerio.</p>
           </div>
-          <ActivitiesArchive events={events} whatsappNumber={siteConfig.whatsappNumber} />
+          <ActivitiesArchive
+            events={events}
+            whatsappNumber={siteConfig.whatsappNumber}
+            address={siteConfig.address}
+          />
         </div>
       </section>
       <div aria-hidden="true" className="-mt-1 bg-[#F2EFE9] leading-none"><svg viewBox="0 0 1440 64" fill="none" className="h-8 w-full sm:h-12" preserveAspectRatio="none"><path d="M0,32 C360,68 1080,0 1440,36 L1440,64 L0,64 Z" className="fill-[#1B365D]" /></svg></div>

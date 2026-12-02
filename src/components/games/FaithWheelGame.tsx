@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, Eye, RotateCw, Sparkles, Trophy } from "lucide-react";
+import Link from "next/link";
+import { BookOpen, CheckCircle2, Eye, RotateCcw, RotateCw, Sparkles, Trophy } from "lucide-react";
 
 type WheelSegment = {
   id: string;
@@ -193,7 +194,7 @@ export function FaithWheelGame() {
           </h2>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <div className="rounded-2xl bg-[#EEF3F0] px-4 py-2 text-center">
             <p className="text-[11px] font-semibold tracking-wider text-[#4A6B5D] uppercase">Giros</p>
             <p className="font-serif text-xl font-semibold text-[#1F2421]">{spinsCount}</p>
@@ -205,6 +206,21 @@ export function FaithWheelGame() {
               <p className="font-serif text-xl font-semibold">{points}</p>
             </div>
           </div>
+          {(points > 0 || spinsCount > 0) && (
+            <button
+              type="button"
+              onClick={() => {
+                setPoints(0);
+                setSpinsCount(0);
+                setCompletedRound(false);
+              }}
+              aria-label="Reiniciar marcador de la ruleta"
+              className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-2xl border border-[#1B365D]/12 bg-[#F2EFE9] px-3.5 text-xs font-semibold text-[#525B56] transition hover:text-[#1B365D]"
+            >
+              <RotateCcw className="size-3.5" aria-hidden />
+              Reiniciar
+            </button>
+          )}
         </div>
       </div>
 
@@ -320,7 +336,20 @@ export function FaithWheelGame() {
               {showAnswer ? (
                 <div className="rounded-2xl border border-[#4A6B5D]/20 bg-[#EEF3F0] p-4">
                   <p className="text-sm leading-6 font-medium text-[#1F2421]">{activeSegment.answerOrTip}</p>
-                  <p className="mt-2 text-xs font-semibold text-[#4A6B5D]">Cita: {activeSegment.reference}</p>
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-xs font-semibold text-[#4A6B5D]">Cita: {activeSegment.reference}</p>
+                    <Link
+                      href={
+                        /\d/.test(activeSegment.reference)
+                          ? `/biblia?ref=${encodeURIComponent(activeSegment.reference)}`
+                          : "/biblia"
+                      }
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#1B365D] hover:underline"
+                    >
+                      <BookOpen className="size-3.5 text-[#C88A36]" aria-hidden />
+                      Leer en Biblia RVR1960
+                    </Link>
+                  </div>
                 </div>
               ) : (
                 <button

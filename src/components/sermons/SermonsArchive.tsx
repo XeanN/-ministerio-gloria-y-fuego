@@ -1,47 +1,33 @@
 "use client";
+// Archivo de prédicas: hero con prédica destacada, filtros por tema, buscador y grilla de tarjetas.
+// Consume: SermonCard, SermonModal, sermons-types. Provee la página completa /predicas.
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Calendar, Play, Radio, Search, User, X } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  Calendar,
+  Lightbulb,
+  Play,
+  Radio,
+  Search,
+  Share2,
+  User,
+  X,
+} from "lucide-react";
+import { getSermonStudyGuide, inferSermonTheme } from "@/lib/content/study-helpers";
+import { SermonCard } from "./SermonCard";
+import { SermonModal } from "./SermonModal";
+import {
+  SERMON_THEMES,
+  sermonShareUrl,
+  type SermonListItem,
+  type SermonTheme,
+} from "./sermons-types";
 
-export type SermonListItem = {
-  id: string;
-  title: string;
-  slug: string;
-  description: string | null;
-  speaker: string | null;
-  scripture: string | null;
-  publishedAt: string | null;
-  videoUrl: string;
-  embedUrl: string | null;
-};
-
-type SermonTheme = "Todos" | "Oración" | "Fe y Esperanza" | "Familia" | "Palabra Viva";
-
-const themes: readonly SermonTheme[] = [
-  "Todos",
-  "Oración",
-  "Fe y Esperanza",
-  "Familia",
-  "Palabra Viva",
-];
-
-function inferSermonTheme(sermon: SermonListItem): Exclude<SermonTheme, "Todos"> {
-  const haystack = `${sermon.title} ${sermon.description ?? ""} ${sermon.scripture ?? ""}`.toLowerCase();
-  if (haystack.includes("oraci") || haystack.includes("clamor") || haystack.includes("ayuno")) return "Oración";
-  if (haystack.includes("famil") || haystack.includes("hogar") || haystack.includes("matrim") || haystack.includes("niñ")) {
-    return "Familia";
-  }
-  if (haystack.includes("fe") || haystack.includes("esperanza") || haystack.includes("paz") || haystack.includes("gracia")) {
-    return "Fe y Esperanza";
-  }
-  return "Palabra Viva";
-}
-
-function estimateSermonTag(sermon: SermonListItem): string {
-  return sermon.scripture ? `Cita · ${sermon.scripture}` : "Mensaje dominical";
-}
+export type { SermonListItem };
 
 export function SermonsArchive({
   sermons,
@@ -52,6 +38,7 @@ export function SermonsArchive({
 }) {
   const [selectedTheme, setSelectedTheme] = useState<SermonTheme>("Todos");
   const [query, setQuery] = useState("");
+  const [sortOrder, setSortOrder] = useState<"recent" | "oldest">("recent");
   const [modalSermon, setModalSermon] = useState<SermonListItem | null>(null);
 
   useEffect(() => {
@@ -65,10 +52,25 @@ export function SermonsArchive({
 
   const featured = sermons[0] ?? null;
 
+  const themeCounts = useMemo(() => {
+    const counts: Record<SermonTheme, number> = {
+      Todos: sermons.length,
+      Oración: 0,
+      "Fe y Esperanza": 0,
+      Familia: 0,
+      "Palabra Viva": 0,
+    };
+    for (const item of sermons) {
+      counts[inferSermonTheme(item)] += 1;
+    }
+    return counts;
+  }, [sermons]);
+
   const filteredSermons = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return sermons.filter((sermon) => {
-      const matchesTheme = selectedTheme === "Todos" || inferSermonTheme(sermon) === selectedTheme;
+    const list = sermons.filter((sermon) => {
+      const matchesTheme =
+        selectedTheme === "Todos" || inferSermonTheme(sermon) === selectedTheme;
       const matchesQuery =
         !q ||
         sermon.title.toLowerCase().includes(q) ||
@@ -77,7 +79,10 @@ export function SermonsArchive({
         (sermon.description ?? "").toLowerCase().includes(q);
       return matchesTheme && matchesQuery;
     });
-  }, [sermons, selectedTheme, query]);
+    return sortOrder === "oldest" ? [...list].reverse() : list;
+  }, [sermons, selectedTheme, query, sortOrder]);
+
+  const featuredGuide = featured ? getSermonStudyGuide(featured) : null;
 
   return (
     <>
@@ -87,10 +92,10 @@ export function SermonsArchive({
           aria-hidden
           className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_82%_18%,rgba(200,138,54,0.16),transparent_44%),radial-gradient(ellipse_at_12%_88%,rgba(27,54,93,0.10),transparent_48%)]"
         />
-
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 md:py-20 lg:px-12">
           {featured ? (
             <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+              {/* Video o imagen destacada */}
               <div className="relative overflow-hidden rounded-3xl border border-[#1B365D]/12 bg-[#1B365D] shadow-[0_20px_50px_-15px_rgba(27,54,93,0.25)]">
                 {featured.embedUrl ? (
                   <div className="aspect-video">
@@ -117,10 +122,18 @@ export function SermonsArchive({
                 )}
               </div>
 
+              {/* Metadatos y acciones */}
               <div className="space-y-5">
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#1B365D]/12 bg-[#FAF8F5]/85 px-4 py-1.5 text-xs font-semibold tracking-[0.16em] text-[#4A6B5D] uppercase backdrop-blur-md">
-                  Última prédica destacada
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[#1B365D]/12 bg-[#FAF8F5]/85 px-4 py-1.5 text-xs font-semibold tracking-[0.16em] text-[#4A6B5D] uppercase backdrop-blur-md">
+                    Última prédica destacada
+                  </span>
+                  {featuredGuide && (
+                    <span className="rounded-full bg-[#C88A36]/15 px-3 py-1.5 text-xs font-semibold text-[#8A5A19]">
+                      Serie · {featuredGuide.theme}
+                    </span>
+                  )}
+                </div>
                 <h1 className="font-serif text-3xl leading-tight font-semibold text-[#1F2421] sm:text-5xl">
                   {featured.title}
                 </h1>
@@ -150,26 +163,48 @@ export function SermonsArchive({
                 {featured.description && (
                   <p className="text-base leading-8 text-[#525B56]">{featured.description}</p>
                 )}
-
+                {featuredGuide && (
+                  <div className="rounded-2xl border border-[#1B365D]/10 bg-[#FAF8F5]/85 p-4 backdrop-blur-md">
+                    <p className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[#4A6B5D] uppercase">
+                      <Lightbulb className="size-3.5 text-[#C88A36]" aria-hidden />
+                      Enfoque clave del mensaje
+                    </p>
+                    <p className="mt-1.5 text-sm leading-6 text-[#1F2421]">{featuredGuide.keyPoints[0]}</p>
+                  </div>
+                )}
                 <div className="flex flex-wrap gap-3 pt-1">
                   <Link
                     href={`/predicas/${featured.slug}`}
                     className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#1B365D] px-6 text-sm font-semibold text-[#FAF8F5] shadow-[0_12px_30px_-12px_rgba(27,54,93,0.4)] transition hover:bg-[#284875]"
                   >
                     <Play className="size-4 fill-current text-[#C88A36]" aria-hidden />
-                    Ver ficha de prédica
+                    Ver guía y preguntas
                   </Link>
                   <Link
-                    href={featured.scripture ? `/biblia?ref=${encodeURIComponent(featured.scripture)}` : "/biblia"}
+                    href={
+                      featured.scripture
+                        ? `/biblia?ref=${encodeURIComponent(featured.scripture)}`
+                        : "/biblia"
+                    }
                     className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#1B365D]/18 bg-[#FAF8F5]/85 px-6 text-sm font-semibold text-[#1B365D] transition hover:bg-[#EEF3F0]"
                   >
                     <BookOpen className="size-4 text-[#4A6B5D]" aria-hidden />
                     Leer pasaje en la Biblia
                   </Link>
+                  <a
+                    href={sermonShareUrl(featured)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#4A6B5D]/20 bg-[#EEF3F0] px-5 text-sm font-semibold text-[#385448] transition hover:bg-[#4A6B5D] hover:text-[#FAF8F5]"
+                  >
+                    <Share2 className="size-4" aria-hidden />
+                    WhatsApp
+                  </a>
                 </div>
               </div>
             </div>
           ) : (
+            /* Estado vacío */
             <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
               <div className="space-y-5">
                 <p className="inline-flex items-center gap-2 rounded-full border border-[#1B365D]/12 bg-[#FAF8F5]/85 px-4 py-2 text-xs font-semibold tracking-[0.18em] text-[#4A6B5D] uppercase backdrop-blur-md">
@@ -202,7 +237,6 @@ export function SermonsArchive({
                   )}
                 </div>
               </div>
-
               <div className="relative aspect-video overflow-hidden rounded-3xl border border-[#FAF8F5]/75 bg-[#1B365D] shadow-[0_20px_50px_-15px_rgba(27,54,93,0.22)]">
                 <Image
                   src="/images/reunion-gloria-y-fuego.jpeg"
@@ -225,19 +259,19 @@ export function SermonsArchive({
         </div>
       </section>
 
-      {/* Separador curvo hacia Arena Suave */}
       <div aria-hidden className="-mt-1 bg-[#EEF3F0] leading-none">
         <svg viewBox="0 0 1440 72" fill="none" className="h-9 w-full sm:h-14" preserveAspectRatio="none">
           <path d="M0,26 C420,76 1020,0 1440,42 L1440,72 L0,72 Z" className="fill-[#F2EFE9]" />
         </svg>
       </div>
 
-      {/* Filtros y grilla orgánica */}
+      {/* Filtros y grilla */}
       <section aria-label="Archivo de prédicas" className="bg-[#F2EFE9] py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div role="tablist" aria-label="Filtrar prédicas por tema" className="flex flex-wrap gap-2">
-              {themes.map((theme) => {
+          {/* Barra de filtros */}
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div role="tablist" aria-label="Filtrar prédicas por serie o tema" className="flex flex-wrap gap-2">
+              {SERMON_THEMES.map((theme) => {
                 const active = selectedTheme === theme;
                 return (
                   <button
@@ -246,113 +280,66 @@ export function SermonsArchive({
                     role="tab"
                     aria-selected={active}
                     onClick={() => setSelectedTheme(theme)}
-                    className={`min-h-11 cursor-pointer rounded-full px-4 text-xs font-semibold transition sm:text-sm ${
+                    className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-4 text-xs font-semibold transition sm:text-sm ${
                       active
                         ? "bg-[#1B365D] text-[#FAF8F5] shadow-sm"
                         : "border border-[#1B365D]/12 bg-[#FAF8F5] text-[#525B56] hover:bg-[#EEF3F0] hover:text-[#1B365D]"
                     }`}
                   >
-                    {theme}
+                    <span>{theme}</span>
+                    <span className={`rounded-full px-2 py-0.5 text-[11px] ${active ? "bg-[#FAF8F5]/20 text-[#FAF8F5]" : "bg-[#F2EFE9] text-[#525B56]"}`}>
+                      {themeCounts[theme]}
+                    </span>
                   </button>
                 );
               })}
             </div>
 
-            <div className="flex min-h-11 w-full items-center gap-2 rounded-full border border-[#1B365D]/12 bg-[#FAF8F5] px-4 md:w-72">
-              <Search className="size-4 shrink-0 text-[#525B56]" aria-hidden />
-              <label htmlFor="buscar-predica" className="sr-only">
-                Buscar prédica por título, predicador o pasaje
-              </label>
-              <input
-                id="buscar-predica"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Buscar título, pasaje o predicador..."
-                className="w-full bg-transparent text-sm text-[#1F2421] outline-none placeholder:text-[#525B56]"
-              />
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex min-h-11 w-full items-center gap-2 rounded-full border border-[#1B365D]/12 bg-[#FAF8F5] px-4 sm:w-72">
+                <Search className="size-4 shrink-0 text-[#525B56]" aria-hidden />
+                <label htmlFor="buscar-predica" className="sr-only">Buscar prédica</label>
+                <input
+                  id="buscar-predica"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Buscar título, pasaje o predicador..."
+                  className="w-full bg-transparent text-sm text-[#1F2421] outline-none placeholder:text-[#525B56]"
+                />
+                {query && (
+                  <button type="button" onClick={() => setQuery("")} aria-label="Limpiar búsqueda"
+                    className="flex size-7 cursor-pointer items-center justify-center rounded-full text-[#525B56] hover:bg-[#F2EFE9]">
+                    <X className="size-3.5" />
+                  </button>
+                )}
+              </div>
+              <label className="sr-only" htmlFor="orden-predicas">Ordenar prédicas</label>
+              <select
+                id="orden-predicas"
+                value={sortOrder}
+                onChange={(e) => setSortOrder(e.target.value as "recent" | "oldest")}
+                className="min-h-11 rounded-full border border-[#1B365D]/12 bg-[#FAF8F5] px-4 text-xs font-semibold text-[#1B365D] outline-none focus-visible:ring-2 focus-visible:ring-[#4A6B5D] sm:text-sm"
+              >
+                <option value="recent">Más recientes</option>
+                <option value="oldest">Más antiguas</option>
+              </select>
             </div>
           </div>
 
+          {sermons.length > 0 && (
+            <p className="mt-4 text-xs font-medium text-[#525B56]">
+              Mostrando{" "}
+              <strong className="font-semibold text-[#1F2421]">{filteredSermons.length}</strong>{" "}
+              de {sermons.length} prédicas
+            </p>
+          )}
+
+          {/* Grid o estado vacío */}
           {filteredSermons.length > 0 ? (
-            <div className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredSermons.map((sermon) => {
-                const themeLabel = inferSermonTheme(sermon);
-                const bibleHref = sermon.scripture
-                  ? `/biblia?ref=${encodeURIComponent(sermon.scripture)}`
-                  : "/biblia";
-                return (
-                  <article
-                    key={sermon.id}
-                    className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#1B365D]/10 bg-[#FAF8F5] shadow-[0_10px_40px_-15px_rgba(27,54,93,0.12)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_-15px_rgba(27,54,93,0.18)]"
-                  >
-                    <div>
-                      <div className="relative aspect-video overflow-hidden bg-[#1B365D]">
-                        <Image
-                          src="/images/reunion-gloria-y-fuego.jpeg"
-                          alt={sermon.title}
-                          fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="object-cover opacity-80 transition-transform duration-500 group-hover:scale-105"
-                        />
-                        <div
-                          aria-hidden
-                          className="absolute inset-0 bg-gradient-to-t from-[#1B365D]/85 via-[#1B365D]/20 to-transparent"
-                        />
-                        <div className="absolute top-3 right-3 left-3 flex items-center justify-between gap-2">
-                          <span className="rounded-full bg-[#FAF8F5]/90 px-3 py-1 text-[11px] font-semibold text-[#1B365D] backdrop-blur-md">
-                            {themeLabel}
-                          </span>
-                          <span className="rounded-full bg-[#1B365D]/75 px-3 py-1 text-[11px] font-medium text-[#FAF8F5] backdrop-blur-md">
-                            {estimateSermonTag(sermon)}
-                          </span>
-                        </div>
-                        {sermon.embedUrl && (
-                          <button
-                            type="button"
-                            onClick={() => setModalSermon(sermon)}
-                            aria-label={`Reproducir ${sermon.title}`}
-                            className="absolute top-1/2 left-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#C88A36] text-[#FAF8F5] shadow-lg transition hover:scale-110 hover:bg-[#B07628]"
-                          >
-                            <Play className="ml-0.5 size-6 fill-current" aria-hidden />
-                          </button>
-                        )}
-                      </div>
-
-                      <div className="p-6">
-                        <div className="flex flex-wrap items-center gap-3 text-xs text-[#525B56]">
-                          {sermon.speaker && <span>{sermon.speaker}</span>}
-                          {sermon.publishedAt && (
-                            <span>{new Date(sermon.publishedAt).toLocaleDateString("es-PE")}</span>
-                          )}
-                        </div>
-                        <h2 className="mt-2 font-serif text-xl font-semibold text-[#1F2421] group-hover:text-[#1B365D]">
-                          <Link href={`/predicas/${sermon.slug}`}>{sermon.title}</Link>
-                        </h2>
-                        <p className="mt-2.5 line-clamp-3 text-sm leading-6 text-[#525B56]">
-                          {sermon.description || "Mensaje bíblico compartido en la comunidad Gloria y Fuego."}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#1B365D]/8 px-6 py-4">
-                      <Link
-                        href={bibleHref}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4A6B5D] hover:underline"
-                      >
-                        <BookOpen className="size-3.5" aria-hidden />
-                        {sermon.scripture ? `Leer ${sermon.scripture}` : "Abrir Biblia"}
-                      </Link>
-                      <Link
-                        href={`/predicas/${sermon.slug}`}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#1B365D] hover:underline"
-                      >
-                        Ver detalle
-                        <ArrowRight className="size-3.5" aria-hidden />
-                      </Link>
-                    </div>
-                  </article>
-                );
-              })}
+            <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredSermons.map((sermon) => (
+                <SermonCard key={sermon.id} sermon={sermon} onPlay={setModalSermon} />
+              ))}
             </div>
           ) : (
             <div className="mt-9 rounded-3xl border border-dashed border-[#4A6B5D]/30 bg-[#FAF8F5] p-8 text-center sm:p-12">
@@ -370,17 +357,20 @@ export function SermonsArchive({
                   : "Prueba limpiando el buscador o seleccionando otra categoría temática."}
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
-                <Link
-                  href="/en-vivo"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#4A6B5D] px-6 text-sm font-semibold text-[#FAF8F5] transition hover:bg-[#385448]"
-                >
+                {sermons.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => { setSelectedTheme("Todos"); setQuery(""); }}
+                    className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-[#1B365D] px-6 text-sm font-semibold text-[#FAF8F5] transition hover:bg-[#284875]"
+                  >
+                    Ver todas las prédicas
+                  </button>
+                )}
+                <Link href="/en-vivo" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#4A6B5D] px-6 text-sm font-semibold text-[#FAF8F5] transition hover:bg-[#385448]">
                   <Radio className="size-4" aria-hidden />
                   Ir a En Vivo
                 </Link>
-                <Link
-                  href="/biblia"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#1B365D]/15 bg-[#EEF3F0] px-6 text-sm font-semibold text-[#1B365D] transition hover:bg-[#FAF8F5]"
-                >
+                <Link href="/biblia" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#1B365D]/15 bg-[#EEF3F0] px-6 text-sm font-semibold text-[#1B365D] transition hover:bg-[#FAF8F5]">
                   <BookOpen className="size-4" aria-hidden />
                   Abrir Biblia RVR1960
                 </Link>
@@ -390,76 +380,16 @@ export function SermonsArchive({
         </div>
       </section>
 
-      {/* Modal reproductor de prédica */}
-      {modalSermon && modalSermon.embedUrl && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="sermon-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#141B24]/70 p-4 backdrop-blur-sm"
-          onClick={() => setModalSermon(null)}
-        >
-          <div
-            className="w-full max-w-4xl overflow-hidden rounded-3xl border border-[#FAF8F5]/20 bg-[#1B365D] p-4 text-[#FAF8F5] shadow-[0_25px_60px_-15px_rgba(20,27,36,0.6)] sm:p-6"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="mb-4 flex items-start justify-between gap-4">
-              <div>
-                <p className="text-xs font-semibold tracking-wider text-[#C88A36] uppercase">
-                  {modalSermon.scripture ?? "Prédica"}
-                </p>
-                <h3 id="sermon-modal-title" className="mt-1 font-serif text-xl font-semibold sm:text-2xl">
-                  {modalSermon.title}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setModalSermon(null)}
-                aria-label="Cerrar reproductor"
-                className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#FAF8F5]/12 text-[#FAF8F5] transition hover:bg-[#FAF8F5]/24"
-              >
-                <X className="size-5" />
-              </button>
-            </div>
-
-            <div className="aspect-video overflow-hidden rounded-2xl bg-[#141B24]">
-              <iframe
-                src={modalSermon.embedUrl}
-                title={modalSermon.title}
-                className="h-full w-full border-0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              />
-            </div>
-
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <Link
-                href={modalSermon.scripture ? `/biblia?ref=${encodeURIComponent(modalSermon.scripture)}` : "/biblia"}
-                onClick={() => setModalSermon(null)}
-                className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#FAF8F5]/12 px-4 text-xs font-semibold text-[#FAF8F5] hover:bg-[#FAF8F5]/20"
-              >
-                <BookOpen className="size-4 text-[#C88A36]" aria-hidden />
-                Leer pasaje en /biblia
-              </Link>
-              <Link
-                href={`/predicas/${modalSermon.slug}`}
-                onClick={() => setModalSermon(null)}
-                className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#C88A36] px-5 text-xs font-semibold text-[#FAF8F5] hover:bg-[#B07628]"
-              >
-                Ver ficha completa
-                <ArrowRight className="size-3.5" aria-hidden />
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Separador curvo hacia Footer */}
       <div aria-hidden className="-mt-1 bg-[#F2EFE9] leading-none">
         <svg viewBox="0 0 1440 64" fill="none" className="h-8 w-full sm:h-12" preserveAspectRatio="none">
           <path d="M0,32 C360,68 1080,0 1440,36 L1440,64 L0,64 Z" className="fill-[#1B365D]" />
         </svg>
       </div>
+
+      {/* Modal reproductor */}
+      {modalSermon && (
+        <SermonModal sermon={modalSermon} onClose={() => setModalSermon(null)} />
+      )}
     </>
   );
 }

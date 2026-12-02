@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Calendar, Gamepad2, Sparkles } from "lucide-react";
 import { BibleTriviaGame } from "@/components/games/BibleTriviaGame";
 import { FaithWheelGame } from "@/components/games/FaithWheelGame";
+import { QuickBibleChallenge } from "@/components/games/QuickBibleChallenge";
 import { getPublishedGames, getUpcomingEvents } from "@/lib/content/public-data";
 import { pageMetadata } from "@/lib/seo";
 
@@ -52,6 +53,12 @@ export default async function GamesPage() {
               Ir a Trivia Bíblica
               <ArrowRight className="size-4" aria-hidden />
             </a>
+            <a
+              href="#desafio-rapido"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#4A6B5D]/20 bg-[#EEF3F0] px-6 text-sm font-semibold text-[#385448] transition hover:bg-[#4A6B5D] hover:text-[#FAF8F5]"
+            >
+              Modo rápido con reloj
+            </a>
           </div>
         </div>
       </section>
@@ -68,6 +75,7 @@ export default async function GamesPage() {
         <div className="mx-auto max-w-7xl space-y-12 px-5 sm:px-8 lg:px-12">
           <FaithWheelGame />
           <BibleTriviaGame />
+          <QuickBibleChallenge />
 
           {cmsGames.length > 0 && (
             <div className="pt-4">

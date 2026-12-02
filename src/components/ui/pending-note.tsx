@@ -6,11 +6,11 @@ export function PendingNote({ children, className }: { children: React.ReactNode
   return (
     <div
       className={cn(
-        "flex items-start gap-3 rounded-lg border border-dashed border-gold/60 bg-ivory px-4 py-3 text-sm text-night/80",
+        "flex items-start gap-3 rounded-2xl border border-dashed border-[#C88A36]/55 bg-[#FAF8F5]/90 px-4 py-3 text-sm leading-6 text-[#525B56]",
         className,
       )}
     >
-      <Clock className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
+      <Clock className="mt-0.5 size-4 shrink-0 text-[#C88A36]" aria-hidden />
       <div>{children}</div>
     </div>
   );
