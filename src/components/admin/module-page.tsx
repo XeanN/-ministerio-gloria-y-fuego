@@ -73,7 +73,7 @@ export async function AdminModulePage({
                 <label className="space-y-1.5 text-sm font-medium">
                   Categoría
                   <select name="categoryId" className={selectClass}>
-                    <option value="">Sin categoría</option>
+                    <option value="">Detectar según el texto</option>
                     {cats.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                   </select>
                 </label>
@@ -205,7 +205,7 @@ export async function AdminModulePage({
                             <label className="space-y-1.5 text-sm font-medium">
                               Categoría
                               <select name="categoryId" defaultValue={row.categoryId ?? ""} className={selectClass}>
-                                <option value="">Sin categoría</option>
+                                <option value="">Detectar según el texto</option>
                                 {cats.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                               </select>
                             </label>

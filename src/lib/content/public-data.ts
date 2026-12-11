@@ -1,10 +1,10 @@
 import { eq, and, gte, desc } from "drizzle-orm";
 import { getDb, isDatabaseConfigured } from "@/lib/db";
-import { events, posts, resources, sermons, testimonials, games, gameQuestions, liveStreams } from "@/lib/db/schema";
+import { categories, events, posts, resources, sermons, testimonials, games, gameQuestions, liveStreams } from "@/lib/db/schema";
 
 export async function getPublishedPosts() {
   if (!isDatabaseConfigured()) return [];
-  return getDb().select({ id: posts.id, title: posts.title, slug: posts.slug, excerpt: posts.excerpt, body: posts.body, publishedAt: posts.publishedAt }).from(posts).where(eq(posts.status, "published")).orderBy(desc(posts.publishedAt));
+  return getDb().select({ id: posts.id, title: posts.title, slug: posts.slug, excerpt: posts.excerpt, body: posts.body, publishedAt: posts.publishedAt, categorySlug: categories.slug }).from(posts).leftJoin(categories, eq(posts.categoryId, categories.id)).where(eq(posts.status, "published")).orderBy(desc(posts.publishedAt));
 }
 export async function getPost(slug: string) {
   if (!isDatabaseConfigured()) return null;

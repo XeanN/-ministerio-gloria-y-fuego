@@ -1,6 +1,25 @@
 export type SpiritualTheme = "Oración" | "Fe y Esperanza" | "Familia" | "Palabra Viva";
 
-export type StudyTheme = "Fundamentos de Fe" | "Oración" | "Familia" | "Vida Cristiana";
+/** Categorías oficiales de enseñanzas: las usan el filtro de /ensenanzas y el selector de /admin/contenido. */
+export const STUDY_THEMES = ["Fundamentos de Fe", "Oración", "Familia", "Vida Cristiana"] as const;
+export type StudyTheme = (typeof STUDY_THEMES)[number];
+
+/** Slug fijo de cada categoría oficial en la tabla `categories`. */
+export const STUDY_THEME_SLUGS: Record<StudyTheme, string> = {
+  "Fundamentos de Fe": "fundamentos-de-fe",
+  "Oración": "oracion",
+  "Familia": "familia",
+  "Vida Cristiana": "vida-cristiana",
+};
+
+/** Categoría oficial a partir del slug guardado en `categories` (null si no es oficial). */
+export function studyThemeFromSlug(slug: string | null | undefined): StudyTheme | null {
+  return (Object.keys(STUDY_THEME_SLUGS) as StudyTheme[]).find((theme) => STUDY_THEME_SLUGS[theme] === slug) ?? null;
+}
+
+export function isStudyTheme(value: unknown): value is StudyTheme {
+  return typeof value === "string" && (STUDY_THEMES as readonly string[]).includes(value);
+}
 
 export function inferSermonTheme(input: {
   title: string;
@@ -28,7 +47,9 @@ export function inferSermonTheme(input: {
   return "Palabra Viva";
 }
 
-export function inferStudyFocus(input: { title: string; excerpt?: string | null; body: string }): StudyTheme {
+/** Usa la categoría elegida en el panel; si no hay, la deduce del texto. */
+export function inferStudyFocus(input: { title: string; excerpt?: string | null; body: string; category?: string | null }): StudyTheme {
+  if (isStudyTheme(input.category)) return input.category;
   const haystack = `${input.title} ${input.excerpt ?? ""} ${input.body}`.toLowerCase();
   if (haystack.includes("oraci") || haystack.includes("ayuno") || haystack.includes("interces")) return "Oración";
   if (

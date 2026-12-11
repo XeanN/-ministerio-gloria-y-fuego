@@ -3,7 +3,8 @@
 
 import { getDb } from "@/lib/db";
 import { events, liveStreams, posts, resources, sermons, categories as categoriesTable, expenses } from "@/lib/db/schema";
-import { ilike, and, eq, desc } from "drizzle-orm";
+import { ilike, and, eq, desc, inArray } from "drizzle-orm";
+import { STUDY_THEMES, STUDY_THEME_SLUGS } from "@/lib/content/study-helpers";
 import type { CMSModule } from "@/features/cms/schemas";
 
 export type Row = {
@@ -31,9 +32,24 @@ export function toDatetimeLocal(date: Date | null | undefined): string {
   return new Date(date.getTime() - 5 * 60 * 60 * 1000).toISOString().slice(0, 16);
 }
 
+/** Las 4 categorías oficiales de /ensenanzas; crea las que falten (sin migración: son datos). */
 export async function fetchCategories(): Promise<{ id: string; name: string }[]> {
   const db = getDb();
-  return db.select({ id: categoriesTable.id, name: categoriesTable.name }).from(categoriesTable);
+  const slugs = STUDY_THEMES.map((theme) => STUDY_THEME_SLUGS[theme]);
+  const read = () => db.select({ id: categoriesTable.id, slug: categoriesTable.slug }).from(categoriesTable).where(inArray(categoriesTable.slug, slugs));
+  let rows = await read();
+  const missing = STUDY_THEMES.filter((theme) => !rows.some((r) => r.slug === STUDY_THEME_SLUGS[theme]));
+  if (missing.length) {
+    await db.insert(categoriesTable)
+      .values(missing.map((name) => ({ id: crypto.randomUUID(), name, slug: STUDY_THEME_SLUGS[name] })))
+      .onConflictDoNothing({ target: categoriesTable.slug });
+    rows = await read();
+  }
+  // Nombre oficial exacto (el mismo texto que filtra /ensenanzas), en el orden de los filtros públicos.
+  return STUDY_THEMES.flatMap((name) => {
+    const row = rows.find((r) => r.slug === STUDY_THEME_SLUGS[name]);
+    return row ? [{ id: row.id, name }] : [];
+  });
 }
 
 export async function fetchModuleRows(

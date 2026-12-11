@@ -1,5 +1,6 @@
 import { TeachingsPath, type TeachingPostItem } from "@/components/teachings/TeachingsPath";
 import { getPublishedPosts } from "@/lib/content/public-data";
+import { studyThemeFromSlug } from "@/lib/content/study-helpers";
 import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -17,6 +18,7 @@ export default async function TeachingsPage() {
     slug: item.slug,
     excerpt: item.excerpt,
     body: item.body,
+    category: studyThemeFromSlug(item.categorySlug),
     publishedAt: item.publishedAt ? item.publishedAt.toISOString() : null,
   }));
 

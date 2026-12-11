@@ -17,6 +17,8 @@ export type TeachingPostItem = {
   slug: string;
   excerpt: string | null;
   body: string;
+  /** Categoría elegida en /admin/contenido (null = se deduce del texto). */
+  category: string | null;
   publishedAt: string | null;
 };
 
