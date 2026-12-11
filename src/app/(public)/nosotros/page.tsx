@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Calendar, Compass, Eye, Heart, MapPin, Sparkles } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
@@ -6,7 +5,7 @@ import { siteConfig } from "@/lib/site";
 import { formatSchedule, formatScheduleStart } from "@/features/admin-settings/fields";
 import { getPublicSchedule } from "@/lib/content/settings";
 import { getSectionImages } from "@/lib/content/section-images";
-import { isRemoteImage } from "@/lib/media/r2-public-url";
+import { FramedImage } from "@/components/media/FramedImage";
 
 export const metadata = pageMetadata({
   title: "Nosotros",
@@ -89,13 +88,11 @@ export default async function NosotrosPage() {
 
           <div className="relative mx-auto w-full max-w-[490px] lg:max-w-none">
             <div className="relative aspect-[4/3.6] overflow-hidden rounded-3xl border border-[#FAF8F5]/80 bg-[#F2EFE9] shadow-[0_20px_50px_-15px_rgba(27,54,93,0.2)]">
-              <Image
-                src={images.nosotrosMain} unoptimized={isRemoteImage(images.nosotrosMain)}
-                alt="Reunión del Ministerio Gloria y Fuego en el Rímac"
-                fill
-                priority
+              <FramedImage
+                src={images.nosotrosMain}
+                alt="Reunión del Ministerio Gloria y Fuego en el Rímac" priority
                 sizes="(max-width: 1024px) 92vw, 44vw"
-                className="object-cover"
+                coverWhenLocal
               />
               <div
                 aria-hidden
@@ -123,12 +120,11 @@ export default async function NosotrosPage() {
       <section aria-labelledby="historia" className="bg-[#F2EFE9] py-16 md:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-12">
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-[#FAF8F5] shadow-[0_20px_50px_-15px_rgba(27,54,93,0.16)]">
-            <Image
-              src={images.nosotrosFamilies} unoptimized={isRemoteImage(images.nosotrosFamilies)}
+            <FramedImage
+              src={images.nosotrosFamilies}
               alt="Miembros y familias del Ministerio Gloria y Fuego en el Rímac"
-              fill
               sizes="(max-width: 1024px) 92vw, 46vw"
-              className="object-cover"
+              coverWhenLocal
             />
           </div>
 
@@ -164,12 +160,11 @@ export default async function NosotrosPage() {
           </div>
 
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-[#F2EFE9] shadow-[0_20px_50px_-15px_rgba(27,54,93,0.16)] lg:order-2">
-            <Image
-              src={images.nosotrosWorship} unoptimized={isRemoteImage(images.nosotrosWorship)}
+            <FramedImage
+              src={images.nosotrosWorship}
               alt="Tiempo de adoración y oración en la congregación"
-              fill
               sizes="(max-width: 1024px) 92vw, 46vw"
-              className="object-cover"
+              coverWhenLocal
             />
           </div>
         </div>
@@ -179,12 +174,11 @@ export default async function NosotrosPage() {
       <section aria-labelledby="vision" className="bg-[#EEF3F0] py-16 md:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-12">
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-[#FAF8F5] shadow-[0_20px_50px_-15px_rgba(27,54,93,0.16)]">
-            <Image
-              src={images.nosotrosUnity} unoptimized={isRemoteImage(images.nosotrosUnity)}
+            <FramedImage
+              src={images.nosotrosUnity}
               alt="Comunidad reunida aprendiendo y orando en unidad"
-              fill
               sizes="(max-width: 1024px) 92vw, 46vw"
-              className="object-cover"
+              coverWhenLocal
             />
           </div>
 

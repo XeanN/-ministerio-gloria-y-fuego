@@ -3,7 +3,6 @@
 // Consume: resources-data.ts, ResourcePreviewModal. Recibe items de DB vía prop.
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Compass, Eye, Heart, Users } from "lucide-react";
 import {
@@ -17,7 +16,7 @@ import {
   type ResourceCategory,
 } from "./resources-data";
 import { ResourcePreviewModal } from "./ResourcePreviewModal";
-import { isRemoteImage } from "@/lib/media/r2-public-url";
+import { FramedImage } from "@/components/media/FramedImage";
 
 /** Imágenes editables desde /admin/configuracion: portada general y destacados por id. */
 export type ResourceImages = { fallback: string; curated: Record<string, string> };
@@ -119,13 +118,12 @@ export function ResourcesCatalog({ publishedItems, images }: { publishedItems: P
             className="group flex flex-col overflow-hidden rounded-3xl border border-[#1B365D]/10 bg-[#FAF8F5] shadow-[0_10px_40px_-15px_rgba(27,54,93,0.12)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_50px_-15px_rgba(27,54,93,0.18)]"
           >
             <div className="relative aspect-[16/10] overflow-hidden bg-[#F2EFE9]">
-              <Image
+              <FramedImage
                 src={card.coverImage}
-                unoptimized={isRemoteImage(card.coverImage)}
                 alt={card.title}
-                fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                className="transition-transform duration-500 group-hover:scale-[1.04]"
+                coverWhenLocal
               />
               <div
                 aria-hidden

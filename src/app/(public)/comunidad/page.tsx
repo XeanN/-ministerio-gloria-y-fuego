@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, CalendarDays, Heart, MapPin, ShieldCheck, Sparkles, Users } from "lucide-react";
 import { getPublicTestimonials } from "@/lib/content/public-data";
@@ -6,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 import { getPublicSchedule } from "@/lib/content/settings";
 import { siteConfig, whatsappLink } from "@/lib/site";
 import { getSectionImages } from "@/lib/content/section-images";
-import { isRemoteImage } from "@/lib/media/r2-public-url";
+import { FramedImage } from "@/components/media/FramedImage";
 
 export const dynamic = "force-dynamic";
 export const metadata = pageMetadata({
@@ -133,13 +132,11 @@ export default async function CommunityPage() {
 
           <div className="relative mx-auto w-full max-w-2xl lg:ml-auto">
             <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-[#FAF8F5]/80 bg-[#F2EFE9] shadow-[0_20px_50px_-15px_rgba(27,54,93,0.2)]">
-              <Image
-                src={images.comunidadMain} unoptimized={isRemoteImage(images.comunidadMain)}
-                alt="Miembros y familias reunidos en el Ministerio Gloria y Fuego"
-                fill
-                priority
+              <FramedImage
+                src={images.comunidadMain}
+                alt="Miembros y familias reunidos en el Ministerio Gloria y Fuego" priority
                 sizes="(max-width: 1024px) 92vw, 52vw"
-                className="object-cover"
+                coverWhenLocal
               />
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#1B365D]/45 via-transparent to-transparent" />
               <div className="absolute right-4 bottom-4 left-4 rounded-2xl border border-[#FAF8F5]/40 bg-[#FAF8F5]/90 p-5 shadow-[0_10px_40px_-15px_rgba(27,54,93,0.18)] backdrop-blur-md sm:right-6 sm:bottom-6 sm:left-6 sm:p-6">
@@ -283,12 +280,11 @@ export default async function CommunityPage() {
 
           <div className="mt-9 grid auto-rows-[minmax(13rem,auto)] gap-4 md:grid-cols-12">
             <article className="relative min-h-[22rem] overflow-hidden rounded-3xl bg-[#1B365D] shadow-[0_20px_50px_-15px_rgba(27,54,93,0.18)] md:col-span-7 md:row-span-2">
-              <Image
-                src={moments[0].src} unoptimized={isRemoteImage(moments[0].src)}
+              <FramedImage
+                src={moments[0].src}
                 alt={moments[0].alt}
-                fill
                 sizes="(max-width: 768px) 100vw, 58vw"
-                className="object-cover"
+                coverWhenLocal
               />
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#1B365D]/85 via-[#1B365D]/15 to-transparent" />
               <div className="absolute right-6 bottom-6 left-6 text-[#FAF8F5]">
@@ -314,12 +310,11 @@ export default async function CommunityPage() {
             ) : (
               <>
                 <article className="relative min-h-[13rem] overflow-hidden rounded-3xl bg-[#EEF3F0] shadow-[0_10px_40px_-15px_rgba(27,54,93,0.12)] md:col-span-5">
-                  <Image
-                    src={moments[2].src} unoptimized={isRemoteImage(moments[2].src)}
+                  <FramedImage
+                    src={moments[2].src}
                     alt={moments[2].alt}
-                    fill
                     sizes="(max-width: 768px) 100vw, 40vw"
-                    className="object-cover"
+                    coverWhenLocal
                   />
                 </article>
                 <article className="flex flex-col justify-between rounded-3xl bg-[#E8EEF5] p-6 shadow-[0_10px_40px_-15px_rgba(27,54,93,0.12)] md:col-span-5">
@@ -349,12 +344,11 @@ export default async function CommunityPage() {
                 key={moment.src}
                 className="group relative aspect-[16/10] overflow-hidden rounded-3xl border border-[#1B365D]/10 bg-[#F2EFE9] shadow-[0_10px_40px_-15px_rgba(27,54,93,0.12)]"
               >
-                <Image
-                  src={moment.src} unoptimized={isRemoteImage(moment.src)}
+                <FramedImage
+                  src={moment.src}
                   alt={moment.alt}
-                  fill
-                  sizes="(max-width: 640px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 640px) 100vw, 33vw" className="transition-transform duration-500 group-hover:scale-105"
+                  coverWhenLocal
                 />
                 <figcaption className="sr-only">{moment.alt}</figcaption>
               </figure>

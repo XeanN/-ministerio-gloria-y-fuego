@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, BookOpen, Calendar, Clock, ExternalLink, FileText } from "lucide-react";
-import Image from "next/image";
+import { FramedImage } from "@/components/media/FramedImage";
 
 type ContentDetailProps = {
   title: string;
@@ -49,8 +49,8 @@ export function ContentDetail({
           </Link>
 
           {coverUrl && (
-            <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-3xl bg-[#F2EFE9]">
-              <Image src={coverUrl} alt={title} fill unoptimized priority sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />
+            <div className="mt-8 overflow-hidden rounded-3xl">
+              <FramedImage src={coverUrl} alt={title} priority layout="natural" maxHeightClass="max-h-[40rem]" sizes="(min-width: 768px) 768px, 100vw" />
             </div>
           )}
           <article className="mt-8 rounded-3xl border border-[#1B365D]/10 bg-[#F2EFE9]/55 p-6 shadow-[0_20px_50px_-15px_rgba(27,54,93,0.12)] sm:p-10">

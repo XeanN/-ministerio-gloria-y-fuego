@@ -3,7 +3,6 @@
 // Consume: SermonCard, SermonModal, sermons-types. Provee la página completa /predicas.
 
 import { useEffect, useMemo, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -20,13 +19,13 @@ import {
 import { getSermonStudyGuide, inferSermonTheme } from "@/lib/content/study-helpers";
 import { SermonCard } from "./SermonCard";
 import { SermonModal } from "./SermonModal";
-import { isRemoteImage } from "@/lib/media/r2-public-url";
 import {
   SERMON_THEMES,
   sermonShareUrl,
   type SermonListItem,
   type SermonTheme,
 } from "./sermons-types";
+import { FramedImage } from "@/components/media/FramedImage";
 
 export type { SermonListItem };
 
@@ -121,13 +120,11 @@ export function SermonsArchive({
                   </div>
                 ) : (
                   <div className="relative aspect-video">
-                    <Image
-                      src={featured.coverUrl || featuredImage} unoptimized={isRemoteImage(featured.coverUrl || featuredImage)}
-                      alt={featured.title}
-                      fill
-                      priority
+                    <FramedImage
+                      src={featured.coverUrl || featuredImage}
+                      alt={featured.title} priority
                       sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover"
+                    coverWhenLocal
                     />
                   </div>
                 )}
@@ -250,13 +247,11 @@ export function SermonsArchive({
                 </div>
               </div>
               <div className="relative aspect-video overflow-hidden rounded-3xl border border-[#FAF8F5]/75 bg-[#1B365D] shadow-[0_20px_50px_-15px_rgba(27,54,93,0.22)]">
-                <Image
-                  src={visitImage} unoptimized={isRemoteImage(visitImage)}
-                  alt="Reunión dominical del Ministerio Gloria y Fuego"
-                  fill
-                  priority
+                <FramedImage
+                  src={visitImage}
+                  alt="Reunión dominical del Ministerio Gloria y Fuego" priority
                   sizes="(max-width: 1024px) 100vw, 48vw"
-                  className="object-cover"
+                  coverWhenLocal
                 />
                 <div
                   aria-hidden

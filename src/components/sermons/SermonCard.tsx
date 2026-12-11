@@ -2,12 +2,11 @@
 // Tarjeta de prédica individual: miniatura, metadatos, punto clave y acciones.
 // Consumido por: SermonsArchive. Recibe onPlay para abrir el modal de video.
 
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Play, Share2 } from "lucide-react";
 import { getSermonStudyGuide } from "@/lib/content/study-helpers";
 import { estimateSermonTag, sermonShareUrl, type SermonListItem } from "./sermons-types";
-import { isRemoteImage } from "@/lib/media/r2-public-url";
+import { FramedImage } from "@/components/media/FramedImage";
 
 type Props = {
   sermon: SermonListItem;
@@ -27,13 +26,12 @@ export function SermonCard({ sermon, onPlay, fallbackImage }: Props) {
     <article className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-[#1B365D]/10 bg-[#FAF8F5] shadow-[0_10px_40px_-15px_rgba(27,54,93,0.12)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_-15px_rgba(27,54,93,0.18)]">
       <div>
         <div className="relative aspect-video overflow-hidden bg-[#1B365D]">
-          <Image
+          <FramedImage
             src={image}
-            unoptimized={isRemoteImage(image)}
             alt={sermon.title}
-            fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover opacity-80 transition-transform duration-500 group-hover:scale-105"
+            className="transition-transform duration-500 group-hover:scale-105"
+            coverWhenLocal
           />
           <div
             aria-hidden

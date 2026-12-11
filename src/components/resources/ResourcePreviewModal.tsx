@@ -2,11 +2,10 @@
 // Modal de vista previa con guía de aplicación paso a paso.
 // Consumido por: ResourcesCatalog. Muestra detalles del CatalogCard seleccionado.
 
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Download, Sparkles, X } from "lucide-react";
 import { type CatalogCard } from "./resources-data";
-import { isRemoteImage } from "@/lib/media/r2-public-url";
+import { FramedImage } from "@/components/media/FramedImage";
 
 type Props = {
   item: CatalogCard;
@@ -27,7 +26,7 @@ export function ResourcePreviewModal({ item, onClose }: Props) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="relative aspect-[16/8] bg-[#1B365D]">
-          <Image src={item.coverImage} unoptimized={isRemoteImage(item.coverImage)} alt={item.title} fill sizes="576px" className="object-cover" />
+          <FramedImage src={item.coverImage} alt={item.title} sizes="576px" coverWhenLocal />
           <div
             aria-hidden
             className="absolute inset-0 bg-gradient-to-t from-[#1B365D]/85 via-[#1B365D]/20 to-transparent"

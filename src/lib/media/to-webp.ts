@@ -1,7 +1,9 @@
-// Conversión nativa a WebP en el navegador con <canvas> (sin librerías): máx. 1600 px de ancho, calidad 0.85.
+// Conversión nativa a WebP en el navegador con <canvas> (sin librerías): máx. 1600 px de ancho y 2400 px de alto
+// (flyers verticales incluidos, sin recortar), calidad 0.85. JPG/PNG/GIF → WebP; un WebP se sube tal cual.
 // Sin dependencias. Usado por: components/admin/R2ImageField.tsx.
 
 const MAX_WIDTH = 1600;
+const MAX_HEIGHT = 2400;
 const QUALITY = 0.85;
 
 function loadImage(file: File): Promise<HTMLImageElement> {
@@ -20,7 +22,8 @@ export async function toWebp(file: File): Promise<File> {
   if (!file.type.startsWith("image/")) throw new Error("Selecciona un archivo de imagen.");
 
   const img = await loadImage(file);
-  const scale = img.naturalWidth > MAX_WIDTH ? MAX_WIDTH / img.naturalWidth : 1;
+  // Se reduce proporcionalmente (nunca se recorta) hasta caber en 1600 × 2400.
+  const scale = Math.min(1, MAX_WIDTH / img.naturalWidth, MAX_HEIGHT / img.naturalHeight);
   const width = Math.max(1, Math.round(img.naturalWidth * scale));
   const height = Math.max(1, Math.round(img.naturalHeight * scale));
 

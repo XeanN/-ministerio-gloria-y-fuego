@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Calendar, HandHeart, HeartHandshake, MapPin, Radio, Sparkles, Users } from "lucide-react";
 import { Hero } from "@/components/hero/Hero";
@@ -7,7 +6,7 @@ import { siteConfig } from "@/lib/site";
 import { formatSchedule, formatScheduleStart } from "@/features/admin-settings/fields";
 import { getPublicSchedule } from "@/lib/content/settings";
 import { getSectionImages } from "@/lib/content/section-images";
-import { isRemoteImage } from "@/lib/media/r2-public-url";
+import { FramedImage } from "@/components/media/FramedImage";
 
 const quickLinks = [
   {
@@ -202,21 +201,19 @@ export default async function HomePage() {
 
               <div className="grid grid-cols-2 gap-5">
                 <figure className="group relative aspect-[4/3] overflow-hidden rounded-3xl bg-[#F2EFE9] shadow-[0_10px_40px_-15px_rgba(27,54,93,0.12)]">
-                  <Image
-                    src={images.homeGallery1} unoptimized={isRemoteImage(images.homeGallery1)}
+                  <FramedImage
+                    src={images.homeGallery1}
                     alt="Hermanos compartiendo un tiempo de oración juntos"
-                    fill
-                    sizes="(max-width: 1024px) 48vw, 22vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    sizes="(max-width: 1024px) 48vw, 22vw" className="transition-transform duration-500 group-hover:scale-105"
+                    coverWhenLocal
                   />
                 </figure>
                 <figure className="group relative aspect-[4/3] overflow-hidden rounded-3xl bg-[#F2EFE9] shadow-[0_10px_40px_-15px_rgba(27,54,93,0.12)]">
-                  <Image
-                    src={images.homeGallery2} unoptimized={isRemoteImage(images.homeGallery2)}
+                  <FramedImage
+                    src={images.homeGallery2}
                     alt="Reunión dominical del Ministerio Gloria y Fuego"
-                    fill
-                    sizes="(max-width: 1024px) 48vw, 22vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    sizes="(max-width: 1024px) 48vw, 22vw" className="transition-transform duration-500 group-hover:scale-105"
+                    coverWhenLocal
                   />
                 </figure>
               </div>
@@ -224,12 +221,11 @@ export default async function HomePage() {
 
             {/* Fila inferior del Bento-Grid: foto amplia + cita bíblica en Salvia + foto detalle */}
             <figure className="group relative min-h-64 overflow-hidden rounded-3xl bg-[#F2EFE9] shadow-[0_10px_40px_-15px_rgba(27,54,93,0.12)] lg:col-span-5">
-              <Image
-                src={images.homeGallery3} unoptimized={isRemoteImage(images.homeGallery3)}
+              <FramedImage
+                src={images.homeGallery3}
                 alt="Momento de adoración y unidad en el Rímac"
-                fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                sizes="(max-width: 1024px) 100vw, 40vw" className="transition-transform duration-500 group-hover:scale-105"
+                coverWhenLocal
               />
               <div
                 aria-hidden
@@ -254,12 +250,11 @@ export default async function HomePage() {
             </blockquote>
 
             <figure className="group relative min-h-64 overflow-hidden rounded-3xl bg-[#F2EFE9] shadow-[0_10px_40px_-15px_rgba(27,54,93,0.12)] lg:col-span-3">
-              <Image
-                src={images.homeCommunity} unoptimized={isRemoteImage(images.homeCommunity)}
+              <FramedImage
+                src={images.homeCommunity}
                 alt="Encuentro comunitario del Ministerio Gloria y Fuego"
-                fill
-                sizes="(max-width: 1024px) 100vw, 25vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                sizes="(max-width: 1024px) 100vw, 25vw" className="transition-transform duration-500 group-hover:scale-105"
+                coverWhenLocal
               />
             </figure>
           </div>
@@ -283,23 +278,21 @@ export default async function HomePage() {
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:px-12">
           <div className="relative mx-auto w-full max-w-[490px] lg:max-w-none">
             <div className="relative aspect-[4/4.2] overflow-hidden rounded-3xl border border-[#FAF8F5]/80 bg-[#F2EFE9] shadow-[0_20px_50px_-15px_rgba(27,54,93,0.18)]">
-              <Image
-                src={images.homeFamilies} unoptimized={isRemoteImage(images.homeFamilies)}
+              <FramedImage
+                src={images.homeFamilies}
                 alt="Familias y niños compartiendo en las reuniones del Ministerio Gloria y Fuego en el Rímac"
-                fill
                 sizes="(max-width: 1024px) 92vw, 44vw"
-                className="object-cover"
+                coverWhenLocal
               />
             </div>
 
             <div className="absolute -right-2 -bottom-6 hidden w-44 overflow-hidden rounded-2xl border-2 border-[#FAF8F5] bg-[#F2EFE9] shadow-[0_20px_50px_-15px_rgba(27,54,93,0.22)] sm:block">
               <div className="relative aspect-[4/3]">
-                <Image
-                  src={images.homeFamilyEncounter} unoptimized={isRemoteImage(images.homeFamilyEncounter)}
+                <FramedImage
+                  src={images.homeFamilyEncounter}
                   alt="Encuentro familiar en la casa de oración"
-                  fill
                   sizes="176px"
-                  className="object-cover"
+                  coverWhenLocal
                 />
               </div>
             </div>
