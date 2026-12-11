@@ -120,7 +120,7 @@ export function EventRosterCard({
         <div>
           <p className="font-semibold text-night">{event.title}</p>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            {new Date(event.startsAt).toLocaleString("es-PE")}
+            {new Date(event.startsAt).toLocaleString("es-PE", { timeZone: "America/Lima" })}
             {event.location ? ` · ${event.location}` : ""}
           </p>
         </div>

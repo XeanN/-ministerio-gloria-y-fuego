@@ -17,8 +17,12 @@ import {
   type ResourceCategory,
 } from "./resources-data";
 import { ResourcePreviewModal } from "./ResourcePreviewModal";
+import { isRemoteImage } from "@/lib/media/r2-public-url";
 
-export function ResourcesCatalog({ publishedItems }: { publishedItems: PublishedResourceItem[] }) {
+/** Imágenes editables desde /admin/configuracion: portada general y destacados por id. */
+export type ResourceImages = { fallback: string; curated: Record<string, string> };
+
+export function ResourcesCatalog({ publishedItems, images }: { publishedItems: PublishedResourceItem[]; images: ResourceImages }) {
   const [selectedCategory, setSelectedCategory] = useState<"Todos" | ResourceCategory>("Todos");
   const [previewItem, setPreviewItem] = useState<CatalogCard | null>(null);
 
@@ -54,11 +58,12 @@ export function ResourcesCatalog({ publishedItems }: { publishedItems: Published
       href: `/recursos/${item.slug}`,
       bibleHref: "/biblia",
       bibleLabel: "Abrir Biblia RVR1960",
-      coverImage: "/images/reunion-gloria-y-fuego.jpeg",
+      coverImage: item.coverUrl || images.fallback,
     };
   });
 
-  const allCards = [...dbCards, ...CURATED_CATALOG];
+  const curatedCards = CURATED_CATALOG.map((card) => ({ ...card, coverImage: images.curated[card.id] ?? card.coverImage }));
+  const allCards = [...dbCards, ...curatedCards];
   const visibleCards =
     selectedCategory === "Todos"
       ? allCards
@@ -116,6 +121,7 @@ export function ResourcesCatalog({ publishedItems }: { publishedItems: Published
             <div className="relative aspect-[16/10] overflow-hidden bg-[#F2EFE9]">
               <Image
                 src={card.coverImage}
+                unoptimized={isRemoteImage(card.coverImage)}
                 alt={card.title}
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

@@ -11,6 +11,7 @@ import { getDb } from "@/lib/db";
 import { formatPgError } from "@/lib/db/pg-errors";
 import { auditLogs, members } from "@/lib/db/schema";
 import type { SimpleActionResult } from "./types";
+import { setAdminNotice } from "@/lib/admin/notice";
 
 const idSchema = z.string().uuid();
 
@@ -35,6 +36,7 @@ export async function setMemberActiveAction(id: string, active: boolean): Promis
       entityId: row.id,
     });
     revalidatePath("/admin/miembros");
+    await setAdminNotice("updated", active ? "Miembro reactivado." : "Miembro marcado como inactivo.");
     return { ok: true };
   } catch (error) {
     console.error("[setMemberActiveAction]", error);
@@ -65,6 +67,7 @@ export async function deleteMemberAction(id: string): Promise<SimpleActionResult
       metadata: { spiritualStage: row.spiritualStage },
     });
     revalidatePath("/admin/miembros");
+    await setAdminNotice("deleted", "Miembro eliminado.");
     return { ok: true };
   } catch (error) {
     console.error("[deleteMemberAction]", error);

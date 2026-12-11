@@ -3,6 +3,8 @@ import { ArrowRight, HeartHandshake, ScrollText, ShieldCheck, Sparkles } from "l
 import { DonationTabs } from "@/components/donations/DonationTabs";
 import { getPublicSettings } from "@/lib/content/settings";
 import { pageMetadata } from "@/lib/seo";
+import { getSectionImages } from "@/lib/content/section-images";
+import { siteConfig } from "@/lib/site";
 
 // Las cuentas se editan en /admin/configuracion (site.ts como respaldo).
 export const dynamic = "force-dynamic";
@@ -33,7 +35,7 @@ const stewardshipPoints = [
 ] as const;
 
 export default async function ColaboraPage() {
-  const { donationAccounts } = await getPublicSettings();
+  const [{ donationAccounts }, images] = await Promise.all([getPublicSettings(), getSectionImages()]);
   return (
     <>
       {/* Encabezado sereno con versículo bíblico */}
@@ -78,7 +80,7 @@ export default async function ColaboraPage() {
       {/* Selector interactivo Nacional vs Internacional */}
       <section aria-label="Canales de colaboración" className="bg-[#F2EFE9] py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <DonationTabs accounts={donationAccounts} />
+          <DonationTabs accounts={donationAccounts} qrImage={images.colaboraQr || siteConfig.donationQrImage} />
         </div>
       </section>
 

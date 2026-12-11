@@ -17,6 +17,7 @@ export default async function TeachingPage({ params }: { params: Promise<{ slug:
   return (
     <ContentDetail
       title={item.title}
+      coverUrl={item.coverUrl}
       description={item.excerpt}
       body={item.body}
       backHref="/ensenanzas"

@@ -10,6 +10,7 @@ export type PublishedResourceItem = {
   description: string | null;
   fileUrl: string;
   fileType: string;
+  coverUrl: string | null;
 };
 
 export type CatalogCard = {

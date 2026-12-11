@@ -22,6 +22,7 @@ export default async function ActivitiesPage() {
     location: item.location,
     startsAt: item.startsAt.toISOString(),
     endsAt: item.endsAt?.toISOString() ?? null,
+    imageUrl: item.coverUrl,
   }));
   const [sunday] = await getPublicSchedule();
 

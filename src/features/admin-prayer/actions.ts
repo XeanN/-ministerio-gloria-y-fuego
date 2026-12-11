@@ -10,6 +10,7 @@ import { requirePermission } from "@/lib/auth/permissions";
 import { getDb } from "@/lib/db";
 import { formatPgError } from "@/lib/db/pg-errors";
 import { auditLogs, prayerAssignments, prayerNotes, prayerRequests, user } from "@/lib/db/schema";
+import { setAdminNotice } from "@/lib/admin/notice";
 
 const statusEnum = z.enum(["new", "assigned", "in_progress", "closed"]);
 
@@ -96,6 +97,7 @@ export async function savePrayerTrackingAction(input: {
 
     revalidatePath("/admin/peticiones");
     revalidatePath("/admin/dashboard");
+    await setAdminNotice("updated", "Seguimiento de la petición guardado.");
     return { ok: true };
   } catch (error) {
     console.error("[savePrayerTrackingAction]", error);
@@ -150,6 +152,7 @@ export async function removePrayerAssignmentAction(input: {
     });
 
     revalidatePath("/admin/peticiones");
+    await setAdminNotice("deleted", "Asignación quitada.");
     return { ok: true };
   } catch (error) {
     console.error("[removePrayerAssignmentAction]", error);
@@ -205,6 +208,7 @@ export async function addPrayerNoteAction(input: {
     });
 
     revalidatePath("/admin/peticiones");
+    await setAdminNotice("created", "Nota agregada a la petición.");
     return { ok: true };
   } catch (error) {
     console.error("[addPrayerNoteAction]", error);

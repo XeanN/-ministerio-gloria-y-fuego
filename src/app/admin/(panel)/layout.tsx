@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentAdmin, permissionMatrix } from "@/lib/auth/permissions";
+import { readAdminNotice } from "@/lib/admin/notice";
+import { AdminNoticeToast } from "@/components/admin/AdminNoticeToast";
 
 const nav = [
   ["Resumen", "/admin/dashboard", "dashboard:read"], ["Contenido", "/admin/contenido", "content:manage"], ["Prédicas", "/admin/predicas", "sermons:manage"],
@@ -13,6 +15,7 @@ const nav = [
 export default async function AdminPanelLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const current = await getCurrentAdmin();
   if (!current) redirect("/admin/ingresar");
+  const notice = await readAdminNotice();
   const visibleNav = nav.filter((item) => permissionMatrix[current.role].includes(item[2]));
   return <div className="min-h-screen bg-[#F2EFE9] font-sans text-[#1F2421] md:grid md:grid-cols-[250px_1fr]">
     <aside className="bg-[#1B365D] px-5 py-7 text-[#FAF8F5] md:min-h-screen">
@@ -30,6 +33,7 @@ export default async function AdminPanelLayout({ children }: Readonly<{ children
         </form>
       </header>
       <main className="p-5 sm:p-8">{children}</main>
+      <AdminNoticeToast notice={notice} />
     </div>
   </div>;
 }

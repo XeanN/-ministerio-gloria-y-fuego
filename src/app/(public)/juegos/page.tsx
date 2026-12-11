@@ -121,7 +121,7 @@ export default async function GamesPage() {
                     >
                       <span>{event.title}</span>
                       <span className="text-xs text-[#525B56]">
-                        {new Date(event.startsAt).toLocaleDateString("es-PE")}
+                        {new Date(event.startsAt).toLocaleDateString("es-PE", { timeZone: "America/Lima" })}
                       </span>
                     </Link>
                   </li>

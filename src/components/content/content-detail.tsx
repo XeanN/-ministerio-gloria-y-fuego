@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, BookOpen, Calendar, Clock, ExternalLink, FileText } from "lucide-react";
+import Image from "next/image";
 
 type ContentDetailProps = {
   title: string;
@@ -13,6 +14,8 @@ type ContentDetailProps = {
   actionHref?: string;
   actionLabel?: string;
   children?: React.ReactNode;
+  /** Portada subida a R2 desde el panel; se muestra sobre el artículo si existe. */
+  coverUrl?: string | null;
 };
 
 export function ContentDetail({
@@ -27,6 +30,7 @@ export function ContentDetail({
   actionHref,
   actionLabel,
   children,
+  coverUrl,
 }: ContentDetailProps) {
   const paragraphs = body.split(/\n{2,}/).filter((p) => p.trim().length > 0);
   const words = body.trim().split(/\s+/).filter(Boolean).length;
@@ -44,6 +48,11 @@ export function ContentDetail({
             Volver a {backLabel}
           </Link>
 
+          {coverUrl && (
+            <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-3xl bg-[#F2EFE9]">
+              <Image src={coverUrl} alt={title} fill unoptimized priority sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />
+            </div>
+          )}
           <article className="mt-8 rounded-3xl border border-[#1B365D]/10 bg-[#F2EFE9]/55 p-6 shadow-[0_20px_50px_-15px_rgba(27,54,93,0.12)] sm:p-10">
             <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#4A6B5D]">
               <span className="tracking-[0.16em] uppercase">Ministerio Gloria y Fuego</span>
@@ -56,7 +65,7 @@ export function ContentDetail({
               {publishedAt && (
                 <span className="inline-flex items-center gap-1 text-[#525B56]">
                   <Calendar className="size-3.5 text-[#C88A36]" aria-hidden />
-                  {new Date(publishedAt).toLocaleDateString("es-PE")}
+                  {new Date(publishedAt).toLocaleDateString("es-PE", { timeZone: "America/Lima" })}
                 </span>
               )}
               {readingMinutes && (

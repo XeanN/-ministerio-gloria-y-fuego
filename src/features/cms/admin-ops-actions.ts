@@ -32,6 +32,7 @@ import {
   updateUserSchema,
 } from "./schemas";
 import { resolveUniqueSlug } from "./slug-and-errors";
+import { setAdminNotice } from "@/lib/admin/notice";
 
 function throwPg(context: string, fallback: string, error: unknown): never {
   console.error(`[${context}]`, error);
@@ -57,6 +58,7 @@ export async function recordDonation(formData: FormData) {
     throwPg("recordDonation", "No se pudo registrar la colaboración", error);
   }
   revalidatePath("/admin/colaboraciones");
+  await setAdminNotice("created", "Colaboración registrada.");
 }
 
 export async function updatePrayerStatus(formData: FormData) {
@@ -81,6 +83,7 @@ export async function updatePrayerStatus(formData: FormData) {
     throwPg("updatePrayerStatus", "No se pudo actualizar la petición", error);
   }
   revalidatePath("/admin/peticiones");
+  await setAdminNotice("updated", "Estado de la petición actualizado.");
 }
 
 export async function createStaffAccount(formData: FormData) {
@@ -97,6 +100,7 @@ export async function createStaffAccount(formData: FormData) {
     throwPg("createStaffAccount", "No se pudo crear la cuenta (verifica que el correo no exista)", error);
   }
   revalidatePath("/admin/usuarios");
+  await setAdminNotice("created", "Cuenta del equipo creada.");
 }
 
 export async function updateUser(formData: FormData) {
@@ -112,6 +116,7 @@ export async function updateUser(formData: FormData) {
     throwPg("updateUser", "No se pudo actualizar el usuario", error);
   }
   revalidatePath("/admin/usuarios");
+  await setAdminNotice("updated", "Usuario actualizado.");
 }
 
 export async function createGame(formData: FormData) {
@@ -128,6 +133,7 @@ export async function createGame(formData: FormData) {
   }
   revalidatePath("/juegos");
   revalidatePath("/admin/juegos");
+  await setAdminNotice("created", "Juego creado.");
 }
 
 export async function updateGameStatus(formData: FormData) {
@@ -143,6 +149,7 @@ export async function updateGameStatus(formData: FormData) {
   }
   revalidatePath("/juegos");
   revalidatePath("/admin/juegos");
+  await setAdminNotice("updated", "Estado del juego actualizado.");
 }
 
 export async function addGameQuestion(formData: FormData) {
@@ -167,6 +174,7 @@ export async function addGameQuestion(formData: FormData) {
   }
   revalidatePath("/juegos");
   revalidatePath("/admin/juegos");
+  await setAdminNotice("created", "Pregunta agregada al juego.");
 }
 
 export async function createTestimonial(formData: FormData) {
@@ -182,6 +190,7 @@ export async function createTestimonial(formData: FormData) {
   }
   revalidatePath("/comunidad");
   revalidatePath("/admin/testimonios");
+  await setAdminNotice("created", "Testimonio registrado.");
 }
 
 export async function updateTestimonialStatus(formData: FormData) {
@@ -200,4 +209,5 @@ export async function updateTestimonialStatus(formData: FormData) {
   }
   revalidatePath("/comunidad");
   revalidatePath("/admin/testimonios");
+  await setAdminNotice("updated", "Estado del testimonio actualizado.");
 }

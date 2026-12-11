@@ -7,13 +7,17 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, Play, Share2 } from "lucide-react";
 import { getSermonStudyGuide } from "@/lib/content/study-helpers";
 import { estimateSermonTag, sermonShareUrl, type SermonListItem } from "./sermons-types";
+import { isRemoteImage } from "@/lib/media/r2-public-url";
 
 type Props = {
   sermon: SermonListItem;
   onPlay: (sermon: SermonListItem) => void;
+  /** Imagen general de /admin/configuracion cuando la prédica no tiene miniatura propia. */
+  fallbackImage: string;
 };
 
-export function SermonCard({ sermon, onPlay }: Props) {
+export function SermonCard({ sermon, onPlay, fallbackImage }: Props) {
+  const image = sermon.coverUrl || fallbackImage;
   const guide = getSermonStudyGuide(sermon);
   const bibleHref = sermon.scripture
     ? `/biblia?ref=${encodeURIComponent(sermon.scripture)}`
@@ -24,7 +28,8 @@ export function SermonCard({ sermon, onPlay }: Props) {
       <div>
         <div className="relative aspect-video overflow-hidden bg-[#1B365D]">
           <Image
-            src="/images/reunion-gloria-y-fuego.jpeg"
+            src={image}
+            unoptimized={isRemoteImage(image)}
             alt={sermon.title}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -60,7 +65,7 @@ export function SermonCard({ sermon, onPlay }: Props) {
               <span className="font-semibold text-[#1B365D]">{sermon.speaker}</span>
             )}
             {sermon.publishedAt && (
-              <span>{new Date(sermon.publishedAt).toLocaleDateString("es-PE")}</span>
+              <span>{new Date(sermon.publishedAt).toLocaleDateString("es-PE", { timeZone: "America/Lima" })}</span>
             )}
           </div>
           <h2 className="mt-2 font-serif text-xl font-semibold text-[#1F2421] group-hover:text-[#1B365D]">

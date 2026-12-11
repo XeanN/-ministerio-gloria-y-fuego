@@ -4,34 +4,34 @@ import { categories, events, posts, resources, sermons, testimonials, games, gam
 
 export async function getPublishedPosts() {
   if (!isDatabaseConfigured()) return [];
-  return getDb().select({ id: posts.id, title: posts.title, slug: posts.slug, excerpt: posts.excerpt, body: posts.body, publishedAt: posts.publishedAt, categorySlug: categories.slug }).from(posts).leftJoin(categories, eq(posts.categoryId, categories.id)).where(eq(posts.status, "published")).orderBy(desc(posts.publishedAt));
+  return getDb().select({ id: posts.id, title: posts.title, slug: posts.slug, excerpt: posts.excerpt, body: posts.body, publishedAt: posts.publishedAt, categorySlug: categories.slug, coverUrl: posts.coverUrl }).from(posts).leftJoin(categories, eq(posts.categoryId, categories.id)).where(eq(posts.status, "published")).orderBy(desc(posts.publishedAt));
 }
 export async function getPost(slug: string) {
   if (!isDatabaseConfigured()) return null;
-  const [item] = await getDb().select({ id: posts.id, title: posts.title, slug: posts.slug, excerpt: posts.excerpt, body: posts.body, publishedAt: posts.publishedAt }).from(posts).where(and(eq(posts.slug, slug), eq(posts.status, "published"))).limit(1);
+  const [item] = await getDb().select({ id: posts.id, title: posts.title, slug: posts.slug, excerpt: posts.excerpt, body: posts.body, publishedAt: posts.publishedAt, coverUrl: posts.coverUrl }).from(posts).where(and(eq(posts.slug, slug), eq(posts.status, "published"))).limit(1);
   return item ?? null;
 }
 export async function getPublishedSermons() {
   if (!isDatabaseConfigured()) return [];
-  return getDb().select({ id: sermons.id, title: sermons.title, slug: sermons.slug, description: sermons.description, speaker: sermons.speaker, videoUrl: sermons.videoUrl, scripture: sermons.scripture, publishedAt: sermons.publishedAt }).from(sermons).where(eq(sermons.status, "published")).orderBy(desc(sermons.publishedAt));
+  return getDb().select({ id: sermons.id, title: sermons.title, slug: sermons.slug, description: sermons.description, speaker: sermons.speaker, videoUrl: sermons.videoUrl, scripture: sermons.scripture, publishedAt: sermons.publishedAt, coverUrl: sermons.coverUrl }).from(sermons).where(eq(sermons.status, "published")).orderBy(desc(sermons.publishedAt));
 }
 export async function getSermon(slug: string) {
   if (!isDatabaseConfigured()) return null;
-  const [item] = await getDb().select({ id: sermons.id, title: sermons.title, slug: sermons.slug, description: sermons.description, speaker: sermons.speaker, videoUrl: sermons.videoUrl, scripture: sermons.scripture, publishedAt: sermons.publishedAt }).from(sermons).where(and(eq(sermons.slug, slug), eq(sermons.status, "published"))).limit(1);
+  const [item] = await getDb().select({ id: sermons.id, title: sermons.title, slug: sermons.slug, description: sermons.description, speaker: sermons.speaker, videoUrl: sermons.videoUrl, scripture: sermons.scripture, publishedAt: sermons.publishedAt, coverUrl: sermons.coverUrl }).from(sermons).where(and(eq(sermons.slug, slug), eq(sermons.status, "published"))).limit(1);
   return item ?? null;
 }
 export async function getPublishedResources() {
   if (!isDatabaseConfigured()) return [];
-  return getDb().select({ id: resources.id, title: resources.title, slug: resources.slug, description: resources.description, fileUrl: resources.fileUrl, fileType: resources.fileType }).from(resources).where(eq(resources.status, "published")).orderBy(desc(resources.createdAt));
+  return getDb().select({ id: resources.id, title: resources.title, slug: resources.slug, description: resources.description, fileUrl: resources.fileUrl, fileType: resources.fileType, coverUrl: resources.coverUrl }).from(resources).where(eq(resources.status, "published")).orderBy(desc(resources.createdAt));
 }
 export async function getResource(slug: string) {
   if (!isDatabaseConfigured()) return null;
-  const [item] = await getDb().select({ id: resources.id, title: resources.title, slug: resources.slug, description: resources.description, fileUrl: resources.fileUrl, fileType: resources.fileType }).from(resources).where(and(eq(resources.slug, slug), eq(resources.status, "published"))).limit(1);
+  const [item] = await getDb().select({ id: resources.id, title: resources.title, slug: resources.slug, description: resources.description, fileUrl: resources.fileUrl, fileType: resources.fileType, coverUrl: resources.coverUrl }).from(resources).where(and(eq(resources.slug, slug), eq(resources.status, "published"))).limit(1);
   return item ?? null;
 }
 export async function getUpcomingEvents() {
   if (!isDatabaseConfigured()) return [];
-  return getDb().select({ id: events.id, title: events.title, slug: events.slug, description: events.description, location: events.location, startsAt: events.startsAt, endsAt: events.endsAt }).from(events).where(and(eq(events.status, "published"), gte(events.startsAt, new Date()))).orderBy(events.startsAt);
+  return getDb().select({ id: events.id, title: events.title, slug: events.slug, description: events.description, location: events.location, startsAt: events.startsAt, endsAt: events.endsAt, coverUrl: events.coverUrl }).from(events).where(and(eq(events.status, "published"), gte(events.startsAt, new Date()))).orderBy(events.startsAt);
 }
 export async function getPublicTestimonials() {
   if (!isDatabaseConfigured()) return [];

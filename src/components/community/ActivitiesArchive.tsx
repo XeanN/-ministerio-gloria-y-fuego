@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { CalendarDays, Clock3, Download, MapPin, MessageCircle } from "lucide-react";
+import { ExpandableText } from "@/components/ui/expandable-text";
+import { EventCoverImage } from "./EventCoverImage";
 
 export type PublicEventItem = {
   id: string;
@@ -11,6 +13,7 @@ export type PublicEventItem = {
   location: string | null;
   startsAt: string;
   endsAt: string | null;
+  imageUrl: string | null;
 };
 
 type EventCategory = "Todos" | "General" | "Familias" | "Jóvenes" | "Oración";
@@ -112,6 +115,7 @@ function nextSundayEvent(address: string | null): PublicEventItem {
     location: address ?? "Av. Samuel Alcázar 348, Rímac, Lima, Perú",
     startsAt: `${y}-${m}-${d}T09:00:00-05:00`,
     endsAt: `${y}-${m}-${d}T13:00:00-05:00`,
+    imageUrl: null,
   };
 }
 
@@ -234,6 +238,7 @@ export function ActivitiesArchive({
                   <span className="text-xs font-semibold tracking-[0.12em] text-[#4A6B5D] uppercase">{date.month}</span>
                 </div>
                 <div>
+                  <EventCoverImage src={item.imageUrl} title={item.title} />
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-full bg-[#FAF8F5]/85 px-3 py-1 text-xs font-semibold text-[#1B365D]">
                       {category}
@@ -244,7 +249,7 @@ export function ActivitiesArchive({
                     </span>
                   </div>
                   <h3 className="mt-3 font-serif text-2xl font-semibold text-[#1F2421]">{item.title}</h3>
-                  {item.description && <p className="mt-2 text-sm leading-7 text-[#525B56]">{item.description}</p>}
+                  {item.description && <ExpandableText text={item.description} className="mt-2 text-sm leading-7 text-[#525B56]" />}
                   {item.location && (
                     <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[#1B365D]">
                       <MapPin className="size-3.5 text-[#C88A36]" aria-hidden="true" />

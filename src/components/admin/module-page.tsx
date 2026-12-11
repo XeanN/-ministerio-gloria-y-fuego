@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { MediaUploadField } from "@/components/admin/media-upload-field";
-import { R2ImageField } from "@/components/admin/R2ImageField";
+import { ModuleCoverField } from "@/components/admin/module-cover-field";
 import { DeleteButton } from "@/components/admin/delete-button";
 import { fetchModuleRows, toDatetimeLocal } from "@/components/admin/module-queries";
 
@@ -66,9 +66,6 @@ export async function AdminModulePage({
               <label className="space-y-1.5 text-sm font-medium md:col-span-2">
                 Contenido <Textarea name="body" rows={7} placeholder="Añade aquí el texto revisado por el ministerio" />
               </label>
-              <div className="md:col-span-2">
-                <R2ImageField name="coverUrl" label="Imagen de portada" section="contenido" help="Se convierte a WebP (máx. 1600 px) y se guarda en R2." />
-              </div>
               {cats.length > 0 && (
                 <label className="space-y-1.5 text-sm font-medium">
                   Categoría
@@ -112,6 +109,7 @@ export async function AdminModulePage({
               <label className="space-y-1.5 text-sm font-medium">Fecha del gasto <Input name="startsAt" type="date" required /></label>
             </>
           )}
+          <ModuleCoverField module={module} />
           {module !== "expenses" && (
             <label className="space-y-1.5 text-sm font-medium">
               Estado
@@ -198,9 +196,6 @@ export async function AdminModulePage({
                           <label className="space-y-1.5 text-sm font-medium md:col-span-2">
                             Extracto / descripción <Textarea name="description" rows={2} defaultValue={row.description ?? ""} />
                           </label>
-                          <div className="md:col-span-2">
-                            <R2ImageField name="coverUrl" label="Imagen de portada" section="contenido" defaultValue={row.coverUrl} />
-                          </div>
                           {cats.length > 0 && (
                             <label className="space-y-1.5 text-sm font-medium">
                               Categoría
@@ -266,6 +261,7 @@ export async function AdminModulePage({
                         </label>
                       )}
 
+                      <ModuleCoverField module={module} defaultValue={row.coverUrl} />
                       <label className="space-y-1.5 text-sm font-medium">
                         Estado
                         <select name="status" defaultValue={row.status} className={selectClass}>

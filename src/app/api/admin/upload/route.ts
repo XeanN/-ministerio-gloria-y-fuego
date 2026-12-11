@@ -17,6 +17,9 @@ const MAX_BYTES = 5 * 1024 * 1024;
 /** Carpeta del bucket por sección del panel y permiso necesario para subir en ella. */
 const SECTION_PERMISSION: Record<string, Permission> = {
   contenido: "content:manage",
+  actividades: "content:manage",
+  predicas: "sermons:manage",
+  recursos: "resources:manage",
   configuracion: "settings:manage",
 };
 

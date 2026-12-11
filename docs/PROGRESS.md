@@ -93,6 +93,12 @@
 - [x] `<R2ImageField />` sin URL externa: portada de `/admin/contenido` (crear y editar) y 19 imágenes de secciones públicas en `/admin/configuracion`
 - [x] Inicio, Hero, `/nosotros`, `/comunidad`, `/en-vivo` y `/predicas` usan la imagen subida o la actual de `/public/images` como respaldo
 - [x] `tsc`, `lint`, `build` y `cf:build` sin errores; Worker 3,76 MiB gzip
+- [x] Actividades: imagen subida a R2 (WebP) al crear/editar (migración `0004`, `events.cover_url`) y visible en `/actividades`
+- [x] Fechas del panel y de la web con `timeZone: "America/Lima"` (antes 09:00 se veía como 2:00 p. m. porque el servidor corre en UTC)
+- [x] Imágenes editables desde el panel: portada propia en Enseñanzas, Prédicas, Recursos y Actividades (migración `0005`: `sermons.cover_url`, `resources.cover_url`); en Configuración, miniatura general de prédicas, portada general y 6 destacados de recursos, y QR de Yape/Plin
+- [x] Aviso en el panel tras crear, editar o eliminar (`lib/admin/notice.ts` + `AdminNoticeToast`)
+- [x] Menú móvil con scroll propio (bloquea el fondo) y «Leer más» en descripciones largas de actividades
+- [x] Revisión responsive en 375 px y 768 px de las 13 páginas públicas: sin desbordes horizontales
 - [ ] Configurar `NEXT_PUBLIC_R2_PUBLIC_URL` (variable del Worker y `.env.local`) y habilitar el acceso público del bucket
 - [ ] La portada de enseñanzas (`coverUrl`) aún no se muestra en `/ensenanzas`
 - [ ] Recursos PDF siguen usando la subida con URL firmada (AWS SDK)

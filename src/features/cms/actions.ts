@@ -23,6 +23,11 @@ import {
   type ManagedContent,
 } from "./schemas";
 import { writeWithUniqueSlug } from "./slug-and-errors";
+import { setAdminNotice } from "@/lib/admin/notice";
+
+const CMS_LABELS: Record<CMSModule, string> = {
+  content: "El contenido", sermons: "La prédica", resources: "El recurso", events: "La actividad", streams: "La transmisión", expenses: "El gasto",
+};
 
 function throwPg(context: string, fallback: string, error: unknown): never {
   console.error(`[${context}]`, error);
@@ -57,6 +62,7 @@ export async function createCMSItem(module: CMSModule, formData: FormData) {
         id, title: value.title, slug, description: value.description || null, videoUrl,
         speaker: value.speaker || null, scripture: value.scripture || null, status: value.status,
         publishedAt, authorId: actor.user.id,
+        coverUrl: value.coverUrl || null,
       }));
     } else if (module === "resources") {
       if (!value.url) throw new Error("Agrega el enlace público del archivo.");
@@ -64,6 +70,7 @@ export async function createCMSItem(module: CMSModule, formData: FormData) {
       await writeWithUniqueSlug("resources", rawSlug, (slug) => db.insert(resources).values({
         id, title: value.title, slug, description: value.description || null, fileUrl,
         fileType: inferResourceFileType(fileUrl), status: value.status,
+        coverUrl: value.coverUrl || null,
       }));
     } else if (module === "events") {
       const startsAt = parseLimaDatetime(value.startsAt);
@@ -73,7 +80,7 @@ export async function createCMSItem(module: CMSModule, formData: FormData) {
       if (endsAt && endsAt < startsAt) throw new Error("La fecha de fin no puede ser anterior a la de inicio.");
       await writeWithUniqueSlug("events", rawSlug, (slug) => db.insert(events).values({
         id, title: value.title, slug, description: value.description || null,
-        location: value.location || null, startsAt, endsAt, status: value.status,
+        location: value.location || null, startsAt, endsAt, status: value.status, coverUrl: value.coverUrl || null,
       }));
     } else if (module === "streams") {
       if (!value.url || !isAllowedVideoUrl(value.url)) throw new Error("Usa un enlace HTTPS válido de YouTube o Facebook.");
@@ -99,6 +106,7 @@ export async function createCMSItem(module: CMSModule, formData: FormData) {
   revalidatePath(definition.path);
   revalidatePath("/");
   if (module === "events") revalidatePath("/actividades");
+  await setAdminNotice("created", `${CMS_LABELS[module]} se creó correctamente.`);
 }
 
 export async function updateContent(module: ManagedContent, formData: FormData) {
@@ -123,12 +131,12 @@ export async function updateContent(module: ManagedContent, formData: FormData) 
     } else if (module === "sermons") {
       if (v.url && !isAllowedVideoUrl(v.url)) throw new Error("Usa un enlace válido de YouTube o Facebook.");
       await saveWithSlug("sermons", (slug) => db.update(sermons).set({
-        title: v.title, ...(slug ? { slug } : {}), description: v.description || null, speaker: v.speaker || null,
+        title: v.title, ...(slug ? { slug } : {}), coverUrl: v.coverUrl || null, description: v.description || null, speaker: v.speaker || null,
         ...(v.url ? { videoUrl: v.url } : {}), scripture: v.scripture || null, status: v.status, publishedAt, updatedAt: new Date(),
       }).where(eq(sermons.id, v.id)));
     } else if (module === "resources") {
       await saveWithSlug("resources", (slug) => db.update(resources).set({
-        title: v.title, ...(slug ? { slug } : {}), description: v.description || null,
+        title: v.title, ...(slug ? { slug } : {}), coverUrl: v.coverUrl || null, description: v.description || null,
         ...(v.url ? { fileUrl: v.url, fileType: inferResourceFileType(v.url) } : {}), status: v.status, updatedAt: new Date(),
       }).where(eq(resources.id, v.id)));
     } else if (module === "events") {
@@ -138,7 +146,7 @@ export async function updateContent(module: ManagedContent, formData: FormData) 
       if (startsAt && endsAt && endsAt < startsAt) throw new Error("La fecha de fin no puede ser anterior a la de inicio.");
       await saveWithSlug("events", (slug) => db.update(events).set({
         title: v.title, ...(slug ? { slug } : {}), description: v.description || null,
-        location: v.location || null, ...(startsAt ? { startsAt } : {}), endsAt, status: v.status, updatedAt: new Date(),
+        location: v.location || null, ...(startsAt ? { startsAt } : {}), endsAt, status: v.status, coverUrl: v.coverUrl || null, updatedAt: new Date(),
       }).where(eq(events.id, v.id)));
     } else if (module === "streams") {
       if (v.url && !isAllowedVideoUrl(v.url)) throw new Error("Usa un enlace HTTPS válido de YouTube o Facebook.");
@@ -156,6 +164,7 @@ export async function updateContent(module: ManagedContent, formData: FormData) 
   revalidatePath(definition.path);
   revalidatePath("/");
   if (module === "events") revalidatePath("/actividades");
+  await setAdminNotice("updated", `${CMS_LABELS[module]} se actualizó correctamente.`);
 }
 
 export async function updateContentStatus(module: ManagedContent, formData: FormData) {
@@ -181,6 +190,7 @@ export async function updateContentStatus(module: ManagedContent, formData: Form
   revalidatePath(definition.path);
   revalidatePath("/");
   if (module === "events") revalidatePath("/actividades");
+  await setAdminNotice("updated", `Se actualizó el estado: ${CMS_LABELS[module].toLowerCase()}.`);
 }
 
 export async function deleteContent(module: ManagedContent, formData: FormData) {
@@ -204,4 +214,5 @@ export async function deleteContent(module: ManagedContent, formData: FormData) 
   revalidatePath(cmsDefinitions[module].path);
   revalidatePath("/");
   if (module === "events") revalidatePath("/actividades");
+  await setAdminNotice("deleted", `${CMS_LABELS[module]} se eliminó.`);
 }

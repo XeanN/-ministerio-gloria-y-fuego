@@ -63,6 +63,7 @@ export default async function SermonPage({ params }: { params: Promise<{ slug: s
                 <span className="inline-flex items-center gap-1.5">
                   <Calendar className="size-4 text-[#4A6B5D]" aria-hidden />
                   {new Date(item.publishedAt).toLocaleDateString("es-PE", {
+                    timeZone: "America/Lima",
                     year: "numeric",
                     month: "long",
                     day: "numeric",

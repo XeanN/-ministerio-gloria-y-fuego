@@ -10,6 +10,7 @@ import { requirePermission } from "@/lib/auth/permissions";
 import { getDb } from "@/lib/db";
 import { formatPgError } from "@/lib/db/pg-errors";
 import { auditLogs, prayerRequests } from "@/lib/db/schema";
+import { setAdminNotice } from "@/lib/admin/notice";
 
 type Result = { ok: true } | { ok: false; error: string };
 
@@ -36,6 +37,7 @@ export async function setPrayerArchivedAction(id: string, archived: boolean): Pr
       entityId: row.id,
     });
     revalidatePath("/admin/peticiones");
+    await setAdminNotice("updated", archived ? "Petición archivada." : "Petición restaurada.");
     return { ok: true };
   } catch (error) {
     console.error("[setPrayerArchivedAction]", error);
@@ -62,6 +64,7 @@ export async function deletePrayerAction(id: string): Promise<Result> {
       entityId: row.id,
     });
     revalidatePath("/admin/peticiones");
+    await setAdminNotice("deleted", "Petición eliminada.");
     return { ok: true };
   } catch (error) {
     console.error("[deletePrayerAction]", error);

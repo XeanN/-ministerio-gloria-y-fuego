@@ -102,6 +102,7 @@ export async function fetchModuleRows(
           description: sermons.description,
           speaker: sermons.speaker,
           videoUrl: sermons.videoUrl,
+          coverUrl: sermons.coverUrl,
           scripture: sermons.scripture,
         })
         .from(sermons)
@@ -129,6 +130,7 @@ export async function fetchModuleRows(
           slug: resources.slug,
           description: resources.description,
           fileUrl: resources.fileUrl,
+          coverUrl: resources.coverUrl,
         })
         .from(resources)
         .where(where)
@@ -153,6 +155,7 @@ export async function fetchModuleRows(
           location: events.location,
           startsAt: events.startsAt,
           endsAt: events.endsAt,
+          coverUrl: events.coverUrl,
         })
         .from(events)
         .where(where)
@@ -160,7 +163,8 @@ export async function fetchModuleRows(
     ).map((r) => ({
       ...r,
       status: r.status ?? "draft",
-      detail: new Date(r.detail).toLocaleString("es-PE"),
+      // Hora de Lima: el servidor corre en UTC y sin timeZone mostraría 2:00 p. m. para las 9:00.
+      detail: new Date(r.detail).toLocaleString("es-PE", { timeZone: "America/Lima" }),
     }));
   }
 
@@ -193,7 +197,7 @@ export async function fetchModuleRows(
     ).map((r) => ({
       ...r,
       status: r.status ?? "General",
-      detail: new Date(r.detail).toLocaleDateString("es-PE"),
+      detail: new Date(r.detail).toLocaleDateString("es-PE", { timeZone: "America/Lima" }),
     }));
   }
 

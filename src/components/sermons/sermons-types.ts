@@ -15,6 +15,8 @@ export type SermonListItem = {
   publishedAt: string | null;
   videoUrl: string;
   embedUrl: string | null;
+  /** Miniatura subida a R2 desde /admin/predicas (null = imagen general de la sección). */
+  coverUrl: string | null;
 };
 
 export type SermonTheme = "Todos" | SpiritualTheme;

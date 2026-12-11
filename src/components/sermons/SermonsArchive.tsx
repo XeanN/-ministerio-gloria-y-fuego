@@ -36,6 +36,7 @@ export function SermonsArchive({
   scheduleLabel,
   featuredImage,
   visitImage,
+  cardImage,
 }: {
   sermons: SermonListItem[];
   facebookUrl: string | null;
@@ -44,6 +45,7 @@ export function SermonsArchive({
   /** Imágenes de la sección (R2 desde /admin/configuracion o las de /public/images). */
   featuredImage: string;
   visitImage: string;
+  cardImage: string;
 }) {
   const [selectedTheme, setSelectedTheme] = useState<SermonTheme>("Todos");
   const [query, setQuery] = useState("");
@@ -120,7 +122,7 @@ export function SermonsArchive({
                 ) : (
                   <div className="relative aspect-video">
                     <Image
-                      src={featuredImage} unoptimized={isRemoteImage(featuredImage)}
+                      src={featured.coverUrl || featuredImage} unoptimized={isRemoteImage(featured.coverUrl || featuredImage)}
                       alt={featured.title}
                       fill
                       priority
@@ -157,6 +159,7 @@ export function SermonsArchive({
                     <span className="inline-flex items-center gap-1.5">
                       <Calendar className="size-4 text-[#4A6B5D]" aria-hidden />
                       {new Date(featured.publishedAt).toLocaleDateString("es-PE", {
+                        timeZone: "America/Lima",
                         year: "numeric",
                         month: "long",
                         day: "numeric",
@@ -347,7 +350,7 @@ export function SermonsArchive({
           {filteredSermons.length > 0 ? (
             <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {filteredSermons.map((sermon) => (
-                <SermonCard key={sermon.id} sermon={sermon} onPlay={setModalSermon} />
+                <SermonCard key={sermon.id} sermon={sermon} onPlay={setModalSermon} fallbackImage={cardImage} />
               ))}
             </div>
           ) : (

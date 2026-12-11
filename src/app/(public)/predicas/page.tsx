@@ -27,7 +27,8 @@ export default async function SermonsPage() {
     publishedAt: item.publishedAt ? item.publishedAt.toISOString() : null,
     videoUrl: item.videoUrl,
     embedUrl: normalizeVideoEmbedUrl(item.videoUrl),
+    coverUrl: item.coverUrl,
   }));
 
-  return <SermonsArchive sermons={serialized} facebookUrl={settings.facebookUrl ?? siteConfig.facebookUrl} scheduleLabel={formatSchedule(settings.schedule[0])} featuredImage={images.predicasFeatured} visitImage={images.predicasVisit} />;
+  return <SermonsArchive sermons={serialized} facebookUrl={settings.facebookUrl ?? siteConfig.facebookUrl} scheduleLabel={formatSchedule(settings.schedule[0])} featuredImage={images.predicasFeatured} visitImage={images.predicasVisit} cardImage={images.predicasCardDefault} />;
 }

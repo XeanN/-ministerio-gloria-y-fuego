@@ -20,6 +20,7 @@ import {
   type QuickSaveResult,
   type SpiritualStage,
 } from "./types";
+import { setAdminNotice } from "@/lib/admin/notice";
 
 const optionalText = (max: number) => z.string().trim().max(max).optional().default("");
 
@@ -106,6 +107,7 @@ export async function saveMemberAction(input: MemberFormInput): Promise<MemberAc
     });
 
     revalidatePath("/admin/miembros");
+    await setAdminNotice("updated", "Miembro guardado correctamente.");
     return { ok: true, item: toMemberItem(row) };
   } catch (error) {
     console.error("[saveMemberAction]", error);
@@ -150,6 +152,7 @@ export async function quickSaveMemberAction(input: {
     });
 
     revalidatePath("/admin/miembros");
+    await setAdminNotice("created", `${fullName} agregado a miembros.`);
     return { ok: true, created: true, fullName };
   } catch (error) {
     console.error("[quickSaveMemberAction]", error);

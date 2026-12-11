@@ -29,6 +29,20 @@
       "when": 1796961401040,
       "tag": "0003_loving_red_shift",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797009177879,
+      "tag": "0004_zippy_squirrel_girl",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797009544374,
+      "tag": "0005_empty_black_bolt",
+      "breakpoints": true
     }
   ]
 }

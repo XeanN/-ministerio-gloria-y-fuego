@@ -12,8 +12,8 @@ type Props = {
   /** name del input oculto que reciben las Server Actions (p. ej. "coverUrl"). */
   name: string;
   label: string;
-  /** Carpeta del bucket y permiso: "contenido" o "configuracion". */
-  section: "contenido" | "configuracion";
+  /** Carpeta del bucket; define el permiso necesario en /api/admin/upload. */
+  section: "contenido" | "actividades" | "predicas" | "recursos" | "configuracion";
   defaultValue?: string | null;
   /** Imagen que se muestra cuando el campo está vacío (respaldo actual del sitio). */
   fallbackSrc?: string;

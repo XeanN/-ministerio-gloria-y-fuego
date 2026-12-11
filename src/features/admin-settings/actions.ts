@@ -14,6 +14,7 @@ import { SETTING_FIELDS, type SettingKey } from "./fields";
 import { settingsSchema } from "./settings-schema";
 import { IMAGE_SLOT_KEYS, IMAGE_SLOTS, imageSettingKey } from "./image-slots";
 import { isR2PublicUrl } from "@/lib/media/r2-public-url";
+import { setAdminNotice } from "@/lib/admin/notice";
 
 type SaveResult = { ok: true } | { ok: false; error: string };
 
@@ -61,6 +62,7 @@ export async function saveSiteSettingsAction(_prev: SaveResult | null, formData:
     return { ok: false, error: formatPgError(error, "No se pudo guardar la configuración.") };
   }
 
-  for (const path of ["/", "/en-vivo", "/predicas", "/colabora", "/nosotros", "/comunidad", "/admin/configuracion"]) revalidatePath(path);
+  for (const path of ["/", "/en-vivo", "/predicas", "/recursos", "/colabora", "/nosotros", "/comunidad", "/admin/configuracion"]) revalidatePath(path);
+  await setAdminNotice("updated", "Configuración del sitio guardada.");
   return { ok: true };
 }

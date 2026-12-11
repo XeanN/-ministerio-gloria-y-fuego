@@ -21,9 +21,28 @@ export const IMAGE_SLOTS = {
   enVivoPoster: { label: "Imagen del reproductor", page: "En vivo", fallback: "/images/reunion-gloria-y-fuego.jpeg" },
   predicasFeatured: { label: "Prédica destacada (respaldo)", page: "Prédicas", fallback: "/images/reunion-gloria-y-fuego.jpeg" },
   predicasVisit: { label: "Invitación a la reunión", page: "Prédicas", fallback: "/images/reunion-gloria-y-fuego.jpeg" },
+  predicasCardDefault: { label: "Miniatura general (prédicas sin imagen propia)", page: "Prédicas", fallback: "/images/reunion-gloria-y-fuego.jpeg" },
+  recursosDefault: { label: "Portada general (recursos sin imagen propia)", page: "Recursos", fallback: "/images/reunion-gloria-y-fuego.jpeg" },
+  recursoBiblia: { label: "Destacado: Biblia RVR1960", page: "Recursos", fallback: "/images/reunion-gloria-y-fuego.jpeg" },
+  recursoRuleta: { label: "Destacado: Ruleta de la Fe", page: "Recursos", fallback: "/images/WhatsApp Image 2026-11-22 at 3.10.54 PM (1).jpeg" },
+  recursoTrivia: { label: "Destacado: Trivia para jóvenes", page: "Recursos", fallback: "/images/WhatsApp Image 2026-11-22 at 3.10.52 PM.jpeg" },
+  recursoGuiaOracion: { label: "Destacado: Guía de petición de oración", page: "Recursos", fallback: "/images/WhatsApp Image 2026-11-22 at 3.10.54 PM.jpeg" },
+  recursoDevocionales: { label: "Destacado: Devocionales para jóvenes", page: "Recursos", fallback: "/images/WhatsApp Image 2026-11-22 at 3.10.53 PM.jpeg" },
+  recursoCultoFamilia: { label: "Destacado: Culto en familia", page: "Recursos", fallback: "/images/comunidad-gloria-y-fuego.jpeg" },
+  colaboraQr: { label: "Código QR de Yape / Plin", page: "Colabora", fallback: "" },
 } as const satisfies Record<string, { label: string; page: string; fallback: string }>;
 
 export type ImageSlot = keyof typeof IMAGE_SLOTS;
+
+/** Recursos destacados (definidos en resources-data.ts) y su imagen editable. */
+export const CURATED_RESOURCE_SLOTS: Record<string, ImageSlot> = {
+  "biblia-rvr1960": "recursoBiblia",
+  "ruleta-fe-ninos": "recursoRuleta",
+  "trivia-jovenes": "recursoTrivia",
+  "guia-peticion-oracion": "recursoGuiaOracion",
+  "devocionales-jovenes": "recursoDevocionales",
+  "culto-en-familia": "recursoCultoFamilia",
+};
 export type SectionImages = Record<ImageSlot, string>;
 
 export const IMAGE_SLOT_KEYS = Object.keys(IMAGE_SLOTS) as ImageSlot[];

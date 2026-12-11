@@ -56,11 +56,15 @@ export const sermons = pgTable("sermons", {
   description: text("description"), speaker: text("speaker"), videoUrl: text("video_url").notNull(),
   scripture: text("scripture"), status: text("status").notNull().default("draft"), publishedAt: timestamp("published_at", { withTimezone: true }),
   authorId: text("author_id").references(() => user.id, { onDelete: "set null" }), createdAt: createdAt(), updatedAt: updatedAt(),
+  // Miniatura de la prédica subida a R2 (WebP) desde /admin/predicas.
+  coverUrl: text("cover_url"),
 }, (t) => [index("sermons_status_idx").on(t.status, t.publishedAt)]);
 export const resources = pgTable("resources", {
   id: id(), title: text("title").notNull(), slug: text("slug").notNull().unique(),
   description: text("description"), fileUrl: text("file_url").notNull(), fileType: text("file_type").notNull().default("pdf"),
   status: text("status").notNull().default("draft"), createdAt: createdAt(), updatedAt: updatedAt(),
+  // Portada del recurso subida a R2 (WebP) desde /admin/recursos.
+  coverUrl: text("cover_url"),
 });
 export const games = pgTable("games", {
   id: id(), title: text("title").notNull(), slug: text("slug").notNull().unique(),
@@ -76,6 +80,8 @@ export const events = pgTable("events", {
   id: id(), title: text("title").notNull(), slug: text("slug").notNull().unique(),
   description: text("description"), location: text("location"), startsAt: timestamp("starts_at", { withTimezone: true }).notNull(),
   endsAt: timestamp("ends_at", { withTimezone: true }), status: text("status").notNull().default("draft"), createdAt: createdAt(), updatedAt: updatedAt(),
+  // Imagen de la actividad subida a R2 (WebP) desde /admin/actividades.
+  coverUrl: text("cover_url"),
 }, (t) => [index("events_start_status_idx").on(t.startsAt, t.status)]);
 export const eventParticipants = pgTable("event_participants", {
   id: id(),

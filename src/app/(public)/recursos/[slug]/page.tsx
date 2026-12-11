@@ -29,6 +29,7 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
   return (
     <ContentDetail
       title={item.title}
+      coverUrl={item.coverUrl}
       description={item.description}
       metaBadge={`${audienceTag} · ${item.fileType.toUpperCase()}`}
       actionHref={item.fileUrl}

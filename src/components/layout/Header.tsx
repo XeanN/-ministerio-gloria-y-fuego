@@ -49,6 +49,16 @@ export function Header() {
     };
   }, []);
 
+  // Con el menú móvil abierto se bloquea el scroll de la página: así el menú (con su propio scroll) se puede deslizar hasta el final.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [mobileOpen]);
+
   function isDropdownActive(items: readonly { href: string }[]) {
     return items.some((item) => pathname === item.href || (item.href !== "/" && pathname.startsWith(`${item.href}/`)));
   }
@@ -183,7 +193,7 @@ export function Header() {
         <nav
           id="menu-movil"
           aria-label="Principal móvil"
-          className="mx-auto mt-2 max-w-7xl rounded-3xl border border-[#1B365D]/12 bg-[#FAF8F5]/95 p-4 shadow-[0_20px_50px_-15px_rgba(27,54,93,0.18)] backdrop-blur-md lg:hidden"
+          className="mx-auto mt-2 max-h-[calc(100dvh-6rem)] max-w-7xl overflow-y-auto overscroll-contain rounded-3xl border border-[#1B365D]/12 bg-[#FAF8F5]/95 p-4 shadow-[0_20px_50px_-15px_rgba(27,54,93,0.18)] backdrop-blur-md lg:hidden"
         >
           <div className="space-y-3">
             {headerNav.map((entry) =>

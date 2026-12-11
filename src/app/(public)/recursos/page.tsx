@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, Baby, BookOpen, LibraryBig, Sparkles, Users } from "lucide-react";
-import { ResourcesCatalog } from "@/components/resources/ResourcesCatalog";
+import { ResourcesCatalog, type ResourceImages } from "@/components/resources/ResourcesCatalog";
+import { getSectionImages } from "@/lib/content/section-images";
+import { CURATED_RESOURCE_SLOTS } from "@/features/admin-settings/image-slots";
 import { getPublishedResources } from "@/lib/content/public-data";
 import { pageMetadata } from "@/lib/seo";
 
@@ -48,7 +50,11 @@ const collections = [
 ] as const;
 
 export default async function ResourcesPage() {
-  const items = await getPublishedResources();
+  const [items, sectionImages] = await Promise.all([getPublishedResources(), getSectionImages()]);
+  const resourceImages: ResourceImages = {
+    fallback: sectionImages.recursosDefault,
+    curated: Object.fromEntries(Object.entries(CURATED_RESOURCE_SLOTS).map(([id, slot]) => [id, sectionImages[slot]])),
+  };
 
   return (
     <>
@@ -112,7 +118,7 @@ export default async function ResourcesPage() {
             </h2>
           </div>
 
-          <ResourcesCatalog publishedItems={items} />
+          <ResourcesCatalog publishedItems={items} images={resourceImages} />
         </div>
       </section>
 

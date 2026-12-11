@@ -98,7 +98,7 @@ export function PrayerCard({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <p className="text-xs text-muted-foreground">
-            Recibida el {new Date(item.createdAt).toLocaleString("es-PE")}
+            Recibida el {new Date(item.createdAt).toLocaleString("es-PE", { timeZone: "America/Lima" })}
           </p>
           <p className="text-sm font-semibold text-night">
             {item.name || "Anónimo"}
@@ -223,7 +223,7 @@ export function PrayerCard({
                 <li key={n.id} className="rounded-xl bg-ivory/70 px-3.5 py-2.5 text-sm">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
                     <span className="font-semibold text-night">{n.authorName}</span>
-                    <span>{new Date(n.createdAt).toLocaleString("es-PE")}</span>
+                    <span>{new Date(n.createdAt).toLocaleString("es-PE", { timeZone: "America/Lima" })}</span>
                   </div>
                   <p className="mt-1 whitespace-pre-wrap text-night/90">{n.note}</p>
                 </li>

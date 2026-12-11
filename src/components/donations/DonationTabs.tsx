@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Building2, Check, Copy, CreditCard, Globe2, MessageCircle, QrCode, Smartphone } from "lucide-react";
 import { PendingNote } from "@/components/ui/pending-note";
 import { siteConfig, whatsappLink } from "@/lib/site";
+import { isRemoteImage } from "@/lib/media/r2-public-url";
 
 type TabId = "nacional" | "internacional";
 
@@ -78,7 +79,14 @@ function CopyFieldButton({
 
 const suggestedUsdAmounts = [10, 25, 50, 100] as const;
 
-export function DonationTabs({ accounts = siteConfig.donationAccounts }: { accounts?: typeof siteConfig.donationAccounts }) {
+export function DonationTabs({
+  accounts = siteConfig.donationAccounts,
+  qrImage = siteConfig.donationQrImage,
+}: {
+  accounts?: typeof siteConfig.donationAccounts;
+  /** QR de Yape/Plin subido desde /admin/configuracion (o el de site.ts). */
+  qrImage?: string | null;
+}) {
   const [tab, setTab] = useState<TabId>("nacional");
   const [selectedUsd, setSelectedUsd] = useState<number>(25);
 
@@ -151,9 +159,10 @@ export function DonationTabs({ accounts = siteConfig.donationAccounts }: { accou
                 </p>
 
                 <div className="mt-5 flex justify-center rounded-2xl border border-[#1B365D]/10 bg-[#F2EFE9]/80 p-5">
-                  {siteConfig.donationQrImage ? (
+                  {qrImage ? (
                     <Image
-                      src={siteConfig.donationQrImage}
+                      src={qrImage}
+                      unoptimized={isRemoteImage(qrImage)}
                       alt="Código QR oficial para colaborar con Yape o Plin"
                       width={210}
                       height={210}

@@ -11,6 +11,7 @@ import { getDb } from "@/lib/db";
 import { formatPgError } from "@/lib/db/pg-errors";
 import { auditLogs, eventParticipants, events } from "@/lib/db/schema";
 import type { EventParticipantItem, ParticipantRoleType } from "./types";
+import { setAdminNotice } from "@/lib/admin/notice";
 
 const addSchema = z.object({
   eventId: z.string().uuid(),
@@ -81,6 +82,7 @@ export async function addEventParticipantAction(input: {
 
     revalidatePath("/admin/actividades");
 
+    await setAdminNotice("created", "Participante registrado en la actividad.");
     return {
       ok: true,
       item: {
@@ -125,6 +127,7 @@ export async function toggleEventParticipantConfirmedAction(input: {
     });
 
     revalidatePath("/admin/actividades");
+    await setAdminNotice("updated", "Confirmación del participante actualizada.");
     return { ok: true };
   } catch (error) {
     console.error("[toggleEventParticipantConfirmedAction]", error);
@@ -150,6 +153,7 @@ export async function removeEventParticipantAction(id: string): Promise<SimpleAc
     });
 
     revalidatePath("/admin/actividades");
+    await setAdminNotice("deleted", "Participante quitado de la actividad.");
     return { ok: true };
   } catch (error) {
     console.error("[removeEventParticipantAction]", error);
