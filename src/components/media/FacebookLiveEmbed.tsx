@@ -8,13 +8,15 @@ import { ArrowUpRight, ExternalLink, Radio } from "lucide-react";
 type FacebookLiveEmbedProps = {
   pageUrl: string | null;
   title?: string;
+  /** Horario principal ya formateado (desde /admin/configuracion o site.ts). */
+  scheduleLabel?: string;
 };
 
 /**
  * Contenedor audiovisual sereno para transmisiones en vivo de Facebook.
  * Ofrece portada elegante y acceso directo sin exponer mensajes técnicos crudos.
  */
-export function FacebookLiveEmbed({ pageUrl, title = "Transmisión en vivo en Facebook" }: FacebookLiveEmbedProps) {
+export function FacebookLiveEmbed({ pageUrl, title = "Transmisión en vivo en Facebook", scheduleLabel = "Domingos · 9:00 a. m. – 1:00 p. m." }: FacebookLiveEmbedProps) {
   const [showEmbed, setShowEmbed] = useState(false);
 
   if (!pageUrl) {
@@ -74,7 +76,7 @@ export function FacebookLiveEmbed({ pageUrl, title = "Transmisión en vivo en Fa
             Facebook Live Oficial
           </span>
           <span className="rounded-full bg-[#1B365D]/70 px-3.5 py-1 text-xs font-medium text-[#FAF8F5]/85 backdrop-blur-md">
-            Domingos · 9:00 a. m. – 1:00 p. m.
+            {scheduleLabel}
           </span>
         </div>
 

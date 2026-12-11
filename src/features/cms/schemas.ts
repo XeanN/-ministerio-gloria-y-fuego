@@ -67,18 +67,6 @@ export const updateUserSchema = z.object({
   banned: z.string().optional(),
 });
 
-export const publicSettingSchema = z.object({
-  facebookUrl: z.union([
-    z.literal(""),
-    z
-      .url()
-      .refine(
-        (url) => new URL(url).hostname === "facebook.com" || new URL(url).hostname.endsWith(".facebook.com"),
-        "Solo enlaces de Facebook",
-      ),
-  ]),
-});
-
 export const gameSchema = z.object({
   title: z.string().trim().min(2).max(160),
   slug: slugField,

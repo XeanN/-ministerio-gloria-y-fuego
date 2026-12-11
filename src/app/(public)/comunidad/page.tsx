@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, CalendarDays, Heart, MapPin, ShieldCheck, Sparkles, Users } from "lucide-react";
 import { getPublicTestimonials } from "@/lib/content/public-data";
 import { pageMetadata } from "@/lib/seo";
+import { getPublicSchedule } from "@/lib/content/settings";
 import { siteConfig, whatsappLink } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -88,7 +89,7 @@ function CurvedSeparator({ fill }: { fill: string }) {
 
 export default async function CommunityPage() {
   const stories = await getPublicTestimonials();
-  const sunday = siteConfig.schedule[0];
+  const [sunday] = await getPublicSchedule();
 
   return (
     <>

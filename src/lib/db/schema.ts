@@ -1,5 +1,6 @@
 import {
   boolean,
+  date,
   index,
   integer,
   jsonb,
@@ -93,6 +94,8 @@ export const prayerRequests = pgTable("prayer_requests", {
   id: id(), name: text("name"), contact: text("contact"), request: text("request").notNull(),
   status: text("status").notNull().default("new"), assignedTo: text("assigned_to").references(() => user.id, { onDelete: "set null" }),
   private: boolean("private").notNull().default(true), createdAt: createdAt(), updatedAt: updatedAt(),
+  // Archivada (spam, pruebas o caso cerrado que no debe estorbar): oculta por defecto en el panel.
+  archivedAt: timestamp("archived_at", { withTimezone: true }),
 }, (t) => [index("prayer_requests_status_created_idx").on(t.status, t.createdAt)]);
 export const prayerAssignments = pgTable("prayer_assignments", {
   id: id(), requestId: text("request_id").notNull().references(() => prayerRequests.id, { onDelete: "cascade" }),
@@ -105,6 +108,27 @@ export const prayerNotes = pgTable("prayer_notes", {
   note: text("note").notNull(),
   createdAt: createdAt(),
 }, (t) => [index("prayer_notes_request_created_idx").on(t.requestId, t.createdAt)]);
+// Directorio pastoral: miembros, primeras visitas y familias. Notas pastorales privadas.
+export const members = pgTable("members", {
+  id: id(),
+  fullName: text("full_name").notNull(),
+  phone: text("phone"),
+  email: text("email"),
+  district: text("district"),
+  birthDate: date("birth_date", { mode: "string" }),
+  spiritualStage: text("spiritual_stage").notNull().default("primera_visita"),
+  baptized: boolean("baptized").notNull().default(false),
+  ministryGroup: text("ministry_group").notNull().default("General"),
+  familyNotes: text("family_notes"),
+  pastoralNotes: text("pastoral_notes"),
+  // false = ficha desactivada (ya no asiste); se conserva el historial.
+  active: boolean("active").notNull().default(true),
+  createdAt: createdAt(),
+  updatedAt: updatedAt(),
+}, (t) => [
+  index("members_stage_idx").on(t.spiritualStage),
+  index("members_phone_idx").on(t.phone),
+]);
 export const testimonials = pgTable("testimonials", {
   id: id(), authorName: text("author_name"), body: text("body").notNull(),
   consentToPublish: boolean("consent_to_publish").notNull().default(false), status: text("status").notNull().default("pending"), createdAt: createdAt(),

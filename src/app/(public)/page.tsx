@@ -4,6 +4,8 @@ import { ArrowRight, Calendar, HandHeart, HeartHandshake, MapPin, Radio, Sparkle
 import { Hero } from "@/components/hero/Hero";
 import { CommunityVideoPlayer } from "@/components/media/CommunityVideoPlayer";
 import { siteConfig } from "@/lib/site";
+import { formatSchedule, formatScheduleStart } from "@/features/admin-settings/fields";
+import { getPublicSchedule } from "@/lib/content/settings";
 
 const quickLinks = [
   {
@@ -11,7 +13,7 @@ const quickLinks = [
     icon: Radio,
     title: "En vivo",
     text: "Conéctate a nuestras transmisiones dominicales de oración, alabanza y enseñanza estés donde estés.",
-    badge: "Domingos 9:00 a. m.",
+    badge: "Domingos 9:00 a. m.", // respaldo; se reemplaza con el horario de la configuración
     tone: "marine",
   },
   {
@@ -40,7 +42,12 @@ const quickLinks = [
   },
 ] as const;
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [mainSchedule] = await getPublicSchedule();
+  const links = quickLinks.map((link) =>
+    link.href === "/en-vivo" && mainSchedule ? { ...link, badge: formatScheduleStart(mainSchedule) } : link,
+  );
+
   return (
     <>
       <Hero />
@@ -73,7 +80,7 @@ export default function HomePage() {
           </div>
 
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {quickLinks.map(({ href, icon: Icon, title, text, badge, tone }) => {
+            {links.map(({ href, icon: Icon, title, text, badge, tone }) => {
               const isMarine = tone === "marine";
               return (
                 <li key={href}>
@@ -317,7 +324,7 @@ export default function HomePage() {
                 </span>
                 <div>
                   <p className="text-xs font-semibold tracking-wide text-[#4A6B5D] uppercase">Reunión dominical</p>
-                  <p className="mt-0.5 text-sm font-semibold text-[#1F2421]">Domingos, 9:00 a. m. – 1:00 p. m.</p>
+                  <p className="mt-0.5 text-sm font-semibold text-[#1F2421]">{formatSchedule(mainSchedule, ", ")}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">

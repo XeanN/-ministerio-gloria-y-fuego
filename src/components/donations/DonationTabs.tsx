@@ -78,11 +78,10 @@ function CopyFieldButton({
 
 const suggestedUsdAmounts = [10, 25, 50, 100] as const;
 
-export function DonationTabs() {
+export function DonationTabs({ accounts = siteConfig.donationAccounts }: { accounts?: typeof siteConfig.donationAccounts }) {
   const [tab, setTab] = useState<TabId>("nacional");
   const [selectedUsd, setSelectedUsd] = useState<number>(25);
 
-  const accounts = siteConfig.donationAccounts;
   const waConfirmHref = whatsappLink(
     "Hola, me gustaría colaborar voluntariamente con el Ministerio Gloria y Fuego. ¿Me podrían compartir los datos oficiales para ofrendar?",
   );

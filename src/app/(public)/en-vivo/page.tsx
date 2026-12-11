@@ -6,6 +6,7 @@ import { getPublicSettings } from "@/lib/content/settings";
 import { normalizeVideoEmbedUrl } from "@/lib/content/video";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
+import { formatSchedule } from "@/features/admin-settings/fields";
 
 export const metadata = pageMetadata({
   title: "En vivo",
@@ -18,12 +19,12 @@ export const dynamic = "force-dynamic";
 export default async function EnVivoPage() {
   const [settings, liveStream] = await Promise.all([getPublicSettings(), getLiveStream()]);
   const facebookUrl = settings.facebookUrl ?? siteConfig.facebookUrl;
-  const officialStreamHref = liveStream?.url || facebookUrl || undefined;
+  const officialStreamHref = liveStream?.url || settings.liveStreamUrl || facebookUrl || undefined;
   const normalizedEmbed = liveStream ? normalizeVideoEmbedUrl(liveStream.url) : null;
 
   const livePageUrl = new URL("/en-vivo", siteConfig.url).toString();
   const shareText = encodeURIComponent(
-    `Te invito a acompañarnos en la transmisión del Ministerio Gloria y Fuego (Domingos 9:00 a. m. – 1:00 p. m.): ${livePageUrl}`,
+    `Te invito a acompañarnos en la transmisión del Ministerio Gloria y Fuego (${formatSchedule(settings.schedule[0], " ")}): ${livePageUrl}`,
   );
   const whatsappShareHref = `https://wa.me/?text=${shareText}`;
 
@@ -90,6 +91,7 @@ export default async function EnVivoPage() {
               <FacebookLiveEmbed
                 pageUrl={liveStream?.url || facebookUrl}
                 title={liveStream?.title || "Culto Dominical — Ministerio Gloria y Fuego"}
+                scheduleLabel={formatSchedule(settings.schedule[0])}
               />
             )}
 
@@ -193,7 +195,7 @@ export default async function EnVivoPage() {
                   Horarios de reunión
                 </p>
                 <ul className="mt-3 space-y-2">
-                  {siteConfig.schedule.map((item) => (
+                  {settings.schedule.map((item) => (
                     <li
                       key={`${item.day}-${item.time}`}
                       className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#FAF8F5] px-4 py-2.5 text-sm"

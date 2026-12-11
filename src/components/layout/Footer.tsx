@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Calendar, Heart, MapPin, Phone } from "lucide-react";
+import { getPublicSchedule } from "@/lib/content/settings";
 import { siteConfig, whatsappLink } from "@/lib/site";
 import { Logo } from "./Logo";
 
@@ -27,7 +28,8 @@ const footerGroups = [
   },
 ] as const;
 
-export function Footer() {
+export async function Footer() {
+  const [mainSchedule] = await getPublicSchedule();
   const year = new Date().getFullYear();
   const waHref = whatsappLink("Hola, me gustaría recibir más información sobre el Ministerio Gloria y Fuego.");
 
@@ -48,7 +50,7 @@ export function Footer() {
             <div className="inline-flex items-center gap-2.5 rounded-2xl border border-[#FAF8F5]/12 bg-[#FAF8F5]/8 px-4 py-2.5 text-xs text-[#FAF8F5]/90 backdrop-blur-md">
               <Calendar className="size-4 shrink-0 text-[#C88A36]" aria-hidden />
               <span>
-                {siteConfig.schedule[0]?.day}: {siteConfig.schedule[0]?.time}
+                {mainSchedule?.day}: {mainSchedule?.time}
               </span>
             </div>
             <div>

@@ -1,6 +1,9 @@
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 
+// El Footer lee el horario de /admin/configuracion en cada visita (sin caché ISR en Cloudflare).
+export const dynamic = "force-dynamic";
+
 export default function PublicLayout({
   children,
 }: Readonly<{

@@ -5,12 +5,13 @@ import { getAuth } from "./index";
 import { isDatabaseConfigured } from "@/lib/db";
 
 export type Role = "admin" | "editor" | "intercessor" | "treasurer";
-export type Permission = "dashboard:read" | "content:manage" | "sermons:manage" | "resources:manage" | "streams:manage" | "prayer:manage" | "finance:manage" | "users:manage" | "settings:manage";
+export type Permission = "dashboard:read" | "content:manage" | "sermons:manage" | "resources:manage" | "streams:manage" | "prayer:manage" | "members:manage" | "finance:manage" | "users:manage" | "settings:manage";
 
+// members:manage: directorio pastoral; el tesorero no accede a notas pastorales.
 export const permissionMatrix: Record<Role, readonly Permission[]> = {
-  admin: ["dashboard:read", "content:manage", "sermons:manage", "resources:manage", "streams:manage", "prayer:manage", "finance:manage", "users:manage", "settings:manage"],
-  editor: ["dashboard:read", "content:manage", "sermons:manage", "resources:manage", "streams:manage"],
-  intercessor: ["dashboard:read", "prayer:manage"],
+  admin: ["dashboard:read", "content:manage", "sermons:manage", "resources:manage", "streams:manage", "prayer:manage", "members:manage", "finance:manage", "users:manage", "settings:manage"],
+  editor: ["dashboard:read", "content:manage", "sermons:manage", "resources:manage", "streams:manage", "members:manage"],
+  intercessor: ["dashboard:read", "prayer:manage", "members:manage"],
   treasurer: ["dashboard:read", "finance:manage"],
 };
 

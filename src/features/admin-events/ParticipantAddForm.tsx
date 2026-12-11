@@ -76,7 +76,7 @@ export function ParticipantAddForm({ isPending, onAdd }: ParticipantAddFormProps
         <select
           value={roleType}
           onChange={(e) => setRoleType(e.target.value as ParticipantRoleType)}
-          className="h-10 w-full rounded-md border border-input bg-white px-3 text-sm"
+          className="h-10 w-full rounded-md border border-input bg-[#FAF8F5] px-3 text-sm"
         >
           <option value="asistente">Asistente</option>
           <option value="primera_visita">Primera visita</option>
@@ -90,7 +90,7 @@ export function ParticipantAddForm({ isPending, onAdd }: ParticipantAddFormProps
           <select
             value={serviceArea}
             onChange={(e) => setServiceArea(e.target.value)}
-            className="h-10 w-full rounded-md border border-input bg-white px-3 text-sm"
+            className="h-10 w-full rounded-md border border-input bg-[#FAF8F5] px-3 text-sm"
           >
             {SERVICE_AREAS.map((area) => (
               <option key={area} value={area}>

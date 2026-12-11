@@ -1,5 +1,6 @@
 // Tarjeta de asistencia y servidores para una actividad: contadores, confirmaciones y bajas sin recarga.
-// Consume: types.ts, actions.ts, ParticipantAddForm.tsx. Usado por: EventsRosterSection.tsx.
+// Consume: types.ts, actions.ts, ParticipantAddForm.tsx, admin-members/SaveToMembersButton.tsx.
+// Usado por: EventsRosterSection.tsx.
 
 "use client";
 
@@ -11,6 +12,8 @@ import {
   toggleEventParticipantConfirmedAction,
 } from "./actions";
 import { ParticipantAddForm } from "./ParticipantAddForm";
+import { SaveToMembersButton } from "@/features/admin-members/SaveToMembersButton";
+import type { SpiritualStage } from "@/features/admin-members/types";
 import {
   participantWhatsAppHref,
   ROLE_TYPE_META,
@@ -19,6 +22,13 @@ import {
   type EventWithRoster,
   type ParticipantRoleType,
 } from "./types";
+
+// Etapa inicial sugerida al guardar un participante en Miembros (editable luego en la ficha).
+const STAGE_BY_ROLE: Record<ParticipantRoleType, SpiritualStage> = {
+  primera_visita: "primera_visita",
+  asistente: "miembro_activo",
+  servidor: "servidor",
+};
 
 export function EventRosterCard({
   event,
@@ -105,7 +115,7 @@ export function EventRosterCard({
   }
 
   return (
-    <details open={defaultOpen} className="overflow-hidden rounded-2xl border border-border bg-white">
+    <details open={defaultOpen} className="overflow-hidden rounded-2xl border border-[#E2DDD3] bg-[#FAF8F5] shadow-warm">
       <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-3 px-5 py-4 hover:bg-ivory/60">
         <div>
           <p className="font-semibold text-night">{event.title}</p>
@@ -131,13 +141,13 @@ export function EventRosterCard({
         </div>
       </summary>
 
-      <div className="space-y-5 border-t border-border p-5">
+      <div className="space-y-5 border-t border-[#E2DDD3] p-5">
         <ParticipantAddForm isPending={isPending} onAdd={handleAdd} />
 
         {errorMsg && <p role="alert" className="text-xs font-medium text-red-700">{errorMsg}</p>}
 
         {visibleParticipants.length > 0 ? (
-          <ul className="divide-y divide-border rounded-xl border border-border">
+          <ul className="divide-y divide-[#E2DDD3] rounded-xl border border-[#E2DDD3]">
             {visibleParticipants.map((p) => {
               const roleMeta = ROLE_TYPE_META[p.roleType];
               const waHref = participantWhatsAppHref(p.phone, event.title);
@@ -178,6 +188,14 @@ export function EventRosterCard({
                       </a>
                     )}
 
+                    <SaveToMembersButton
+                      fullName={p.name}
+                      phone={p.phone}
+                      stage={STAGE_BY_ROLE[p.roleType]}
+                      source="actividad"
+                      sourceId={p.id}
+                    />
+
                     <button
                       type="button"
                       disabled={isPending}
@@ -185,7 +203,7 @@ export function EventRosterCard({
                       className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition ${
                         p.confirmed
                           ? "border-calm/40 bg-sage text-calm"
-                          : "border-input bg-white text-muted-foreground hover:border-calm/40 hover:text-night"
+                          : "border-input bg-[#FAF8F5] text-muted-foreground hover:border-calm/40 hover:text-night"
                       }`}
                     >
                       {p.confirmed ? (

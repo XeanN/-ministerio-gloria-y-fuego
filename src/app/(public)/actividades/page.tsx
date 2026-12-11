@@ -3,6 +3,7 @@ import { ArrowRight, CalendarDays, MapPin, Radio, Sparkles } from "lucide-react"
 import { ActivitiesArchive, type PublicEventItem } from "@/components/community/ActivitiesArchive";
 import { getUpcomingEvents } from "@/lib/content/public-data";
 import { pageMetadata } from "@/lib/seo";
+import { getPublicSchedule } from "@/lib/content/settings";
 import { siteConfig } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -22,7 +23,7 @@ export default async function ActivitiesPage() {
     startsAt: item.startsAt.toISOString(),
     endsAt: item.endsAt?.toISOString() ?? null,
   }));
-  const sunday = siteConfig.schedule[0];
+  const [sunday] = await getPublicSchedule();
 
   return (
     <>

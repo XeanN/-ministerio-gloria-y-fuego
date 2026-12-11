@@ -36,19 +36,19 @@ export async function AdminModulePage({
   const editAction = module !== "expenses" ? updateContent.bind(null, module as ManagedContent) : undefined;
   const delAction = isAdmin && module !== "expenses" ? deleteContent.bind(null, module as ManagedContent) : undefined;
 
-  const selectClass = "h-10 w-full rounded-md border border-input bg-white px-3 text-sm";
+  const selectClass = "h-10 w-full rounded-md border border-input bg-[#FAF8F5] px-3 text-sm";
 
   return (
     <div className="mx-auto max-w-6xl space-y-8">
       <div>
         <p className="text-sm font-medium text-calm">Administración</p>
-        <h1 className="mt-2 text-3xl font-semibold text-night">{title}</h1>
+        <h1 className="font-serif mt-2 text-3xl font-semibold text-night">{title}</h1>
         <p className="mt-2 max-w-2xl text-muted-foreground">{description}</p>
       </div>
 
       {/* Crear registro */}
-      <section className="rounded-2xl border border-border bg-white p-5 sm:p-7">
-        <h2 className="text-xl font-semibold text-night">Crear registro</h2>
+      <section className="rounded-2xl border border-[#E2DDD3] bg-[#FAF8F5] shadow-warm p-5 sm:p-7">
+        <h2 className="font-serif text-xl font-semibold text-night">Crear registro</h2>
         <p className="mt-1 text-sm text-muted-foreground">Se guarda como borrador hasta que lo marques como publicado.</p>
         <form action={createAction} className="mt-5 grid gap-4 md:grid-cols-2">
           <label className="space-y-1.5 text-sm font-medium">
@@ -131,7 +131,7 @@ export async function AdminModulePage({
       {module !== "expenses" && (
         <form method="GET" className="flex flex-wrap gap-3">
           <Input name="q" defaultValue={q} placeholder="Buscar por título…" className="max-w-xs" />
-          <select name="status" defaultValue={sf} className="h-10 rounded-md border border-input bg-white px-3 text-sm">
+          <select name="status" defaultValue={sf} className="h-10 rounded-md border border-input bg-[#FAF8F5] px-3 text-sm">
             <option value="all">Todos los estados</option>
             <option value="draft">Borrador</option>
             <option value="published">Publicado</option>
@@ -144,12 +144,12 @@ export async function AdminModulePage({
       )}
 
       {/* Lista de registros */}
-      <section className="overflow-hidden rounded-2xl border border-border bg-white">
-        <div className="border-b border-border px-5 py-4">
-          <h2 className="font-semibold text-night">Registros ({rows.length})</h2>
+      <section className="overflow-hidden rounded-2xl border border-[#E2DDD3] bg-[#FAF8F5] shadow-warm">
+        <div className="border-b border-[#E2DDD3] px-5 py-4">
+          <h2 className="font-serif font-semibold text-night">Registros ({rows.length})</h2>
         </div>
         {rows.length ? (
-          <ul className="divide-y divide-border">
+          <ul className="divide-y divide-[#E2DDD3]">
             {rows.map((row) => (
               <li key={row.id} className="px-5 py-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
@@ -161,7 +161,7 @@ export async function AdminModulePage({
                     {statusAction ? (
                       <form action={statusAction} className="flex items-center gap-2">
                         <input type="hidden" name="id" value={row.id} />
-                        <select name="status" defaultValue={row.status} className="h-9 rounded-md border border-input bg-white px-3 text-sm">
+                        <select name="status" defaultValue={row.status} className="h-9 rounded-md border border-input bg-[#FAF8F5] px-3 text-sm">
                           <option value="draft">Borrador</option>
                           <option value="published">Publicado</option>
                         </select>
@@ -176,7 +176,7 @@ export async function AdminModulePage({
 
                 {/* Formulario de edición inline */}
                 {editAction && (
-                  <details className="mt-3 border-t border-border pt-3">
+                  <details className="mt-3 border-t border-[#E2DDD3] pt-3">
                     <summary className="cursor-pointer text-sm font-medium text-calm hover:underline">Editar campos</summary>
                     <form action={editAction} className="mt-4 grid gap-4 md:grid-cols-2">
                       <input type="hidden" name="id" value={row.id} />

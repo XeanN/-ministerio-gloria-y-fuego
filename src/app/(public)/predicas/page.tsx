@@ -4,6 +4,7 @@ import { getPublicSettings } from "@/lib/content/settings";
 import { normalizeVideoEmbedUrl } from "@/lib/content/video";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
+import { formatSchedule } from "@/features/admin-settings/fields";
 
 export const dynamic = "force-dynamic";
 export const metadata = pageMetadata({
@@ -27,5 +28,5 @@ export default async function SermonsPage() {
     embedUrl: normalizeVideoEmbedUrl(item.videoUrl),
   }));
 
-  return <SermonsArchive sermons={serialized} facebookUrl={settings.facebookUrl ?? siteConfig.facebookUrl} />;
+  return <SermonsArchive sermons={serialized} facebookUrl={settings.facebookUrl ?? siteConfig.facebookUrl} scheduleLabel={formatSchedule(settings.schedule[0])} />;
 }

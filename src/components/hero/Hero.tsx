@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Calendar, Heart, MapPin, Radio, Sparkles } from "lucide-react";
-import { siteConfig } from "@/lib/site";
+import { getPublicSchedule } from "@/lib/content/settings";
 
-export function Hero() {
-  const sundaySchedule = siteConfig.schedule[0];
+export async function Hero() {
+  const [sundaySchedule] = await getPublicSchedule();
 
   return (
     <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#FAF8F5] via-[#F2EFE9]/75 to-[#1B365D]/10 text-[#1F2421]">

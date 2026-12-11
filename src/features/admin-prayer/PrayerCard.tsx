@@ -1,5 +1,5 @@
 // Tarjeta individual de petición con asignación (intercessor/admin), WhatsApp e historial de notas.
-// Consume: types.ts, actions.ts. Usado por: PrayerCRM.tsx.
+// Consume: types.ts, actions.ts, PrayerLifecycleButtons.tsx, admin-members/SaveToMembersButton.tsx. Usado por: PrayerCRM.tsx.
 
 "use client";
 
@@ -8,6 +8,8 @@ import { useRouter } from "next/navigation";
 import { MessageCircle, MessageSquarePlus, UserCheck, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { SaveToMembersButton } from "@/features/admin-members/SaveToMembersButton";
+import { PrayerLifecycleButtons } from "./PrayerLifecycleButtons";
 import {
   addPrayerNoteAction,
   removePrayerAssignmentAction,
@@ -24,9 +26,11 @@ import {
 export function PrayerCard({
   item,
   team,
+  canDelete,
 }: {
   item: PrayerRequestCRMItem;
   team: TeamMemberOption[];
+  canDelete: boolean;
 }) {
   const router = useRouter();
   const [status, setStatus] = useState<PrayerStatus>(item.status);
@@ -90,7 +94,7 @@ export function PrayerCard({
   }
 
   return (
-    <li className="rounded-2xl border border-border bg-white p-5 sm:p-6">
+    <li className="rounded-2xl border border-[#E2DDD3] bg-[#FAF8F5] shadow-warm p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <p className="text-xs text-muted-foreground">
@@ -116,6 +120,13 @@ export function PrayerCard({
               Contactar por WhatsApp
             </a>
           )}
+          <SaveToMembersButton
+            fullName={item.name}
+            phone={item.contact}
+            stage="primera_visita"
+            source="peticion"
+            sourceId={item.id}
+          />
           <span className={`rounded-full px-3 py-1 text-xs font-semibold ${statusMeta.badgeClass}`}>
             {statusMeta.label}
           </span>
@@ -136,7 +147,7 @@ export function PrayerCard({
           {item.assignments.map((assignment) => (
             <span
               key={assignment.userId}
-              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-sage/50 px-3 py-1 text-xs font-medium text-night"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#E2DDD3] bg-sage/50 px-3 py-1 text-xs font-medium text-night"
             >
               {assignment.name}
               <button
@@ -144,7 +155,7 @@ export function PrayerCard({
                 disabled={isPending}
                 onClick={() => handleRemoveAssignment(assignment.userId)}
                 aria-label={`Quitar asignación de ${assignment.name}`}
-                className="cursor-pointer rounded-full p-0.5 text-muted-foreground hover:bg-white hover:text-night"
+                className="cursor-pointer rounded-full p-0.5 text-muted-foreground hover:bg-[#FAF8F5] hover:text-night"
               >
                 <X className="size-3" />
               </button>
@@ -156,7 +167,7 @@ export function PrayerCard({
       {/* Formulario de estado y asignación */}
       <form
         onSubmit={handleSaveTracking}
-        className="mt-4 flex flex-wrap items-center gap-3 border-t border-border pt-4"
+        className="mt-4 flex flex-wrap items-center gap-3 border-t border-[#E2DDD3] pt-4"
       >
         <label className="sr-only" htmlFor={`status-${item.id}`}>
           Estado de la petición
@@ -165,7 +176,7 @@ export function PrayerCard({
           id={`status-${item.id}`}
           value={status}
           onChange={(e) => setStatus(e.target.value as PrayerStatus)}
-          className="h-9 rounded-md border border-input bg-white px-3 text-sm"
+          className="h-9 rounded-md border border-input bg-[#FAF8F5] px-3 text-sm"
         >
           <option value="new">Nueva</option>
           <option value="assigned">Asignada</option>
@@ -180,7 +191,7 @@ export function PrayerCard({
           id={`assignee-${item.id}`}
           value={assignedTo}
           onChange={(e) => setAssignedTo(e.target.value)}
-          className="h-9 rounded-md border border-input bg-white px-3 text-sm"
+          className="h-9 rounded-md border border-input bg-[#FAF8F5] px-3 text-sm"
         >
           <option value="">Sin responsable principal</option>
           {team.map((member) => (
@@ -199,7 +210,7 @@ export function PrayerCard({
       {feedback && <p role="status" className="mt-3 text-xs font-medium text-calm">{feedback}</p>}
 
       {/* Historial cronológico de notas pastorales */}
-      <details className="mt-4 border-t border-border pt-3" open={item.notes.length > 0}>
+      <details className="mt-4 border-t border-[#E2DDD3] pt-3" open={item.notes.length > 0}>
         <summary className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-calm hover:underline">
           <MessageSquarePlus className="size-3.5" aria-hidden />
           Seguimiento pastoral ({item.notes.length} {item.notes.length === 1 ? "nota" : "notas"})
@@ -242,6 +253,8 @@ export function PrayerCard({
           </form>
         </div>
       </details>
+
+      <PrayerLifecycleButtons id={item.id} archived={Boolean(item.archivedAt)} canDelete={canDelete} />
     </li>
   );
 }

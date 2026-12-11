@@ -3,6 +3,8 @@ import { ContactMessageForm } from "@/components/forms/ContactMessageForm";
 import { PendingNote } from "@/components/ui/pending-note";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig, whatsappLink } from "@/lib/site";
+import { formatSchedule } from "@/features/admin-settings/fields";
+import { getPublicSchedule } from "@/lib/content/settings";
 
 export const metadata = pageMetadata({
   title: "Contacto",
@@ -14,7 +16,8 @@ function phoneLabel(number: string) {
   return number === "51946131892" ? "+51 946 131 892" : `+${number}`;
 }
 
-export default function ContactoPage() {
+export default async function ContactoPage() {
+  const schedule = await getPublicSchedule();
   const mapQuery = siteConfig.address ?? siteConfig.city;
   const wazeUrl = `https://waze.com/ul?q=${encodeURIComponent(mapQuery)}&utm_source=gloria-y-fuego`;
   const whatsapp = whatsappLink("Hola, quisiera más información sobre el Ministerio Gloria y Fuego.");
@@ -63,8 +66,9 @@ export default function ContactoPage() {
                   <p className="text-xs font-semibold tracking-[0.16em] text-[#4A6B5D] uppercase">Horarios confirmados</p>
                   <h2 className="mt-1 font-serif text-xl font-semibold text-[#1F2421]">Reunión dominical</h2>
                   <ul className="mt-3 space-y-2">
-                    <li className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#FAF8F5] px-4 py-3 text-sm"><span className="font-semibold text-[#1B365D]">Culto presencial</span><span className="text-[#525B56]">Domingos · 9:00 a. m. – 1:00 p. m.</span></li>
-                    <li className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#FAF8F5] px-4 py-3 text-sm"><span className="font-semibold text-[#1B365D]">En vivo por Facebook</span><span className="text-[#525B56]">Domingos · 9:00 a. m. – 1:00 p. m.</span></li>
+                    {schedule.map((item) => (
+                      <li key={`${item.day}-${item.time}-${item.label}`} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#FAF8F5] px-4 py-3 text-sm"><span className="font-semibold text-[#1B365D]">{item.label || "Reunión"}</span><span className="text-[#525B56]">{formatSchedule(item)}</span></li>
+                    ))}
                   </ul>
                   <p className="mt-3 text-xs leading-5 text-[#525B56]">¿Necesitas coordinar otro horario? Escríbenos antes de visitarnos.</p>
                 </div>

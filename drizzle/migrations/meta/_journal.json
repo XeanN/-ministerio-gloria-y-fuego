@@ -15,6 +15,20 @@
       "when": 1796877267310,
       "tag": "0001_clumsy_eddie_brock",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796960089553,
+      "tag": "0002_funny_baron_zemo",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796961401040,
+      "tag": "0003_loving_red_shift",
+      "breakpoints": true
     }
   ]
 }

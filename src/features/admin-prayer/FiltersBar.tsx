@@ -48,7 +48,7 @@ export function FiltersBar({
             className={`cursor-pointer rounded-2xl border p-4 text-left transition ${
               statusFilter === item.filter
                 ? "border-calm bg-sage/60"
-                : "border-border bg-white hover:border-calm/40"
+                : "border-[#E2DDD3] bg-[#FAF8F5] hover:border-calm/40"
             }`}
           >
             <p className="text-xs font-medium text-muted-foreground">{item.label}</p>
@@ -58,8 +58,8 @@ export function FiltersBar({
       </div>
 
       {/* Buscador y selects */}
-      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-white p-4">
-        <div className="flex min-h-10 flex-1 items-center gap-2 rounded-lg border border-input bg-white px-3 sm:min-w-64">
+      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-[#E2DDD3] bg-[#FAF8F5] shadow-warm p-4">
+        <div className="flex min-h-10 flex-1 items-center gap-2 rounded-lg border border-input bg-[#FAF8F5] px-3 sm:min-w-64">
           <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden />
           <label htmlFor="buscar-peticion" className="sr-only">
             Buscar por nombre, tema o contacto
@@ -90,7 +90,7 @@ export function FiltersBar({
           id="filtro-estado-peticion"
           value={statusFilter}
           onChange={(e) => onStatusFilterChange(e.target.value as "all" | PrayerStatus)}
-          className="h-10 rounded-lg border border-input bg-white px-3 text-sm text-night"
+          className="h-10 rounded-lg border border-input bg-[#FAF8F5] px-3 text-sm text-night"
         >
           <option value="all">Todos los estados</option>
           <option value="new">Nueva</option>
@@ -106,7 +106,7 @@ export function FiltersBar({
           id="filtro-responsable-peticion"
           value={assigneeFilter}
           onChange={(e) => onAssigneeFilterChange(e.target.value)}
-          className="h-10 rounded-lg border border-input bg-white px-3 text-sm text-night"
+          className="h-10 rounded-lg border border-input bg-[#FAF8F5] px-3 text-sm text-night"
         >
           <option value="all">Todos los responsables</option>
           <option value="unassigned">Sin asignar</option>

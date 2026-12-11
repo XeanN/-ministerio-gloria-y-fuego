@@ -32,9 +32,12 @@ export type { SermonListItem };
 export function SermonsArchive({
   sermons,
   facebookUrl,
+  scheduleLabel,
 }: {
   sermons: SermonListItem[];
   facebookUrl: string | null;
+  /** Horario principal ya formateado (desde /admin/configuracion o site.ts). */
+  scheduleLabel: string;
 }) {
   const [selectedTheme, setSelectedTheme] = useState<SermonTheme>("Todos");
   const [query, setQuery] = useState("");
@@ -251,7 +254,7 @@ export function SermonsArchive({
                   className="absolute inset-0 bg-gradient-to-t from-[#1B365D]/75 via-transparent to-transparent"
                 />
                 <p className="absolute right-5 bottom-5 left-5 font-serif text-lg font-medium text-[#FAF8F5]">
-                  Domingos · 9:00 a. m. – 1:00 p. m. · Av. Samuel Alcázar 348, Rímac
+                  {scheduleLabel} · Av. Samuel Alcázar 348, Rímac
                 </p>
               </div>
             </div>

@@ -91,7 +91,8 @@ export async function fetchPrayerCRMData(): Promise<{
   const teamNameMap = new Map(teamRows.map((member) => [member.id, member.name]));
 
   const counts: PrayerSummaryCounts = {
-    total: rows.length,
+    total: 0,
+    archivedCount: 0,
     newCount: 0,
     assignedCount: 0,
     inProgressCount: 0,
@@ -100,10 +101,16 @@ export async function fetchPrayerCRMData(): Promise<{
 
   const requests: PrayerRequestCRMItem[] = rows.map((row) => {
     const status = normalizeStatus(row.status);
-    if (status === "new") counts.newCount += 1;
-    if (status === "assigned") counts.assignedCount += 1;
-    if (status === "in_progress") counts.inProgressCount += 1;
-    if (status === "closed") counts.closedCount += 1;
+    // Las archivadas no cuentan en los contadores de la bandeja.
+    if (row.archivedAt) {
+      counts.archivedCount += 1;
+    } else {
+      counts.total += 1;
+      if (status === "new") counts.newCount += 1;
+      if (status === "assigned") counts.assignedCount += 1;
+      if (status === "in_progress") counts.inProgressCount += 1;
+      if (status === "closed") counts.closedCount += 1;
+    }
 
     return {
       id: row.id,
@@ -115,6 +122,7 @@ export async function fetchPrayerCRMData(): Promise<{
       assignedName: row.assignedTo ? (teamNameMap.get(row.assignedTo) ?? "Responsable") : null,
       assignments: assignmentsByReq.get(row.id) ?? [],
       notes: notesByReq.get(row.id) ?? [],
+      archivedAt: row.archivedAt ? row.archivedAt.toISOString() : null,
       createdAt: row.createdAt.toISOString(),
       updatedAt: row.updatedAt.toISOString(),
     };

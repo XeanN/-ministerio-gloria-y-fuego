@@ -25,7 +25,7 @@ export function EventsRosterSection({ events }: { events: EventWithRoster[] }) {
     <section aria-labelledby="asistencia-servidores-titulo" className="mx-auto mt-10 max-w-6xl space-y-6">
       <div>
         <p className="text-sm font-medium text-calm">Coordinación operativa</p>
-        <h2 id="asistencia-servidores-titulo" className="mt-1 text-2xl font-semibold text-night">
+        <h2 id="asistencia-servidores-titulo" className="mt-1 font-serif text-2xl font-semibold text-night">
           Asistencia, primeras visitas y servidores por actividad
         </h2>
         <p className="mt-1.5 text-sm text-muted-foreground">
@@ -56,7 +56,7 @@ export function EventsRosterSection({ events }: { events: EventWithRoster[] }) {
           </div>
         </>
       ) : (
-        <div className="rounded-2xl border border-dashed border-calm/30 bg-white p-8 text-center text-sm text-muted-foreground">
+        <div className="rounded-2xl border border-dashed border-calm/30 bg-[#FAF8F5] p-8 text-center text-sm text-muted-foreground">
           Crea primero una actividad arriba para empezar a registrar asistentes, primeras visitas y servidores.
         </div>
       )}

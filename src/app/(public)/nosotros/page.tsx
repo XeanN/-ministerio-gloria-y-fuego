@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowRight, Calendar, Compass, Eye, Heart, MapPin, Sparkles } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
+import { formatSchedule, formatScheduleStart } from "@/features/admin-settings/fields";
+import { getPublicSchedule } from "@/lib/content/settings";
 
 export const metadata = pageMetadata({
   title: "Nosotros",
@@ -41,7 +43,9 @@ const spiritualPillars = [
   },
 ] as const;
 
-export default function NosotrosPage() {
+export default async function NosotrosPage() {
+  const [mainSchedule] = await getPublicSchedule();
+
   return (
     <>
       {/* Hero suave */}
@@ -98,7 +102,7 @@ export default function NosotrosPage() {
               <div className="absolute right-4 bottom-4 left-4 rounded-2xl border border-[#FAF8F5]/35 bg-[#FAF8F5]/88 p-4 backdrop-blur-md">
                 <p className="text-xs font-semibold tracking-wider text-[#4A6B5D] uppercase">Casa de oración</p>
                 <p className="mt-1 font-serif text-lg font-medium text-[#1F2421]">
-                  Av. Samuel Alcázar 348, Rímac · Domingos 9:00 a. m.
+                  Av. Samuel Alcázar 348, Rímac · {formatScheduleStart(mainSchedule)}
                 </p>
               </div>
             </div>
@@ -244,7 +248,7 @@ export default function NosotrosPage() {
             <div className="space-y-2">
               <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-[#C88A36] uppercase">
                 <Calendar className="size-4" aria-hidden />
-                Domingos · 9:00 a. m. – 1:00 p. m.
+                {formatSchedule(mainSchedule)}
               </p>
               <h3 className="font-serif text-2xl font-semibold text-[#FAF8F5] sm:text-3xl">
                 Te esperamos en el Rímac

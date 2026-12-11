@@ -16,17 +16,17 @@ export default async function UsersAdminPage() {
     .orderBy(desc(user.createdAt))
     .limit(100);
 
-  const selectClass = "h-9 w-full rounded-md border border-input bg-white px-3 text-sm";
+  const selectClass = "h-9 w-full rounded-md border border-input bg-[#FAF8F5] px-3 text-sm";
 
   return (
     <div className="mx-auto max-w-5xl space-y-8">
       <div>
-        <h1 className="text-3xl font-semibold text-night">Equipo y accesos</h1>
+        <h1 className="font-serif text-3xl font-semibold text-night">Equipo y accesos</h1>
         <p className="mt-2 text-muted-foreground">Las cuentas se crean de forma privada; el registro público está desactivado.</p>
       </div>
 
       {/* Crear cuenta */}
-      <form action={createStaffAccount} className="grid gap-4 rounded-2xl border border-border bg-white p-6 sm:grid-cols-2">
+      <form action={createStaffAccount} className="grid gap-4 rounded-2xl border border-[#E2DDD3] bg-[#FAF8F5] shadow-warm p-6 sm:grid-cols-2">
         <label className="space-y-2 text-sm font-medium">Nombre <Input name="name" required maxLength={120} /></label>
         <label className="space-y-2 text-sm font-medium">Correo <Input name="email" type="email" required /></label>
         <label className="space-y-2 text-sm font-medium">Contraseña inicial <Input name="password" type="password" minLength={12} required autoComplete="new-password" /></label>
@@ -43,9 +43,9 @@ export default async function UsersAdminPage() {
       </form>
 
       {/* Lista de cuentas */}
-      <div className="overflow-hidden rounded-2xl border border-border bg-white">
-        <div className="border-b border-border p-5 font-semibold">Cuentas ({users.length})</div>
-        <ul className="divide-y divide-border">
+      <div className="overflow-hidden rounded-2xl border border-[#E2DDD3] bg-[#FAF8F5] shadow-warm">
+        <div className="border-b border-[#E2DDD3] p-5 font-semibold">Cuentas ({users.length})</div>
+        <ul className="divide-y divide-[#E2DDD3]">
           {users.map((item) => (
             <li key={item.id} className="px-5 py-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -61,7 +61,7 @@ export default async function UsersAdminPage() {
 
               {/* Edición inline — no disponible para la propia cuenta */}
               {item.id !== actor.user.id && (
-                <details className="mt-3 border-t border-border pt-3">
+                <details className="mt-3 border-t border-[#E2DDD3] pt-3">
                   <summary className="cursor-pointer text-sm font-medium text-calm hover:underline">Editar cuenta</summary>
                   <form action={updateUser} className="mt-4 grid gap-4 sm:grid-cols-2">
                     <input type="hidden" name="id" value={item.id} />

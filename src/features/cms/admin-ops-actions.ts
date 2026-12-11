@@ -17,7 +17,6 @@ import {
   games,
   prayerAssignments,
   prayerRequests,
-  siteSettings,
   testimonials,
   user,
 } from "@/lib/db/schema";
@@ -27,7 +26,6 @@ import {
   parseAmountCents,
   parseLimaDatetime,
   prayerStatusSchema,
-  publicSettingSchema,
   questionSchema,
   staffSchema,
   testimonySchema,
@@ -114,21 +112,6 @@ export async function updateUser(formData: FormData) {
     throwPg("updateUser", "No se pudo actualizar el usuario", error);
   }
   revalidatePath("/admin/usuarios");
-}
-
-export async function savePublicSettings(formData: FormData) {
-  const actor = await requirePermission("settings:manage");
-  const parsed = publicSettingSchema.safeParse(Object.fromEntries(formData));
-  if (!parsed.success) throw new Error("El enlace debe ser una URL de Facebook válida.");
-  try {
-    const value = parsed.data.facebookUrl;
-    await getDb().insert(siteSettings).values({ key: "facebookUrl", value, updatedBy: actor.user.id }).onConflictDoUpdate({ target: siteSettings.key, set: { value, updatedBy: actor.user.id, updatedAt: new Date() } });
-    await getDb().insert(auditLogs).values({ id: crypto.randomUUID(), actorId: actor.user.id, action: "update", entity: "site_settings", entityId: "facebookUrl" });
-  } catch (error) {
-    throwPg("savePublicSettings", "No se pudo guardar la configuración", error);
-  }
-  revalidatePath("/en-vivo");
-  revalidatePath("/");
 }
 
 export async function createGame(formData: FormData) {

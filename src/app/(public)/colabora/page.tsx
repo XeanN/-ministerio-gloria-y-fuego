@@ -1,7 +1,11 @@
 import Link from "next/link";
 import { ArrowRight, HeartHandshake, ScrollText, ShieldCheck, Sparkles } from "lucide-react";
 import { DonationTabs } from "@/components/donations/DonationTabs";
+import { getPublicSettings } from "@/lib/content/settings";
 import { pageMetadata } from "@/lib/seo";
+
+// Las cuentas se editan en /admin/configuracion (site.ts como respaldo).
+export const dynamic = "force-dynamic";
 
 export const metadata = pageMetadata({
   title: "Colabora",
@@ -28,7 +32,8 @@ const stewardshipPoints = [
   },
 ] as const;
 
-export default function ColaboraPage() {
+export default async function ColaboraPage() {
+  const { donationAccounts } = await getPublicSettings();
   return (
     <>
       {/* Encabezado sereno con versículo bíblico */}
@@ -73,7 +78,7 @@ export default function ColaboraPage() {
       {/* Selector interactivo Nacional vs Internacional */}
       <section aria-label="Canales de colaboración" className="bg-[#F2EFE9] py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <DonationTabs />
+          <DonationTabs accounts={donationAccounts} />
         </div>
       </section>
 

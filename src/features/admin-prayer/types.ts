@@ -33,12 +33,16 @@ export type PrayerRequestCRMItem = {
   assignedName: string | null;
   assignments: PrayerAssignmentItem[];
   notes: PrayerNoteItem[];
+  /** Fecha de archivo (spam, pruebas o caso cerrado); null = visible en la bandeja. */
+  archivedAt: string | null;
   createdAt: string;
   updatedAt: string;
 };
 
 export type PrayerSummaryCounts = {
+  /** Peticiones no archivadas. */
   total: number;
+  archivedCount: number;
   newCount: number;
   assignedCount: number;
   inProgressCount: number;

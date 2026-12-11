@@ -68,6 +68,24 @@
 - [ ] Completar contenido e información real del ministerio
 - [ ] Validar build y flujo en un entorno con credenciales
 
+### Fase 4C — Directorio de Miembros (`/admin/miembros`)
+- [x] Tabla `members` (migración `0002`) y permiso `members:manage` (admin, editor, intercesor; no tesorero)
+- [x] Contadores por etapa, cumpleaños del mes y de los próximos 7 días (hora de Lima), búsqueda y filtros
+- [x] Formulario de alta/edición, WhatsApp y registro en `audit_logs`
+- [x] Botón "Guardar en Miembros" en peticiones y participantes de actividades, sin duplicar (últimos 9 dígitos del teléfono o nombre)
+
+### Fase 4D — Ciclo de vida, finanzas, configuración y estética cálida del panel
+- [x] Migración `0003`: `members.active` y `prayer_requests.archived_at`
+- [x] Miembros: desactivar/reactivar (equipo), eliminar (solo admin, con confirmación) y filtro activas/inactivas; auditoría sin datos personales
+- [x] La insignia "Ya está en Miembros" enlaza a `/admin/miembros?q=…`
+- [x] Peticiones: archivar/restaurar (equipo de oración) y eliminar (solo admin, con confirmación); vista de archivadas
+- [x] Colaboraciones y Gastos: balance del mes y acumulado (ingresos, egresos, saldo en PEN), filtro `?mes=AAAA-MM` y CSV nativo (`;`, UTF-8 con BOM, protegido contra fórmulas)
+- [x] Configuración: Facebook, enlace de transmisión, horarios y cuentas de `/colabora` en `site_settings`; vacío = respaldo de `site.ts`. `/en-vivo` y `/colabora` ya leen estos valores
+- [x] Panel con paleta Lino/Arena/Marino/Salvia/Ámbar, Lora en títulos y sombras cálidas
+- [x] `tsc`, `lint`, `build` y `cf:build` sin errores; Worker 3,9 MiB gzip
+- [x] Footer, Hero, Comunidad y Actividades leen el horario de la configuración (`getPublicSchedule()`, con `site.ts` como respaldo). Una sola consulta por visita gracias a `cache()`; el layout público es dinámico para que el Footer no quede congelado del build
+- [x] Textos fijos de horario conectados también en inicio, `/contacto` (lista completa de horarios), `/nosotros`, mensaje para compartir de `/en-vivo`, `FacebookLiveEmbed` y `SermonsArchive` (helpers `formatSchedule` y `formatScheduleStart`)
+
 ---
 
 ## 🔄 En curso
