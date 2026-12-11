@@ -40,6 +40,12 @@ export async function getUpcomingEvents() {
   if (!isDatabaseConfigured()) return [];
   return getDb().select(eventColumns).from(events).where(and(eq(events.status, "published"), gte(events.startsAt, limaStartOfToday()))).orderBy(events.startsAt);
 }
+/** Próximo evento destacado en el Home: el primero publicado que aún no empieza (ahora mismo, en cualquier zona; se muestra en hora de Lima). */
+export async function getNextEvent() {
+  if (!isDatabaseConfigured()) return null;
+  const [item] = await getDb().select(eventColumns).from(events).where(and(eq(events.status, "published"), gte(events.startsAt, new Date()))).orderBy(events.startsAt).limit(1);
+  return item ?? null;
+}
 /** Encuentros realizados: antes de hoy (hora de Lima), del más reciente al más antiguo. */
 export async function getPastEvents(limit = 24) {
   if (!isDatabaseConfigured()) return [];
