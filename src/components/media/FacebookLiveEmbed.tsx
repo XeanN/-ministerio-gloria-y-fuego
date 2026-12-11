@@ -4,19 +4,22 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ExternalLink, Radio } from "lucide-react";
+import { isRemoteImage } from "@/lib/media/r2-public-url";
 
 type FacebookLiveEmbedProps = {
   pageUrl: string | null;
   title?: string;
   /** Horario principal ya formateado (desde /admin/configuracion o site.ts). */
   scheduleLabel?: string;
+  /** Imagen del reproductor (R2 desde /admin/configuracion o la de /public/images). */
+  posterSrc?: string;
 };
 
 /**
  * Contenedor audiovisual sereno para transmisiones en vivo de Facebook.
  * Ofrece portada elegante y acceso directo sin exponer mensajes técnicos crudos.
  */
-export function FacebookLiveEmbed({ pageUrl, title = "Transmisión en vivo en Facebook", scheduleLabel = "Domingos · 9:00 a. m. – 1:00 p. m." }: FacebookLiveEmbedProps) {
+export function FacebookLiveEmbed({ pageUrl, title = "Transmisión en vivo en Facebook", scheduleLabel = "Domingos · 9:00 a. m. – 1:00 p. m.", posterSrc = "/images/reunion-gloria-y-fuego.jpeg" }: FacebookLiveEmbedProps) {
   const [showEmbed, setShowEmbed] = useState(false);
 
   if (!pageUrl) {
@@ -58,7 +61,7 @@ export function FacebookLiveEmbed({ pageUrl, title = "Transmisión en vivo en Fa
     return (
       <div className="relative flex aspect-video min-h-[360px] w-full flex-col justify-between overflow-hidden rounded-3xl bg-[#1B365D] p-6 text-[#FAF8F5] sm:p-10">
         <Image
-          src="/images/reunion-gloria-y-fuego.jpeg"
+          src={posterSrc} unoptimized={isRemoteImage(posterSrc)}
           alt="Transmisión dominical del Ministerio Gloria y Fuego"
           fill
           priority

@@ -11,3 +11,8 @@ binding = "ASSETS"
 
 [observability]
 enabled = true
+
+# Imágenes del panel: se suben con env.R2.put desde /api/admin/upload.
+[[r2_buckets]]
+binding = "R2"
+bucket_name = "ministerio-gloria-fuego"

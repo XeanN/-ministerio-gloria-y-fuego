@@ -2,9 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Calendar, Heart, MapPin, Radio, Sparkles } from "lucide-react";
 import { getPublicSchedule } from "@/lib/content/settings";
+import { getSectionImages } from "@/lib/content/section-images";
+import { isRemoteImage } from "@/lib/media/r2-public-url";
 
 export async function Hero() {
-  const [sundaySchedule] = await getPublicSchedule();
+  const [[sundaySchedule], images] = await Promise.all([getPublicSchedule(), getSectionImages()]);
 
   return (
     <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#FAF8F5] via-[#F2EFE9]/75 to-[#1B365D]/10 text-[#1F2421]">
@@ -70,7 +72,7 @@ export async function Hero() {
 
           <div className="relative aspect-[4/4.3] overflow-hidden rounded-3xl border border-[#FAF8F5]/80 bg-[#F2EFE9] shadow-[0_20px_50px_-15px_rgba(27,54,93,0.22)]">
             <Image
-              src="/images/comunidad-gloria-y-fuego.jpeg"
+              src={images.heroImage} unoptimized={isRemoteImage(images.heroImage)}
               alt="Comunidad del Ministerio Gloria y Fuego reunida en oración y alabanza"
               fill
               priority

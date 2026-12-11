@@ -1,5 +1,5 @@
 // Formulario de /admin/configuracion agrupado por secciones; muestra el valor de site.ts como respaldo.
-// Consume: fields.ts y actions.ts. Usado por: app/admin/(panel)/configuracion/page.tsx.
+// Consume: fields.ts, image-slots.ts, actions.ts y SectionImagesFields.tsx. Usado por: app/admin/(panel)/configuracion/page.tsx.
 
 "use client";
 
@@ -7,6 +7,8 @@ import { useActionState } from "react";
 import { Button } from "@/components/ui/button";
 import { saveSiteSettingsAction } from "./actions";
 import { SETTING_FIELDS, SETTING_GROUPS, type SettingField, type SettingsValues } from "./fields";
+import type { SectionImages } from "./image-slots";
+import { SectionImagesFields } from "./SectionImagesFields";
 
 const controlClass =
   "mt-1.5 block w-full rounded-xl border border-[#1B365D]/15 bg-[#FAF8F5] px-3 py-2 text-sm text-[#1F2421] placeholder:text-[#525B56]/60 focus:border-[#4A6B5D] focus:outline-none focus:ring-2 focus:ring-[#4A6B5D]/25";
@@ -31,7 +33,7 @@ function Field({ field, stored, fallback }: { field: SettingField; stored: strin
   );
 }
 
-export function SettingsForm({ stored, fallback }: { stored: SettingsValues; fallback: SettingsValues }) {
+export function SettingsForm({ stored, fallback, images }: { stored: SettingsValues; fallback: SettingsValues; images: Partial<SectionImages> }) {
   const [state, formAction, isPending] = useActionState(saveSiteSettingsAction, null);
 
   return (
@@ -46,6 +48,8 @@ export function SettingsForm({ stored, fallback }: { stored: SettingsValues; fal
           </div>
         </fieldset>
       ))}
+
+      <SectionImagesFields stored={images} />
 
       <div className="flex flex-wrap items-center gap-3">
         <Button type="submit" disabled={isPending}>{isPending ? "Guardando…" : "Guardar configuración"}</Button>

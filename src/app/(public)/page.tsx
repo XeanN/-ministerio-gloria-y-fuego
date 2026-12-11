@@ -6,6 +6,8 @@ import { CommunityVideoPlayer } from "@/components/media/CommunityVideoPlayer";
 import { siteConfig } from "@/lib/site";
 import { formatSchedule, formatScheduleStart } from "@/features/admin-settings/fields";
 import { getPublicSchedule } from "@/lib/content/settings";
+import { getSectionImages } from "@/lib/content/section-images";
+import { isRemoteImage } from "@/lib/media/r2-public-url";
 
 const quickLinks = [
   {
@@ -43,7 +45,7 @@ const quickLinks = [
 ] as const;
 
 export default async function HomePage() {
-  const [mainSchedule] = await getPublicSchedule();
+  const [[mainSchedule], images] = await Promise.all([getPublicSchedule(), getSectionImages()]);
   const links = quickLinks.map((link) =>
     link.href === "/en-vivo" && mainSchedule ? { ...link, badge: formatScheduleStart(mainSchedule) } : link,
   );
@@ -170,7 +172,7 @@ export default async function HomePage() {
             <div className="lg:col-span-7">
               <CommunityVideoPlayer
                 src={process.env.NEXT_PUBLIC_COMMUNITY_VIDEO_URL ?? "/images/comunidad-gloria-y-fuego.mp4"}
-                poster="/images/reunion-gloria-y-fuego.jpeg"
+                poster={images.homeVideoPoster}
                 title="Un momento de oración y adoración"
                 caption="Encuentros presenciales llenos de paz y unidad en Lima"
               />
@@ -201,7 +203,7 @@ export default async function HomePage() {
               <div className="grid grid-cols-2 gap-5">
                 <figure className="group relative aspect-[4/3] overflow-hidden rounded-3xl bg-[#F2EFE9] shadow-[0_10px_40px_-15px_rgba(27,54,93,0.12)]">
                   <Image
-                    src="/images/WhatsApp Image 2026-11-22 at 3.10.52 PM.jpeg"
+                    src={images.homeGallery1} unoptimized={isRemoteImage(images.homeGallery1)}
                     alt="Hermanos compartiendo un tiempo de oración juntos"
                     fill
                     sizes="(max-width: 1024px) 48vw, 22vw"
@@ -210,7 +212,7 @@ export default async function HomePage() {
                 </figure>
                 <figure className="group relative aspect-[4/3] overflow-hidden rounded-3xl bg-[#F2EFE9] shadow-[0_10px_40px_-15px_rgba(27,54,93,0.12)]">
                   <Image
-                    src="/images/WhatsApp Image 2026-11-22 at 3.10.53 PM.jpeg"
+                    src={images.homeGallery2} unoptimized={isRemoteImage(images.homeGallery2)}
                     alt="Reunión dominical del Ministerio Gloria y Fuego"
                     fill
                     sizes="(max-width: 1024px) 48vw, 22vw"
@@ -223,7 +225,7 @@ export default async function HomePage() {
             {/* Fila inferior del Bento-Grid: foto amplia + cita bíblica en Salvia + foto detalle */}
             <figure className="group relative min-h-64 overflow-hidden rounded-3xl bg-[#F2EFE9] shadow-[0_10px_40px_-15px_rgba(27,54,93,0.12)] lg:col-span-5">
               <Image
-                src="/images/WhatsApp Image 2026-11-22 at 3.10.54 PM.jpeg"
+                src={images.homeGallery3} unoptimized={isRemoteImage(images.homeGallery3)}
                 alt="Momento de adoración y unidad en el Rímac"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
@@ -253,7 +255,7 @@ export default async function HomePage() {
 
             <figure className="group relative min-h-64 overflow-hidden rounded-3xl bg-[#F2EFE9] shadow-[0_10px_40px_-15px_rgba(27,54,93,0.12)] lg:col-span-3">
               <Image
-                src="/images/WhatsApp Image 2026-11-22 at 3.10.54 PM (2).jpeg"
+                src={images.homeCommunity} unoptimized={isRemoteImage(images.homeCommunity)}
                 alt="Encuentro comunitario del Ministerio Gloria y Fuego"
                 fill
                 sizes="(max-width: 1024px) 100vw, 25vw"
@@ -282,7 +284,7 @@ export default async function HomePage() {
           <div className="relative mx-auto w-full max-w-[490px] lg:max-w-none">
             <div className="relative aspect-[4/4.2] overflow-hidden rounded-3xl border border-[#FAF8F5]/80 bg-[#F2EFE9] shadow-[0_20px_50px_-15px_rgba(27,54,93,0.18)]">
               <Image
-                src="/images/WhatsApp Image 2026-11-22 at 3.10.54 PM (1).jpeg"
+                src={images.homeFamilies} unoptimized={isRemoteImage(images.homeFamilies)}
                 alt="Familias y niños compartiendo en las reuniones del Ministerio Gloria y Fuego en el Rímac"
                 fill
                 sizes="(max-width: 1024px) 92vw, 44vw"
@@ -293,7 +295,7 @@ export default async function HomePage() {
             <div className="absolute -right-2 -bottom-6 hidden w-44 overflow-hidden rounded-2xl border-2 border-[#FAF8F5] bg-[#F2EFE9] shadow-[0_20px_50px_-15px_rgba(27,54,93,0.22)] sm:block">
               <div className="relative aspect-[4/3]">
                 <Image
-                  src="/images/WhatsApp Image 2026-11-22 at 3.10.52 PM (1).jpeg"
+                  src={images.homeFamilyEncounter} unoptimized={isRemoteImage(images.homeFamilyEncounter)}
                   alt="Encuentro familiar en la casa de oración"
                   fill
                   sizes="176px"

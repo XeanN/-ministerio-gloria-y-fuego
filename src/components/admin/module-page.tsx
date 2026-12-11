@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { MediaUploadField } from "@/components/admin/media-upload-field";
+import { R2ImageField } from "@/components/admin/R2ImageField";
 import { DeleteButton } from "@/components/admin/delete-button";
 import { fetchModuleRows, toDatetimeLocal } from "@/components/admin/module-queries";
 
@@ -65,10 +66,9 @@ export async function AdminModulePage({
               <label className="space-y-1.5 text-sm font-medium md:col-span-2">
                 Contenido <Textarea name="body" rows={7} placeholder="Añade aquí el texto revisado por el ministerio" />
               </label>
-              <label className="space-y-1.5 text-sm font-medium">
-                URL de portada (R2 o externa)
-                <Input name="coverUrl" type="url" placeholder="https://…" />
-              </label>
+              <div className="md:col-span-2">
+                <R2ImageField name="coverUrl" label="Imagen de portada" section="contenido" help="Se convierte a WebP (máx. 1600 px) y se guarda en R2." />
+              </div>
               {cats.length > 0 && (
                 <label className="space-y-1.5 text-sm font-medium">
                   Categoría
@@ -198,9 +198,9 @@ export async function AdminModulePage({
                           <label className="space-y-1.5 text-sm font-medium md:col-span-2">
                             Extracto / descripción <Textarea name="description" rows={2} defaultValue={row.description ?? ""} />
                           </label>
-                          <label className="space-y-1.5 text-sm font-medium">
-                            URL de portada <Input name="coverUrl" type="url" defaultValue={row.coverUrl ?? ""} placeholder="https://…" />
-                          </label>
+                          <div className="md:col-span-2">
+                            <R2ImageField name="coverUrl" label="Imagen de portada" section="contenido" defaultValue={row.coverUrl} />
+                          </div>
                           {cats.length > 0 && (
                             <label className="space-y-1.5 text-sm font-medium">
                               Categoría

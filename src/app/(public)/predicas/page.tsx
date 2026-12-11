@@ -5,6 +5,7 @@ import { normalizeVideoEmbedUrl } from "@/lib/content/video";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 import { formatSchedule } from "@/features/admin-settings/fields";
+import { getSectionImages } from "@/lib/content/section-images";
 
 export const dynamic = "force-dynamic";
 export const metadata = pageMetadata({
@@ -14,7 +15,7 @@ export const metadata = pageMetadata({
 });
 
 export default async function SermonsPage() {
-  const [items, settings] = await Promise.all([getPublishedSermons(), getPublicSettings()]);
+  const [items, settings, images] = await Promise.all([getPublishedSermons(), getPublicSettings(), getSectionImages()]);
 
   const serialized: SermonListItem[] = items.map((item) => ({
     id: item.id,
@@ -28,5 +29,5 @@ export default async function SermonsPage() {
     embedUrl: normalizeVideoEmbedUrl(item.videoUrl),
   }));
 
-  return <SermonsArchive sermons={serialized} facebookUrl={settings.facebookUrl ?? siteConfig.facebookUrl} scheduleLabel={formatSchedule(settings.schedule[0])} />;
+  return <SermonsArchive sermons={serialized} facebookUrl={settings.facebookUrl ?? siteConfig.facebookUrl} scheduleLabel={formatSchedule(settings.schedule[0])} featuredImage={images.predicasFeatured} visitImage={images.predicasVisit} />;
 }

@@ -20,6 +20,7 @@ import {
 import { getSermonStudyGuide, inferSermonTheme } from "@/lib/content/study-helpers";
 import { SermonCard } from "./SermonCard";
 import { SermonModal } from "./SermonModal";
+import { isRemoteImage } from "@/lib/media/r2-public-url";
 import {
   SERMON_THEMES,
   sermonShareUrl,
@@ -33,11 +34,16 @@ export function SermonsArchive({
   sermons,
   facebookUrl,
   scheduleLabel,
+  featuredImage,
+  visitImage,
 }: {
   sermons: SermonListItem[];
   facebookUrl: string | null;
   /** Horario principal ya formateado (desde /admin/configuracion o site.ts). */
   scheduleLabel: string;
+  /** Imágenes de la sección (R2 desde /admin/configuracion o las de /public/images). */
+  featuredImage: string;
+  visitImage: string;
 }) {
   const [selectedTheme, setSelectedTheme] = useState<SermonTheme>("Todos");
   const [query, setQuery] = useState("");
@@ -114,7 +120,7 @@ export function SermonsArchive({
                 ) : (
                   <div className="relative aspect-video">
                     <Image
-                      src="/images/reunion-gloria-y-fuego.jpeg"
+                      src={featuredImage} unoptimized={isRemoteImage(featuredImage)}
                       alt={featured.title}
                       fill
                       priority
@@ -242,7 +248,7 @@ export function SermonsArchive({
               </div>
               <div className="relative aspect-video overflow-hidden rounded-3xl border border-[#FAF8F5]/75 bg-[#1B365D] shadow-[0_20px_50px_-15px_rgba(27,54,93,0.22)]">
                 <Image
-                  src="/images/reunion-gloria-y-fuego.jpeg"
+                  src={visitImage} unoptimized={isRemoteImage(visitImage)}
                   alt="Reunión dominical del Ministerio Gloria y Fuego"
                   fill
                   priority

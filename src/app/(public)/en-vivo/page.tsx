@@ -7,6 +7,7 @@ import { normalizeVideoEmbedUrl } from "@/lib/content/video";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 import { formatSchedule } from "@/features/admin-settings/fields";
+import { getSectionImages } from "@/lib/content/section-images";
 
 export const metadata = pageMetadata({
   title: "En vivo",
@@ -17,7 +18,7 @@ export const metadata = pageMetadata({
 export const dynamic = "force-dynamic";
 
 export default async function EnVivoPage() {
-  const [settings, liveStream] = await Promise.all([getPublicSettings(), getLiveStream()]);
+  const [settings, liveStream, images] = await Promise.all([getPublicSettings(), getLiveStream(), getSectionImages()]);
   const facebookUrl = settings.facebookUrl ?? siteConfig.facebookUrl;
   const officialStreamHref = liveStream?.url || settings.liveStreamUrl || facebookUrl || undefined;
   const normalizedEmbed = liveStream ? normalizeVideoEmbedUrl(liveStream.url) : null;
@@ -92,6 +93,7 @@ export default async function EnVivoPage() {
                 pageUrl={liveStream?.url || facebookUrl}
                 title={liveStream?.title || "Culto Dominical — Ministerio Gloria y Fuego"}
                 scheduleLabel={formatSchedule(settings.schedule[0])}
+                posterSrc={images.enVivoPoster}
               />
             )}
 

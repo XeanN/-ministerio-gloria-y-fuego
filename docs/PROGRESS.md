@@ -86,6 +86,17 @@
 - [x] Footer, Hero, Comunidad y Actividades leen el horario de la configuración (`getPublicSchedule()`, con `site.ts` como respaldo). Una sola consulta por visita gracias a `cache()`; el layout público es dinámico para que el Footer no quede congelado del build
 - [x] Textos fijos de horario conectados también en inicio, `/contacto` (lista completa de horarios), `/nosotros`, mensaje para compartir de `/en-vivo`, `FacebookLiveEmbed` y `SermonsArchive` (helpers `formatSchedule` y `formatScheduleStart`)
 
+### Fase 4E — Imágenes directas a R2 en WebP
+- [x] Binding `R2` → bucket `ministerio-gloria-fuego` en `wrangler.toml`; tipos en `cloudflare-env.d.ts` (`npm run cf-typegen`)
+- [x] Conversión a WebP en el navegador con `<canvas>` (máx. 1600 px, calidad 0.85) en `src/lib/media/to-webp.ts`
+- [x] `POST /api/admin/upload`: sesión y permiso por sección, WebP/JPG/PNG/GIF ≤ 5 MB con verificación de firma, `env.R2.put` en `<seccion>/<año>-<mes>/<uuid>.<ext>` y registro en `media`
+- [x] `<R2ImageField />` sin URL externa: portada de `/admin/contenido` (crear y editar) y 19 imágenes de secciones públicas en `/admin/configuracion`
+- [x] Inicio, Hero, `/nosotros`, `/comunidad`, `/en-vivo` y `/predicas` usan la imagen subida o la actual de `/public/images` como respaldo
+- [x] `tsc`, `lint`, `build` y `cf:build` sin errores; Worker 3,76 MiB gzip
+- [ ] Configurar `NEXT_PUBLIC_R2_PUBLIC_URL` (variable del Worker y `.env.local`) y habilitar el acceso público del bucket
+- [ ] La portada de enseñanzas (`coverUrl`) aún no se muestra en `/ensenanzas`
+- [ ] Recursos PDF siguen usando la subida con URL firmada (AWS SDK)
+
 ---
 
 ## 🔄 En curso

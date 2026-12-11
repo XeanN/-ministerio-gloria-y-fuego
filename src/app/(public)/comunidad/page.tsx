@@ -5,6 +5,8 @@ import { getPublicTestimonials } from "@/lib/content/public-data";
 import { pageMetadata } from "@/lib/seo";
 import { getPublicSchedule } from "@/lib/content/settings";
 import { siteConfig, whatsappLink } from "@/lib/site";
+import { getSectionImages } from "@/lib/content/section-images";
+import { isRemoteImage } from "@/lib/media/r2-public-url";
 
 export const dynamic = "force-dynamic";
 export const metadata = pageMetadata({
@@ -89,7 +91,9 @@ function CurvedSeparator({ fill }: { fill: string }) {
 
 export default async function CommunityPage() {
   const stories = await getPublicTestimonials();
-  const [sunday] = await getPublicSchedule();
+  const [[sunday], images] = await Promise.all([getPublicSchedule(), getSectionImages()]);
+  const momentSlots = ["comunidadMoment1", "comunidadMoment2", "comunidadMoment3"] as const;
+  const moments = sharedMoments.map((moment, index) => ({ ...moment, src: images[momentSlots[index]] }));
 
   return (
     <>
@@ -130,7 +134,7 @@ export default async function CommunityPage() {
           <div className="relative mx-auto w-full max-w-2xl lg:ml-auto">
             <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-[#FAF8F5]/80 bg-[#F2EFE9] shadow-[0_20px_50px_-15px_rgba(27,54,93,0.2)]">
               <Image
-                src="/images/comunidad-gloria-y-fuego.jpeg"
+                src={images.comunidadMain} unoptimized={isRemoteImage(images.comunidadMain)}
                 alt="Miembros y familias reunidos en el Ministerio Gloria y Fuego"
                 fill
                 priority
@@ -280,8 +284,8 @@ export default async function CommunityPage() {
           <div className="mt-9 grid auto-rows-[minmax(13rem,auto)] gap-4 md:grid-cols-12">
             <article className="relative min-h-[22rem] overflow-hidden rounded-3xl bg-[#1B365D] shadow-[0_20px_50px_-15px_rgba(27,54,93,0.18)] md:col-span-7 md:row-span-2">
               <Image
-                src={sharedMoments[0].src}
-                alt={sharedMoments[0].alt}
+                src={moments[0].src} unoptimized={isRemoteImage(moments[0].src)}
+                alt={moments[0].alt}
                 fill
                 sizes="(max-width: 768px) 100vw, 58vw"
                 className="object-cover"
@@ -311,8 +315,8 @@ export default async function CommunityPage() {
               <>
                 <article className="relative min-h-[13rem] overflow-hidden rounded-3xl bg-[#EEF3F0] shadow-[0_10px_40px_-15px_rgba(27,54,93,0.12)] md:col-span-5">
                   <Image
-                    src={sharedMoments[2].src}
-                    alt={sharedMoments[2].alt}
+                    src={moments[2].src} unoptimized={isRemoteImage(moments[2].src)}
+                    alt={moments[2].alt}
                     fill
                     sizes="(max-width: 768px) 100vw, 40vw"
                     className="object-cover"
@@ -340,13 +344,13 @@ export default async function CommunityPage() {
           </div>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
-            {sharedMoments.map((moment) => (
+            {moments.map((moment) => (
               <figure
                 key={moment.src}
                 className="group relative aspect-[16/10] overflow-hidden rounded-3xl border border-[#1B365D]/10 bg-[#F2EFE9] shadow-[0_10px_40px_-15px_rgba(27,54,93,0.12)]"
               >
                 <Image
-                  src={moment.src}
+                  src={moment.src} unoptimized={isRemoteImage(moment.src)}
                   alt={moment.alt}
                   fill
                   sizes="(max-width: 640px) 100vw, 33vw"
