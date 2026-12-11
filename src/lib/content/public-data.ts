@@ -1,4 +1,4 @@
-import { eq, and, gte, desc } from "drizzle-orm";
+import { eq, and, gte, lt, desc } from "drizzle-orm";
 import { getDb, isDatabaseConfigured } from "@/lib/db";
 import { categories, events, posts, resources, sermons, testimonials, games, gameQuestions, liveStreams } from "@/lib/db/schema";
 
@@ -29,9 +29,21 @@ export async function getResource(slug: string) {
   const [item] = await getDb().select({ id: resources.id, title: resources.title, slug: resources.slug, description: resources.description, fileUrl: resources.fileUrl, fileType: resources.fileType, coverUrl: resources.coverUrl }).from(resources).where(and(eq(resources.slug, slug), eq(resources.status, "published"))).limit(1);
   return item ?? null;
 }
+/** Inicio del día de hoy en Lima (UTC-5, sin horario de verano): divide próximos y realizados. */
+function limaStartOfToday(): Date {
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Lima" }).format(new Date());
+  return new Date(`${today}T00:00:00-05:00`);
+}
+const eventColumns = { id: events.id, title: events.title, slug: events.slug, description: events.description, location: events.location, startsAt: events.startsAt, endsAt: events.endsAt, coverUrl: events.coverUrl };
+/** Próximos encuentros: desde hoy (hora de Lima), del más cercano al más lejano. */
 export async function getUpcomingEvents() {
   if (!isDatabaseConfigured()) return [];
-  return getDb().select({ id: events.id, title: events.title, slug: events.slug, description: events.description, location: events.location, startsAt: events.startsAt, endsAt: events.endsAt, coverUrl: events.coverUrl }).from(events).where(and(eq(events.status, "published"), gte(events.startsAt, new Date()))).orderBy(events.startsAt);
+  return getDb().select(eventColumns).from(events).where(and(eq(events.status, "published"), gte(events.startsAt, limaStartOfToday()))).orderBy(events.startsAt);
+}
+/** Encuentros realizados: antes de hoy (hora de Lima), del más reciente al más antiguo. */
+export async function getPastEvents(limit = 24) {
+  if (!isDatabaseConfigured()) return [];
+  return getDb().select(eventColumns).from(events).where(and(eq(events.status, "published"), lt(events.startsAt, limaStartOfToday()))).orderBy(desc(events.startsAt)).limit(limit);
 }
 export async function getPublicTestimonials() {
   if (!isDatabaseConfigured()) return [];

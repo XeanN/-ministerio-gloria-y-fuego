@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, CalendarDays, MapPin, Radio, Sparkles } from "lucide-react";
 import { ActivitiesArchive, type PublicEventItem } from "@/components/community/ActivitiesArchive";
-import { getUpcomingEvents } from "@/lib/content/public-data";
+import { getPastEvents, getUpcomingEvents } from "@/lib/content/public-data";
+import { PastActivities } from "@/components/community/PastActivities";
 import { pageMetadata } from "@/lib/seo";
 import { getPublicSchedule } from "@/lib/content/settings";
 import { siteConfig } from "@/lib/site";
@@ -9,13 +10,14 @@ import { siteConfig } from "@/lib/site";
 export const dynamic = "force-dynamic";
 export const metadata = pageMetadata({
   title: "Actividades",
-  description: "Próximas actividades y encuentros del Ministerio Gloria y Fuego en el Rímac y en línea.",
+  description: "Próximas actividades y encuentros realizados del Ministerio Gloria y Fuego en el Rímac y en línea.",
   path: "/actividades",
 });
 
-export default async function ActivitiesPage() {
-  const rows = await getUpcomingEvents();
-  const events: PublicEventItem[] = rows.map((item) => ({
+type EventRow = Awaited<ReturnType<typeof getUpcomingEvents>>[number];
+
+function toPublicEvent(item: EventRow): PublicEventItem {
+  return {
     id: item.id,
     title: item.title,
     description: item.description,
@@ -23,8 +25,13 @@ export default async function ActivitiesPage() {
     startsAt: item.startsAt.toISOString(),
     endsAt: item.endsAt?.toISOString() ?? null,
     imageUrl: item.coverUrl,
-  }));
-  const [sunday] = await getPublicSchedule();
+  };
+}
+
+export default async function ActivitiesPage() {
+  const [upcoming, past, [sunday]] = await Promise.all([getUpcomingEvents(), getPastEvents(), getPublicSchedule()]);
+  const events = upcoming.map(toPublicEvent);
+  const pastEvents = past.map(toPublicEvent);
 
   return (
     <>
@@ -84,7 +91,8 @@ export default async function ActivitiesPage() {
           />
         </div>
       </section>
-      <div aria-hidden="true" className="-mt-1 bg-[#F2EFE9] leading-none"><svg viewBox="0 0 1440 64" fill="none" className="h-8 w-full sm:h-12" preserveAspectRatio="none"><path d="M0,32 C360,68 1080,0 1440,36 L1440,64 L0,64 Z" className="fill-[#1B365D]" /></svg></div>
+      <PastActivities events={pastEvents} />
+      <div aria-hidden="true" className={`-mt-1 ${pastEvents.length > 0 ? "bg-[#FAF8F5]" : "bg-[#F2EFE9]"} leading-none`}><svg viewBox="0 0 1440 64" fill="none" className="h-8 w-full sm:h-12" preserveAspectRatio="none"><path d="M0,32 C360,68 1080,0 1440,36 L1440,64 L0,64 Z" className="fill-[#1B365D]" /></svg></div>
     </>
   );
 }
