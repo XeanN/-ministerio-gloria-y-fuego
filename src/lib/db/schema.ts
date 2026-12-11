@@ -76,6 +76,19 @@ export const events = pgTable("events", {
   description: text("description"), location: text("location"), startsAt: timestamp("starts_at", { withTimezone: true }).notNull(),
   endsAt: timestamp("ends_at", { withTimezone: true }), status: text("status").notNull().default("draft"), createdAt: createdAt(), updatedAt: updatedAt(),
 }, (t) => [index("events_start_status_idx").on(t.startsAt, t.status)]);
+export const eventParticipants = pgTable("event_participants", {
+  id: id(),
+  eventId: text("event_id").notNull().references(() => events.id, { onDelete: "cascade" }),
+  name: text("name").notNull(),
+  phone: text("phone"),
+  roleType: text("role_type").notNull().default("asistente"),
+  serviceArea: text("service_area"),
+  confirmed: boolean("confirmed").notNull().default(false),
+  notes: text("notes"),
+  createdBy: text("created_by").references(() => user.id, { onDelete: "set null" }),
+  createdAt: createdAt(),
+  updatedAt: updatedAt(),
+}, (t) => [index("event_participants_event_idx").on(t.eventId, t.roleType)]);
 export const prayerRequests = pgTable("prayer_requests", {
   id: id(), name: text("name"), contact: text("contact"), request: text("request").notNull(),
   status: text("status").notNull().default("new"), assignedTo: text("assigned_to").references(() => user.id, { onDelete: "set null" }),
@@ -85,6 +98,13 @@ export const prayerAssignments = pgTable("prayer_assignments", {
   id: id(), requestId: text("request_id").notNull().references(() => prayerRequests.id, { onDelete: "cascade" }),
   userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }), assignedAt: createdAt(),
 }, (t) => [uniqueIndex("prayer_assignment_unique_idx").on(t.requestId, t.userId)]);
+export const prayerNotes = pgTable("prayer_notes", {
+  id: id(),
+  requestId: text("request_id").notNull().references(() => prayerRequests.id, { onDelete: "cascade" }),
+  authorId: text("author_id").references(() => user.id, { onDelete: "set null" }),
+  note: text("note").notNull(),
+  createdAt: createdAt(),
+}, (t) => [index("prayer_notes_request_created_idx").on(t.requestId, t.createdAt)]);
 export const testimonials = pgTable("testimonials", {
   id: id(), authorName: text("author_name"), body: text("body").notNull(),
   consentToPublish: boolean("consent_to_publish").notNull().default(false), status: text("status").notNull().default("pending"), createdAt: createdAt(),

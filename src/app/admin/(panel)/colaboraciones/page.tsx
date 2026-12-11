@@ -1,5 +1,5 @@
 import { desc } from "drizzle-orm";
-import { recordDonation } from "@/features/cms/actions";
+import { recordDonation } from "@/features/cms/admin-ops-actions";
 import { requirePermission } from "@/lib/auth/permissions";
 import { getDb } from "@/lib/db";
 import { donations } from "@/lib/db/schema";

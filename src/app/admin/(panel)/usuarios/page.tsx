@@ -1,5 +1,5 @@
 import { desc } from "drizzle-orm";
-import { createStaffAccount, updateUser } from "@/features/cms/actions";
+import { createStaffAccount, updateUser } from "@/features/cms/admin-ops-actions";
 import { requirePermission } from "@/lib/auth/permissions";
 import { getDb } from "@/lib/db";
 import { user } from "@/lib/db/schema";

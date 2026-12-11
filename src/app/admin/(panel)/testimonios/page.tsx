@@ -1,5 +1,5 @@
 import { desc } from "drizzle-orm";
-import { createTestimonial, updateTestimonialStatus } from "@/features/cms/actions";
+import { createTestimonial, updateTestimonialStatus } from "@/features/cms/admin-ops-actions";
 import { requirePermission } from "@/lib/auth/permissions";
 import { getDb } from "@/lib/db";
 import { testimonials } from "@/lib/db/schema";

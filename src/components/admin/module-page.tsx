@@ -1,7 +1,8 @@
 // Panel CMS genérico: formulario de creación, filtros y lista editable por módulo.
 // Consume: module-queries.ts, cms/actions. Usado por todas las páginas de /admin/(panel).
 
-import { createCMSItem, updateContent, updateContentStatus, deleteContent, type CMSModule, type ManagedContent } from "@/features/cms/actions";
+import { createCMSItem, updateContent, updateContentStatus, deleteContent } from "@/features/cms/actions";
+import type { CMSModule, ManagedContent } from "@/features/cms/schemas";
 import { requirePermission, type Permission } from "@/lib/auth/permissions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

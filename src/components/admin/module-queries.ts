@@ -4,7 +4,7 @@
 import { getDb } from "@/lib/db";
 import { events, liveStreams, posts, resources, sermons, categories as categoriesTable, expenses } from "@/lib/db/schema";
 import { ilike, and, eq, desc } from "drizzle-orm";
-import type { CMSModule } from "@/features/cms/actions";
+import type { CMSModule } from "@/features/cms/schemas";
 
 export type Row = {
   id: string;

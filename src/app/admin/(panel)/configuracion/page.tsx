@@ -1,5 +1,5 @@
 import { eq } from "drizzle-orm";
-import { savePublicSettings } from "@/features/cms/actions";
+import { savePublicSettings } from "@/features/cms/admin-ops-actions";
 import { requirePermission } from "@/lib/auth/permissions";
 import { getDb, isDatabaseConfigured } from "@/lib/db";
 import { siteSettings } from "@/lib/db/schema";

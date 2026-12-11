@@ -1,5 +1,5 @@
 import { desc } from "drizzle-orm";
-import { addGameQuestion, createGame, updateGameStatus } from "@/features/cms/actions";
+import { addGameQuestion, createGame, updateGameStatus } from "@/features/cms/admin-ops-actions";
 import { requirePermission } from "@/lib/auth/permissions";
 import { getDb } from "@/lib/db";
 import { gameQuestions, games } from "@/lib/db/schema";
