@@ -40,7 +40,7 @@ export async function getStoredSettings(): Promise<SettingsValues> {
 export function getFallbackSettings(): SettingsValues {
   const a = siteConfig.donationAccounts;
   return {
-    facebookUrl: siteConfig.facebookUrl ?? "", liveStreamUrl: "", scheduleText: scheduleToText(siteConfig.schedule),
+    facebookUrl: siteConfig.facebookUrl ?? "", youtubeLive: "", youtubeChannelUrl: "", liveStreamUrl: "", scheduleText: scheduleToText(siteConfig.schedule),
     yapeNumber: a.yapeNumber ?? "", plinNumber: a.plinNumber ?? "", holderName: a.holderName ?? "",
     bcpAccount: a.bcpAccount ?? "", bcpCci: a.bcpCci ?? "", interbankAccount: a.interbankAccount ?? "",
     interbankCci: a.interbankCci ?? "", paypalUrl: a.paypalUrl ?? "", internationalCardUrl: a.internationalCardUrl ?? "",
@@ -49,6 +49,9 @@ export function getFallbackSettings(): SettingsValues {
 
 export type PublicSettings = {
   facebookUrl: string | null;
+  /** Channel ID de YouTube («UC…») o URL fija de video. */
+  youtubeLive: string | null;
+  youtubeChannelUrl: string | null;
   liveStreamUrl: string | null;
   schedule: ScheduleItem[];
   donationAccounts: typeof siteConfig.donationAccounts;
@@ -63,6 +66,8 @@ export const getPublicSettings = cache(async (): Promise<PublicSettings> => {
 
   return {
     facebookUrl: pick("facebookUrl"),
+    youtubeLive: pick("youtubeLive"),
+    youtubeChannelUrl: pick("youtubeChannelUrl"),
     liveStreamUrl: pick("liveStreamUrl"),
     schedule: schedule.length ? schedule : siteConfig.schedule,
     donationAccounts: {

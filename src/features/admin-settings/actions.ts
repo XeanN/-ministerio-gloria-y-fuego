@@ -15,6 +15,7 @@ import { settingsSchema } from "./settings-schema";
 import { IMAGE_SLOT_KEYS, IMAGE_SLOTS, imageSettingKey } from "./image-slots";
 import { isR2PublicUrl } from "@/lib/media/r2-public-url";
 import { setAdminNotice } from "@/lib/admin/notice";
+import { normalizeYouTubeLive } from "@/lib/media/live-sources";
 
 type SaveResult = { ok: true } | { ok: false; error: string };
 
@@ -36,7 +37,9 @@ export async function saveSiteSettingsAction(_prev: SaveResult | null, formData:
     imageEntries.push([imageSettingKey(slot), value]);
   }
 
-  const entries: [string, string][] = [...(Object.entries(parsed.data) as [SettingKey, string][]), ...imageEntries];
+  // YouTube: se guarda solo el Channel ID cuando se puede extraer de la URL pegada.
+  const settings = { ...parsed.data, youtubeLive: normalizeYouTubeLive(parsed.data.youtubeLive) ?? "" };
+  const entries: [string, string][] = [...(Object.entries(settings) as [SettingKey, string][]), ...imageEntries];
   const filled = entries.filter(([, value]) => value !== "");
   const cleared = entries.filter(([, value]) => value === "").map(([key]) => key);
 

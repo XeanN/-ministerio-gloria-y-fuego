@@ -2,7 +2,7 @@
 // Sin dependencias (seguro para el cliente). Usado por: settings-schema.ts, lib/content/settings.ts, actions.ts y SettingsForm.tsx.
 
 export type SettingKey =
-  | "facebookUrl" | "liveStreamUrl" | "scheduleText"
+  | "facebookUrl" | "youtubeLive" | "youtubeChannelUrl" | "liveStreamUrl" | "scheduleText"
   | "yapeNumber" | "plinNumber" | "holderName" | "bcpAccount" | "bcpCci"
   | "interbankAccount" | "interbankCci" | "paypalUrl" | "internationalCardUrl";
 
@@ -22,7 +22,9 @@ export const SETTING_GROUPS: Record<SettingField["group"], string> = {
 };
 
 export const SETTING_FIELDS: readonly SettingField[] = [
-  { key: "facebookUrl", label: "Página de Facebook del ministerio", group: "envivo", kind: "url", placeholder: "https://www.facebook.com/...", help: "Se usa en el reproductor de En Vivo y en Prédicas." },
+  { key: "facebookUrl", label: "Facebook Live: página oficial (enlace permanente)", group: "envivo", kind: "url", placeholder: "https://www.facebook.com/...", help: "Reproductor de Facebook en En Vivo y botón «Ver en Facebook Live». No hace falta cambiarlo cada domingo." },
+  { key: "youtubeLive", label: "YouTube Live: Channel ID o enlace del canal", group: "envivo", kind: "text", placeholder: "UCxxxxxxxxxxxxxxxxxxxxxx o https://www.youtube.com/channel/UC...", help: "Con el Channel ID el reproductor muestra siempre la transmisión activa del canal. También acepta un enlace fijo de video." },
+  { key: "youtubeChannelUrl", label: "YouTube: enlace público del canal (opcional)", group: "envivo", kind: "url", placeholder: "https://www.youtube.com/@TuCanal", help: "Botón «Ver en YouTube Live». Si lo dejas vacío se usa el canal del Channel ID." },
   { key: "liveStreamUrl", label: "Enlace directo de la transmisión en vivo", group: "envivo", kind: "url", placeholder: "https://www.youtube.com/... o https://www.facebook.com/...", help: "Botón «Ver transmisión oficial». Si hay una transmisión activa en Transmisiones, tiene prioridad." },
   { key: "scheduleText", label: "Horarios (uno por línea: Día | Hora | Detalle)", group: "horarios", kind: "textarea", placeholder: "Domingos | 9:00 a. m. – 1:00 p. m. | En vivo por Facebook" },
   { key: "yapeNumber", label: "Número Yape", group: "colabora", kind: "text", placeholder: "9XX XXX XXX" },

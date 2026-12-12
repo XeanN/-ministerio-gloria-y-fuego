@@ -3,6 +3,7 @@
 
 import "server-only";
 import { z } from "zod";
+import { normalizeYouTubeLive } from "@/lib/media/live-sources";
 
 function hostIs(url: string, domains: string[]): boolean {
   try {
@@ -20,6 +21,9 @@ const account = z.string().trim().regex(/^[\d\s-]{6,30}$/, "Solo números, espac
 
 export const settingsSchema = z.object({
   facebookUrl: z.union([empty, httpsUrl.refine((v) => hostIs(v, ["facebook.com"]), "Solo enlaces de Facebook.")]),
+  // Se guarda ya normalizado (Channel ID «UC…» o URL fija de video): ver normalizeYouTubeLive en actions.ts.
+  youtubeLive: z.union([empty, z.string().trim().max(200).refine((v) => normalizeYouTubeLive(v) !== null, "Pega el Channel ID (UC…), un enlace /channel/UC… o un enlace fijo de video de YouTube.")]),
+  youtubeChannelUrl: z.union([empty, httpsUrl.refine((v) => hostIs(v, ["youtube.com", "youtu.be"]), "Solo enlaces de YouTube.")]),
   liveStreamUrl: z.union([empty, httpsUrl.refine((v) => hostIs(v, ["facebook.com", "youtube.com", "youtu.be", "fb.watch"]), "Solo enlaces de YouTube o Facebook.")]),
   scheduleText: z.string().trim().max(600),
   yapeNumber: z.union([empty, phone]),

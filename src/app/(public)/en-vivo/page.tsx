@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, Calendar, ExternalLink, Heart, MapPin, Radio, Share2 } from "lucide-react";
-import { FacebookLiveEmbed } from "@/components/media/FacebookLiveEmbed";
+import { ArrowRight, BookOpen, Calendar, Heart, MapPin, Share2 } from "lucide-react";
+import { LiveStreamPlayer } from "@/components/media/live/LiveStreamPlayer";
+import { LiveExternalButtons } from "@/components/media/live/LiveExternalButtons";
+import { facebookLiveSource, youTubeLiveSource, type LiveSource } from "@/lib/media/live-sources";
 import { getLiveStream } from "@/lib/content/public-data";
 import { getPublicSettings } from "@/lib/content/settings";
-import { normalizeVideoEmbedUrl } from "@/lib/content/video";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 import { formatSchedule } from "@/features/admin-settings/fields";
@@ -20,8 +21,13 @@ export const dynamic = "force-dynamic";
 export default async function EnVivoPage() {
   const [settings, liveStream, images] = await Promise.all([getPublicSettings(), getLiveStream(), getSectionImages()]);
   const facebookUrl = settings.facebookUrl ?? siteConfig.facebookUrl;
-  const officialStreamHref = liveStream?.url || settings.liveStreamUrl || facebookUrl || undefined;
-  const normalizedEmbed = liveStream ? normalizeVideoEmbedUrl(liveStream.url) : null;
+  // Prioridad por plataforma: transmisión activa en /admin/transmisiones → enlace permanente de Configuración → enlace directo.
+  const youtube =
+    youTubeLiveSource(liveStream?.url) ??
+    youTubeLiveSource(settings.youtubeLive, settings.youtubeChannelUrl) ??
+    youTubeLiveSource(settings.liveStreamUrl, settings.youtubeChannelUrl);
+  const facebook = facebookLiveSource(liveStream?.url) ?? facebookLiveSource(facebookUrl) ?? facebookLiveSource(settings.liveStreamUrl);
+  const sources = [youtube, facebook].filter((source): source is LiveSource => source !== null);
 
   const livePageUrl = new URL("/en-vivo", siteConfig.url).toString();
   const shareText = encodeURIComponent(
@@ -57,17 +63,10 @@ export default async function EnVivoPage() {
               </p>
             </div>
 
-            {officialStreamHref && (
-              <a
-                href={officialStreamHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-[#1B365D] px-6 text-sm font-semibold text-[#FAF8F5] shadow-[0_12px_30px_-12px_rgba(27,54,93,0.45)] transition hover:-translate-y-0.5 hover:bg-[#284875]"
-              >
-                <Radio className="size-4 text-[#C88A36]" aria-hidden />
-                Facebook Live oficial
-                <ExternalLink className="size-4" aria-hidden />
-              </a>
+            {sources.length > 0 && (
+              <div className="flex shrink-0 flex-wrap gap-3">
+                <LiveExternalButtons sources={sources} tone="light" />
+              </div>
             )}
           </div>
         </div>
@@ -77,25 +76,12 @@ export default async function EnVivoPage() {
       <section aria-label="Reproductor de transmisión en vivo" className="bg-[#FAF8F5] pb-16">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="overflow-hidden rounded-3xl border border-[#1B365D]/15 bg-[#1B365D] p-4 shadow-[0_20px_50px_-15px_rgba(27,54,93,0.28)] sm:p-6">
-            {liveStream && !liveStream.platform.toLowerCase().includes("facebook") && normalizedEmbed ? (
-              <div className="aspect-video overflow-hidden rounded-2xl bg-[#141B24]">
-                <iframe
-                  src={normalizedEmbed}
-                  title={liveStream.title}
-                  className="h-full w-full border-0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                  loading="lazy"
-                />
-              </div>
-            ) : (
-              <FacebookLiveEmbed
-                pageUrl={liveStream?.url || facebookUrl}
-                title={liveStream?.title || "Culto Dominical — Ministerio Gloria y Fuego"}
-                scheduleLabel={formatSchedule(settings.schedule[0])}
-                posterSrc={images.enVivoPoster}
-              />
-            )}
+            <LiveStreamPlayer
+              sources={sources}
+              title={liveStream?.title || "Culto Dominical — Ministerio Gloria y Fuego"}
+              scheduleLabel={formatSchedule(settings.schedule[0])}
+              posterSrc={images.enVivoPoster}
+            />
 
             {/* Barra inferior de acciones rápidas */}
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#FAF8F5]/12 bg-[#FAF8F5]/8 p-3.5 backdrop-blur-md sm:px-5">
