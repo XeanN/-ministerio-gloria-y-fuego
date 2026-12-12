@@ -1,5 +1,6 @@
 // Catálogo de imágenes editables de las secciones públicas: clave, etiqueta, sección e imagen actual de respaldo.
-// Sin dependencias (seguro para el cliente). Usado por: lib/content/section-images.ts, actions.ts y SectionImagesFields.tsx.
+// Las claves en site_settings («image:<slot>») no cambian. Media (/admin/imagenes) gestiona MEDIA_SLOT_KEYS y Configuración solo SETTINGS_SLOT_KEYS.
+// Sin dependencias (seguro para el cliente). Usado por: lib/content/section-images.ts, image-entries.ts, SectionImagesFields.tsx y admin-media.
 
 export const IMAGE_SLOTS = {
   heroImage: { label: "Portada (Hero)", page: "Inicio", fallback: "/images/comunidad-gloria-y-fuego.jpeg" },
@@ -46,6 +47,11 @@ export const CURATED_RESOURCE_SLOTS: Record<string, ImageSlot> = {
 export type SectionImages = Record<ImageSlot, string>;
 
 export const IMAGE_SLOT_KEYS = Object.keys(IMAGE_SLOTS) as ImageSlot[];
+
+/** Imágenes que se quedan en /admin/configuracion (datos de colaboración). */
+export const SETTINGS_SLOT_KEYS: ImageSlot[] = ["colaboraQr"];
+/** Imágenes visuales generales del sitio, gestionadas en /admin/imagenes (Media). */
+export const MEDIA_SLOT_KEYS: ImageSlot[] = IMAGE_SLOT_KEYS.filter((slot) => !SETTINGS_SLOT_KEYS.includes(slot));
 
 /** Clave en site_settings y name del input del formulario. */
 export function imageSettingKey(slot: ImageSlot): string {

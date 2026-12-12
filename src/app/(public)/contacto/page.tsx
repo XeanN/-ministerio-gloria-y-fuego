@@ -1,4 +1,5 @@
-import { ArrowUpRight, CalendarDays, Camera, MapPin, MessageCircle, Music2, Navigation, Sparkles } from "lucide-react";
+import { ArrowUpRight, CalendarDays, MapPin, MessageCircle, Navigation, Sparkles } from "lucide-react";
+import { SocialLinks } from "@/components/layout/SocialLinks";
 import { ContactMessageForm } from "@/components/forms/ContactMessageForm";
 import { PendingNote } from "@/components/ui/pending-note";
 import { pageMetadata } from "@/lib/seo";
@@ -21,11 +22,6 @@ export default async function ContactoPage() {
   const mapQuery = siteConfig.address ?? siteConfig.city;
   const wazeUrl = `https://waze.com/ul?q=${encodeURIComponent(mapQuery)}&utm_source=gloria-y-fuego`;
   const whatsapp = whatsappLink("Hola, quisiera más información sobre el Ministerio Gloria y Fuego.");
-  const socials = [
-    { label: "Facebook", href: siteConfig.facebookUrl, icon: MessageCircle },
-    { label: "Instagram", href: siteConfig.instagramUrl, icon: Camera },
-    { label: "TikTok", href: siteConfig.tiktokUrl, icon: Music2 },
-  ].filter((social) => social.href);
 
   return (
     <>
@@ -89,7 +85,7 @@ export default async function ContactoPage() {
             <div className="rounded-3xl border border-[#1B365D]/10 bg-[#FAF8F5] p-6 shadow-[0_10px_40px_-15px_rgba(27,54,93,0.10)] sm:p-7">
               <h2 className="font-serif text-xl font-semibold text-[#1F2421]">Síguenos en redes</h2>
               <div className="mt-4 flex flex-wrap gap-2">
-                {socials.map(({ label, href, icon: Icon }) => href && <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#1B365D]/12 bg-[#F2EFE9] px-4 text-sm font-semibold text-[#1B365D] transition hover:bg-[#EEF3F0]"><Icon className="size-4 text-[#4A6B5D]" aria-hidden="true" />{label}<ArrowUpRight className="size-3.5 text-[#C88A36]" aria-hidden="true" /></a>)}
+                <SocialLinks tone="light" />
               </div>
             </div>
 

@@ -1,4 +1,4 @@
-// Página del panel: configuración centralizada (Facebook, transmisión, horarios y cuentas de /colabora).
+// Página del panel: configuración centralizada (datos del ministerio, transmisión, horarios, cuentas y QR de /colabora). Las imágenes del sitio están en /admin/imagenes.
 // Consume: permissions, lib/content/settings.ts, lib/content/section-images.ts y features/admin-settings/SettingsForm.tsx.
 
 import { SettingsForm } from "@/features/admin-settings/SettingsForm";

@@ -7,7 +7,7 @@ import { useActionState } from "react";
 import { Button } from "@/components/ui/button";
 import { saveSiteSettingsAction } from "./actions";
 import { SETTING_FIELDS, SETTING_GROUPS, type SettingField, type SettingsValues } from "./fields";
-import type { SectionImages } from "./image-slots";
+import { SETTINGS_SLOT_KEYS, type SectionImages } from "./image-slots";
 import { SectionImagesFields } from "./SectionImagesFields";
 
 const controlClass =
@@ -49,7 +49,13 @@ export function SettingsForm({ stored, fallback, images }: { stored: SettingsVal
         </fieldset>
       ))}
 
-      <SectionImagesFields stored={images} />
+      <SectionImagesFields
+        slots={SETTINGS_SLOT_KEYS}
+        stored={images}
+        section="configuracion"
+        title="Colabora"
+        description="Código QR oficial de Yape / Plin que se muestra en /colabora. Las demás imágenes del sitio se gestionan en Media."
+      />
 
       <div className="flex flex-wrap items-center gap-3">
         <Button type="submit" disabled={isPending}>{isPending ? "Guardando…" : "Guardar configuración"}</Button>

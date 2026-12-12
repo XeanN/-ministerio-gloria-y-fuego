@@ -1,5 +1,6 @@
 // Server action para guardar la configuración del sitio en site_settings (vacío = usar site.ts) con auditoría.
-// Consume: db, schema (siteSettings, auditLogs), permissions, fields.ts, image-slots.ts y r2-public-url.
+// Guarda solo sus claves (datos, transmisión y QR de Colabora): no toca las imágenes de /admin/imagenes.
+// Consume: db, schema (siteSettings, auditLogs), permissions, fields.ts, image-slots.ts e image-entries.ts.
 // Usado por: SettingsForm.tsx.
 
 "use server";
@@ -12,8 +13,8 @@ import { formatPgError } from "@/lib/db/pg-errors";
 import { auditLogs, siteSettings } from "@/lib/db/schema";
 import { SETTING_FIELDS, type SettingKey } from "./fields";
 import { settingsSchema } from "./settings-schema";
-import { IMAGE_SLOT_KEYS, IMAGE_SLOTS, imageSettingKey } from "./image-slots";
-import { isR2PublicUrl } from "@/lib/media/r2-public-url";
+import { SETTINGS_SLOT_KEYS } from "./image-slots";
+import { collectImageEntries } from "./image-entries";
 import { setAdminNotice } from "@/lib/admin/notice";
 import { normalizeYouTubeLive } from "@/lib/media/live-sources";
 
@@ -29,13 +30,10 @@ export async function saveSiteSettingsAction(_prev: SaveResult | null, formData:
     return { ok: false, error: `${field?.label ?? "Un campo"}: ${issue?.message ?? "valor no válido"}` };
   }
 
-  // Imágenes de secciones: solo URLs del bucket R2 del ministerio (sin enlaces externos).
-  const imageEntries: [string, string][] = [];
-  for (const slot of IMAGE_SLOT_KEYS) {
-    const value = String(formData.get(imageSettingKey(slot)) ?? "").trim();
-    if (value && !isR2PublicUrl(value)) return { ok: false, error: `${IMAGE_SLOTS[slot].page} · ${IMAGE_SLOTS[slot].label}: la imagen debe subirse desde el panel.` };
-    imageEntries.push([imageSettingKey(slot), value]);
-  }
+  // Solo las imágenes de este formulario (QR de Colabora); las de Media no se tocan.
+  const images = collectImageEntries(formData, SETTINGS_SLOT_KEYS);
+  if (!images.ok) return images;
+  const imageEntries = images.entries;
 
   // YouTube: se guarda solo el Channel ID cuando se puede extraer de la URL pegada.
   const settings = { ...parsed.data, youtubeLive: normalizeYouTubeLive(parsed.data.youtubeLive) ?? "" };

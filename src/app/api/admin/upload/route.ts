@@ -21,6 +21,7 @@ const SECTION_PERMISSION: Record<string, Permission> = {
   predicas: "sermons:manage",
   recursos: "resources:manage",
   configuracion: "settings:manage",
+  imagenes: "settings:manage",
 };
 
 function fail(error: string, status: number) {

@@ -9,7 +9,7 @@ const nav = [
   ["Recursos", "/admin/recursos", "resources:manage"], ["Juegos", "/admin/juegos", "content:manage"], ["Actividades", "/admin/actividades", "content:manage"],
   ["Testimonios", "/admin/testimonios", "content:manage"],
   ["Transmisiones", "/admin/transmisiones", "streams:manage"], ["Peticiones", "/admin/peticiones", "prayer:manage"], ["Miembros", "/admin/miembros", "members:manage"],
-  ["Colaboraciones", "/admin/colaboraciones", "finance:manage"], ["Gastos", "/admin/gastos", "finance:manage"], ["Usuarios", "/admin/usuarios", "users:manage"], ["Configuración", "/admin/configuracion", "settings:manage"],
+  ["Colaboraciones", "/admin/colaboraciones", "finance:manage"], ["Gastos", "/admin/gastos", "finance:manage"], ["Usuarios", "/admin/usuarios", "users:manage"], ["Media", "/admin/imagenes", "settings:manage"], ["Redes sociales", "/admin/redes-sociales", "settings:manage"], ["Configuración", "/admin/configuracion", "settings:manage"],
 ] as const;
 
 export default async function AdminPanelLayout({ children }: Readonly<{ children: React.ReactNode }>) {

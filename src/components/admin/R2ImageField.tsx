@@ -13,7 +13,7 @@ type Props = {
   name: string;
   label: string;
   /** Carpeta del bucket; define el permiso necesario en /api/admin/upload. */
-  section: "contenido" | "actividades" | "predicas" | "recursos" | "configuracion";
+  section: "contenido" | "actividades" | "predicas" | "recursos" | "configuracion" | "imagenes";
   defaultValue?: string | null;
   /** Imagen que se muestra cuando el campo está vacío (respaldo actual del sitio). */
   fallbackSrc?: string;

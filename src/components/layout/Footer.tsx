@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { ArrowUpRight, Calendar, Heart, MapPin, Phone } from "lucide-react";
+import { Calendar, Heart, MapPin, Phone } from "lucide-react";
 import { getPublicSchedule } from "@/lib/content/settings";
 import { siteConfig, whatsappLink } from "@/lib/site";
 import { Logo } from "./Logo";
+import { SocialLinks } from "./SocialLinks";
 
 const footerGroups = [
   {
@@ -115,28 +116,7 @@ export async function Footer() {
 
             <div>
               <p className="text-xs font-semibold tracking-[0.16em] text-[#FAF8F5]/60 uppercase">Redes oficiales</p>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {[
-                  { label: "Facebook", href: siteConfig.facebookUrl },
-                  { label: "Instagram", href: siteConfig.instagramUrl },
-                  { label: "TikTok", href: siteConfig.tiktokUrl },
-                ].map(
-                  (social) =>
-                    social.href && (
-                      <li key={social.label}>
-                        <a
-                          href={social.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex min-h-10 items-center gap-1 rounded-full border border-[#FAF8F5]/15 bg-[#FAF8F5]/6 px-3.5 text-xs font-medium text-[#FAF8F5]/85 transition hover:border-[#C88A36]/60 hover:bg-[#C88A36]/20 hover:text-[#FAF8F5]"
-                        >
-                          {social.label}
-                          <ArrowUpRight className="size-3.5 text-[#C88A36]" aria-hidden />
-                        </a>
-                      </li>
-                    ),
-                )}
-              </ul>
+              <SocialLinks className="mt-3" />
             </div>
           </div>
         </div>
