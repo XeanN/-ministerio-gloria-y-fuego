@@ -72,7 +72,7 @@ export function Header() {
     >
       <div
         className={cn(
-          "mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-4 backdrop-blur-md transition-all duration-300 sm:px-6 lg:px-8",
+          "mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-3 px-4 xl:gap-4 backdrop-blur-md transition-all duration-300 sm:px-6 lg:px-8",
           scrolled
             ? "rounded-2xl border border-[#1B365D]/12 bg-[#FAF8F5]/90 shadow-[0_10px_40px_-15px_rgba(27,54,93,0.14)]"
             : "border-b border-[#1B365D]/8 bg-[#FAF8F5]/85",
@@ -91,7 +91,7 @@ export function Header() {
                       href={entry.href}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "inline-flex min-h-11 items-center rounded-full px-3.5 text-sm font-medium transition-colors",
+                        "inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-2.5 text-sm xl:px-3.5 font-medium transition-colors",
                         active
                           ? "bg-[#EEF3F0] font-semibold text-[#1B365D]"
                           : "text-[#1F2421]/80 hover:bg-[#F2EFE9] hover:text-[#1B365D]",
@@ -119,7 +119,7 @@ export function Header() {
                     aria-haspopup="menu"
                     onClick={() => setOpenDropdown((current) => (current === entry.id ? null : entry.id))}
                     className={cn(
-                      "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-sm font-medium transition-colors",
+                      "inline-flex min-h-11 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-sm xl:px-3.5 font-medium transition-colors",
                       activeGroup || isOpen
                         ? "bg-[#EEF3F0] font-semibold text-[#1B365D]"
                         : "text-[#1F2421]/80 hover:bg-[#F2EFE9] hover:text-[#1B365D]",
@@ -170,7 +170,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <Link
             href="/peticiones"
-            className="hidden min-h-11 items-center gap-2 rounded-full bg-[#C88A36] px-5 text-sm font-semibold text-[#FAF8F5] shadow-[0_10px_28px_-10px_rgba(200,138,54,0.65)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#B07628] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#4A6B5D] sm:inline-flex"
+            className="hidden min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-[#C88A36] px-4 text-sm xl:px-5 font-semibold text-[#FAF8F5] shadow-[0_10px_28px_-10px_rgba(200,138,54,0.65)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#B07628] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#4A6B5D] sm:inline-flex"
           >
             <Heart className="size-4" aria-hidden />
             Pedir oración

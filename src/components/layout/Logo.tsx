@@ -15,7 +15,7 @@ export function Logo({ tone = "light" }: LogoProps) {
       </span>
       <span className="min-w-0 leading-tight">
         <span className={`block font-sans text-[9px] font-semibold tracking-[0.2em] ${accentTone} uppercase`}>Ministerio</span>
-        <span className="block font-serif text-base font-semibold tracking-wide sm:text-lg">
+        <span className="block whitespace-nowrap font-serif text-base font-semibold tracking-wide sm:text-lg">
           Gloria <span className={accentTone}>y</span> Fuego
         </span>
       </span>

@@ -61,7 +61,7 @@ export function CommunityBento({ images }: { images: SectionImages }) {
               </p>
               <footer className="mt-6 flex items-center justify-between border-t border-[#FAF8F5]/15 pt-4 text-xs text-[#FAF8F5]/75">
                 <span>Ministerio Gloria y Fuego · Lima</span>
-                <Link href="/peticiones" className="font-semibold text-[#C88A36] hover:underline">
+                <Link href="/peticiones" className="-my-3 inline-flex min-h-11 items-center font-semibold text-[#C88A36] hover:underline">
                   Pedir oración →
                 </Link>
               </footer>
@@ -111,7 +111,7 @@ export function CommunityBento({ images }: { images: SectionImages }) {
             </p>
             <footer className="mt-5 flex items-center justify-between text-xs font-semibold text-[#385448]">
               <span>Mateo 18:20</span>
-              <Link href="/biblia" className="text-[#1B365D] hover:underline">
+              <Link href="/biblia" className="-my-3 inline-flex min-h-11 items-center text-[#1B365D] hover:underline">
                 Leer la Biblia →
               </Link>
             </footer>

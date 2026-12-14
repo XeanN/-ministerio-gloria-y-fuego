@@ -47,7 +47,7 @@ export function CommunityVideoPlayer({ src, poster, title, caption }: CommunityV
   }
 
   return (
-    <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-[#1B365D] shadow-[0_10px_40px_-15px_rgba(27,54,93,0.18)]">
+    <div className="group relative min-h-72 w-full overflow-hidden rounded-3xl sm:aspect-[4/3] sm:min-h-0 bg-[#1B365D] shadow-[0_10px_40px_-15px_rgba(27,54,93,0.18)]">
       {playing ? (
         <video
           src={src}
@@ -56,7 +56,7 @@ export function CommunityVideoPlayer({ src, poster, title, caption }: CommunityV
           autoPlay
           playsInline
           onError={() => setUnavailable(true)}
-          className="size-full object-cover"
+          className="absolute inset-0 size-full object-cover"
           aria-label={title}
         />
       ) : (
@@ -64,7 +64,7 @@ export function CommunityVideoPlayer({ src, poster, title, caption }: CommunityV
           type="button"
           onClick={() => setPlaying(true)}
           aria-label={`Reproducir video: ${title}`}
-          className="relative flex size-full cursor-pointer flex-col justify-between p-5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C88A36] sm:p-6"
+          className="relative flex size-full min-h-72 cursor-pointer flex-col justify-between gap-4 p-5 text-left sm:min-h-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C88A36] sm:p-6"
         >
           <Image
             src={poster}

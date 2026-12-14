@@ -285,7 +285,7 @@ export function BibleReader() {
               <button
                 type="button"
                 onClick={() => { setSearchResults(null); setSearchFeedback(null); }}
-                className={`cursor-pointer text-xs font-semibold ${t.muted} hover:underline`}
+                className={`-my-2 inline-flex min-h-11 cursor-pointer items-center text-xs font-semibold ${t.muted} hover:underline`}
               >
                 Cerrar resultados
               </button>
@@ -394,7 +394,7 @@ export function BibleReader() {
           <button
             type="button"
             onClick={openSelectorModal}
-            className={`cursor-pointer text-xs font-semibold ${t.muted} hover:underline`}
+            className={`-my-2 inline-flex min-h-11 cursor-pointer items-center text-xs font-semibold ${t.muted} hover:underline`}
           >
             {currentBookMeta.name} · Cap. {chapter} de {currentBookMeta.chaptersCount}
           </button>

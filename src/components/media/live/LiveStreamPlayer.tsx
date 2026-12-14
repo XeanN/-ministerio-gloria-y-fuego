@@ -29,7 +29,7 @@ export function LiveStreamPlayer({ sources, title, scheduleLabel, posterSrc }: P
 
   if (!loaded) {
     return (
-      <div className="relative flex aspect-video min-h-[380px] w-full flex-col justify-between overflow-hidden rounded-3xl bg-[#1B365D] p-6 text-[#FAF8F5] sm:p-10">
+      <div className="relative flex min-h-[420px] w-full flex-col justify-between gap-8 md:aspect-video overflow-hidden rounded-3xl bg-[#1B365D] p-6 text-[#FAF8F5] sm:p-10">
         <Image src={posterSrc} unoptimized={isRemoteImage(posterSrc)} alt="Transmisión dominical del Ministerio Gloria y Fuego" fill priority sizes="(max-width: 1024px) 100vw, 70vw" className="object-cover opacity-45" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#1B365D] via-[#1B365D]/65 to-[#1B365D]/35" />
         <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">

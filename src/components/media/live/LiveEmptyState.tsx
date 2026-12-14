@@ -6,7 +6,7 @@ import { Radio } from "lucide-react";
 
 export function LiveEmptyState() {
   return (
-    <div className="relative flex aspect-video min-h-[340px] w-full flex-col items-start justify-center overflow-hidden rounded-3xl bg-[#1B365D] p-7 text-[#FAF8F5] sm:p-10">
+    <div className="relative flex min-h-[340px] w-full flex-col md:aspect-video items-start justify-center overflow-hidden rounded-3xl bg-[#1B365D] p-7 text-[#FAF8F5] sm:p-10">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(200,138,54,0.22),transparent_55%)]" />
       <span className="relative flex size-14 items-center justify-center rounded-full border border-[#C88A36]/40 bg-[#FAF8F5]/8">
         <Radio className="size-6 text-[#C88A36]" aria-hidden />

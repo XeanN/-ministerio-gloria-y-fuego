@@ -95,7 +95,7 @@ export async function Footer() {
                   href={siteConfig.mapsUrl ?? "#"}
                   target={siteConfig.mapsUrl ? "_blank" : undefined}
                   rel={siteConfig.mapsUrl ? "noopener noreferrer" : undefined}
-                  className="mt-4 flex items-start gap-2.5 text-sm leading-6 text-[#FAF8F5]/80 transition hover:text-[#FAF8F5]"
+                  className="mt-2 flex min-h-11 items-start gap-2.5 py-2 text-sm leading-6 text-[#FAF8F5]/80 transition hover:text-[#FAF8F5]"
                 >
                   <MapPin className="mt-1 size-4 shrink-0 text-[#C88A36]" aria-hidden />
                   <span>{siteConfig.address}</span>

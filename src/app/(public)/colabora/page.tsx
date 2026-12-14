@@ -103,7 +103,7 @@ export default async function ColaboraPage() {
             </div>
             <Link
               href="/peticiones"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B365D] hover:underline"
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[#1B365D] hover:underline"
             >
               ¿Necesitas oración sin costo? Escríbenos aquí
               <ArrowRight className="size-4" aria-hidden />
