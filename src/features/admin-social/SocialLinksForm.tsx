@@ -29,8 +29,6 @@ export function SocialLinksForm({ values }: { values: SocialValues }) {
             placeholder={network.placeholder}
             className="mt-2 h-11 w-full rounded-xl border border-[#1B365D]/15 bg-white px-3 text-sm outline-none focus-visible:border-[#4A6B5D] focus-visible:ring-2 focus-visible:ring-[#4A6B5D]/25"
           />
-          {network.key === "facebookUrl" && <p className="mt-1 text-xs text-muted-foreground">También se usa en el reproductor de Facebook de En Vivo.</p>}
-          {network.key === "youtubeChannelUrl" && <p className="mt-1 text-xs text-muted-foreground">Mismo enlace del botón «Ver en YouTube Live» de En Vivo.</p>}
         </div>
       ))}
       <div className="flex flex-wrap items-center gap-3 pt-1">

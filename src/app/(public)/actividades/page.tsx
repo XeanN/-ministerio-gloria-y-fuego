@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getSocialHref } from "@/lib/content/social-links";
 import { ArrowRight, CalendarDays, MapPin, Radio, Sparkles } from "lucide-react";
 import { ActivitiesArchive, type PublicEventItem } from "@/components/community/ActivitiesArchive";
 import { getPastEvents, getUpcomingEvents } from "@/lib/content/public-data";
@@ -29,7 +30,7 @@ function toPublicEvent(item: EventRow): PublicEventItem {
 }
 
 export default async function ActivitiesPage() {
-  const [upcoming, past, [sunday]] = await Promise.all([getUpcomingEvents(), getPastEvents(), getPublicSchedule()]);
+  const [upcoming, past, [sunday], facebookProfile] = await Promise.all([getUpcomingEvents(), getPastEvents(), getPublicSchedule(), getSocialHref("socialFacebookUrl")]);
   const events = upcoming.map(toPublicEvent);
   const pastEvents = past.map(toPublicEvent);
 
@@ -68,7 +69,7 @@ export default async function ActivitiesPage() {
               <p className="relative mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#1B365D]"><CalendarDays className="size-4 text-[#C88A36]" aria-hidden="true" />{sunday?.day ?? "Domingos"} · {sunday?.time ?? "9:00 a. m. – 1:00 p. m."}</p>
               <div className="relative mt-6 flex flex-wrap gap-3">
                 <Link href="/en-vivo" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#4A6B5D] px-5 text-sm font-semibold text-[#FAF8F5] transition hover:bg-[#385448]">Ver transmisión <ArrowRight className="size-4" aria-hidden="true" /></Link>
-                {siteConfig.facebookUrl && <a href={siteConfig.facebookUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#1B365D]/15 bg-[#FAF8F5] px-5 text-sm font-semibold text-[#1B365D] transition hover:bg-[#F2EFE9]">Facebook oficial</a>}
+                {facebookProfile && <a href={facebookProfile} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#1B365D]/15 bg-[#FAF8F5] px-5 text-sm font-semibold text-[#1B365D] transition hover:bg-[#F2EFE9]">Facebook oficial</a>}
               </div>
             </article>
           </div>

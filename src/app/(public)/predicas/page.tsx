@@ -1,9 +1,9 @@
 import { SermonsArchive, type SermonListItem } from "@/components/sermons/SermonsArchive";
+import { getSocialHref } from "@/lib/content/social-links";
 import { getPublishedSermons } from "@/lib/content/public-data";
 import { getPublicSettings } from "@/lib/content/settings";
 import { normalizeVideoEmbedUrl } from "@/lib/content/video";
 import { pageMetadata } from "@/lib/seo";
-import { siteConfig } from "@/lib/site";
 import { formatSchedule } from "@/features/admin-settings/fields";
 import { getSectionImages } from "@/lib/content/section-images";
 
@@ -30,5 +30,5 @@ export default async function SermonsPage() {
     coverUrl: item.coverUrl,
   }));
 
-  return <SermonsArchive sermons={serialized} facebookUrl={settings.facebookUrl ?? siteConfig.facebookUrl} scheduleLabel={formatSchedule(settings.schedule[0])} featuredImage={images.predicasFeatured} visitImage={images.predicasVisit} cardImage={images.predicasCardDefault} />;
+  return <SermonsArchive sermons={serialized} facebookUrl={await getSocialHref("socialFacebookUrl")} scheduleLabel={formatSchedule(settings.schedule[0])} featuredImage={images.predicasFeatured} visitImage={images.predicasVisit} cardImage={images.predicasCardDefault} />;
 }
