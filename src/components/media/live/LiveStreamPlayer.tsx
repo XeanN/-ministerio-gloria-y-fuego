@@ -1,6 +1,7 @@
 "use client";
 // Reproductor de /en-vivo: portada con «Cargar reproductor aquí» + botones externos; al cargar, YouTube Live tiene prioridad
 // (embed permanente del canal, 16:9) y Facebook queda como respaldo con un selector discreto si ambos están configurados.
+// Facebook se muestra en un marco vertical (9:16, centrado) para no recortar las transmisiones hechas desde el celular.
 // El video solo se carga tras el clic del visitante (sin reproducción automática al entrar).
 // Consume: live-sources.ts, LiveExternalButtons, LiveEmptyState, next/image. Usado por: app/(public)/en-vivo/page.tsx.
 
@@ -8,7 +9,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Radio } from "lucide-react";
 import { isRemoteImage } from "@/lib/media/r2-public-url";
-import { isFacebookPagePlugin, type LiveSource } from "@/lib/media/live-sources";
+import { playerFrame, type LiveSource } from "@/lib/media/live-sources";
 import { LiveEmptyState } from "./LiveEmptyState";
 import { LiveExternalButtons } from "./LiveExternalButtons";
 
@@ -59,7 +60,7 @@ export function LiveStreamPlayer({ sources, title, scheduleLabel, posterSrc }: P
     );
   }
 
-  const pagePlugin = isFacebookPagePlugin(current);
+  const frame = playerFrame(current);
   return (
     <div className="space-y-4">
       {sources.length > 1 && (
@@ -78,12 +79,18 @@ export function LiveStreamPlayer({ sources, title, scheduleLabel, posterSrc }: P
           ))}
         </div>
       )}
-      {pagePlugin ? (
+      {frame === "page" ? (
         <div className="mx-auto w-full max-w-[500px] overflow-hidden rounded-2xl border border-[#FAF8F5]/15 bg-[#FAF8F5] shadow-lg">
           <iframe key={current.embedUrl} title={title} src={current.embedUrl} width="500" height="620" className="h-[620px] w-full border-0" allow="autoplay; encrypted-media; picture-in-picture; web-share" />
         </div>
       ) : (
-        <div className="aspect-video w-full overflow-hidden rounded-2xl bg-[#141B24]">
+        <div
+          className={
+            frame === "vertical"
+              ? "mx-auto aspect-[9/16] w-[min(100%,420px,calc(82dvh*9/16))] overflow-hidden rounded-2xl bg-[#141B24] shadow-lg"
+              : "aspect-video w-full overflow-hidden rounded-2xl bg-[#141B24]"
+          }
+        >
           <iframe
             key={current.embedUrl}
             title={title}

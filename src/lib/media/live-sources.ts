@@ -88,3 +88,16 @@ export function facebookLiveSource(pageOrVideoUrl: string | null | undefined): L
 export function isFacebookPagePlugin(source: LiveSource) {
   return source.platform === "facebook" && source.embedUrl.includes("/plugins/page.php");
 }
+
+/**
+ * Marco del reproductor según la plataforma activa:
+ * - "wide": YouTube, 16:9 a todo el ancho.
+ * - "vertical": video/live de Facebook (las transmisiones móviles son verticales), marco alto 9:16 centrado.
+ * - "page": plugin de página de Facebook (línea de tiempo), tamaño fijo 500×620.
+ */
+export type PlayerFrame = "wide" | "vertical" | "page";
+
+export function playerFrame(source: LiveSource): PlayerFrame {
+  if (source.platform !== "facebook") return "wide";
+  return isFacebookPagePlugin(source) ? "page" : "vertical";
+}
