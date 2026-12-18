@@ -26,6 +26,8 @@ export const settingsSchema = z.object({
   youtubeChannelUrl: z.union([empty, httpsUrl.refine((v) => hostIs(v, ["youtube.com", "youtu.be"]), "Solo enlaces de YouTube.")]),
   liveStreamUrl: z.union([empty, httpsUrl.refine((v) => hostIs(v, ["facebook.com", "youtube.com", "youtu.be", "fb.watch"]), "Solo enlaces de YouTube o Facebook.")]),
   scheduleText: z.string().trim().max(600),
+  communityPopup: z.union([empty, z.literal("off")]),
+  whatsappGroupUrl: z.union([empty, httpsUrl.refine((v) => hostIs(v, ["chat.whatsapp.com", "whatsapp.com"]), "Solo enlaces de invitación de WhatsApp (chat.whatsapp.com).")]),
   yapeNumber: z.union([empty, phone]),
   plinNumber: z.union([empty, phone]),
   holderName: z.string().trim().max(120),

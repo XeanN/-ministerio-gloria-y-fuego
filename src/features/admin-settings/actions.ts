@@ -22,7 +22,10 @@ type SaveResult = { ok: true } | { ok: false; error: string };
 
 export async function saveSiteSettingsAction(_prev: SaveResult | null, formData: FormData): Promise<SaveResult> {
   const actor = await requirePermission("settings:manage");
-  const raw = Object.fromEntries(SETTING_FIELDS.map((f) => [f.key, String(formData.get(f.key) ?? "").trim()]));
+  // Casillas (toggle): marcada = activado (vacío); desmarcada = "off".
+  const raw = Object.fromEntries(
+    SETTING_FIELDS.map((f) => [f.key, f.kind === "toggle" ? (formData.get(f.key) ? "" : "off") : String(formData.get(f.key) ?? "").trim()]),
+  );
   const parsed = settingsSchema.safeParse(raw);
   if (!parsed.success) {
     const issue = parsed.error.issues[0];

@@ -4,13 +4,15 @@
 export type SettingKey =
   | "facebookUrl" | "youtubeLive" | "youtubeChannelUrl" | "liveStreamUrl" | "scheduleText"
   | "yapeNumber" | "plinNumber" | "holderName" | "bcpAccount" | "bcpCci"
-  | "interbankAccount" | "interbankCci" | "paypalUrl" | "internationalCardUrl";
+  | "interbankAccount" | "interbankCci" | "paypalUrl" | "internationalCardUrl"
+  | "communityPopup" | "whatsappGroupUrl";
 
 export type SettingField = {
   key: SettingKey;
   label: string;
-  group: "envivo" | "horarios" | "colabora";
-  kind: "url" | "text" | "textarea";
+  group: "envivo" | "horarios" | "popup" | "colabora";
+  /** toggle: casilla; se guarda "off" solo cuando está desactivada (vacío = activado). */
+  kind: "url" | "text" | "textarea" | "toggle";
   placeholder?: string;
   help?: string;
 };
@@ -18,6 +20,7 @@ export type SettingField = {
 export const SETTING_GROUPS: Record<SettingField["group"], string> = {
   envivo: "Transmisión en vivo",
   horarios: "Horarios de reunión",
+  popup: "Popup de bienvenida",
   colabora: "Cuentas de /colabora",
 };
 
@@ -27,6 +30,8 @@ export const SETTING_FIELDS: readonly SettingField[] = [
   { key: "youtubeChannelUrl", label: "YouTube Live: enlace del botón (opcional)", group: "envivo", kind: "url", placeholder: "https://www.youtube.com/@TuCanal/live", help: "Botón «Ver en YouTube Live». Si lo dejas vacío se usa el canal del Channel ID. El ícono de YouTube del sitio se edita en Redes sociales." },
   { key: "liveStreamUrl", label: "Enlace directo de la transmisión en vivo", group: "envivo", kind: "url", placeholder: "https://www.youtube.com/... o https://www.facebook.com/...", help: "Botón «Ver transmisión oficial». Si hay una transmisión activa en Transmisiones, tiene prioridad." },
   { key: "scheduleText", label: "Horarios (uno por línea: Día | Hora | Detalle)", group: "horarios", kind: "textarea", placeholder: "Domingos | 9:00 a. m. – 1:00 p. m. | En vivo por Facebook" },
+  { key: "communityPopup", label: "Mostrar popup de bienvenida de comunidad", group: "popup", kind: "toggle", help: "Aparece 2,5 s después de entrar al sitio público; si la persona lo cierra no vuelve a mostrarse durante 7 días. La imagen se cambia en Media." },
+  { key: "whatsappGroupUrl", label: "Enlace del grupo de WhatsApp (opcional)", group: "popup", kind: "url", placeholder: "https://chat.whatsapp.com/...", help: "Botón «Unirme a la comunidad». Si lo dejas vacío, el botón lleva a /contacto." },
   { key: "yapeNumber", label: "Número Yape", group: "colabora", kind: "text", placeholder: "9XX XXX XXX" },
   { key: "plinNumber", label: "Número Plin", group: "colabora", kind: "text", placeholder: "9XX XXX XXX" },
   { key: "holderName", label: "Titular de las cuentas", group: "colabora", kind: "text" },

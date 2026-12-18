@@ -44,6 +44,7 @@ export function getFallbackSettings(): SettingsValues {
     yapeNumber: a.yapeNumber ?? "", plinNumber: a.plinNumber ?? "", holderName: a.holderName ?? "",
     bcpAccount: a.bcpAccount ?? "", bcpCci: a.bcpCci ?? "", interbankAccount: a.interbankAccount ?? "",
     interbankCci: a.interbankCci ?? "", paypalUrl: a.paypalUrl ?? "", internationalCardUrl: a.internationalCardUrl ?? "",
+    communityPopup: "", whatsappGroupUrl: "",
   };
 }
 
@@ -54,6 +55,9 @@ export type PublicSettings = {
   youtubeChannelUrl: string | null;
   liveStreamUrl: string | null;
   schedule: ScheduleItem[];
+  /** Popup de bienvenida de comunidad (activado salvo que se guarde "off"). */
+  communityPopup: boolean;
+  whatsappGroupUrl: string | null;
   donationAccounts: typeof siteConfig.donationAccounts;
 };
 
@@ -70,6 +74,8 @@ export const getPublicSettings = cache(async (): Promise<PublicSettings> => {
     youtubeChannelUrl: pick("youtubeChannelUrl"),
     liveStreamUrl: pick("liveStreamUrl"),
     schedule: schedule.length ? schedule : siteConfig.schedule,
+    communityPopup: stored.communityPopup !== "off",
+    whatsappGroupUrl: pick("whatsappGroupUrl"),
     donationAccounts: {
       yapeNumber: pick("yapeNumber"), plinNumber: pick("plinNumber"), holderName: pick("holderName"),
       bcpAccount: pick("bcpAccount"), bcpCci: pick("bcpCci"), interbankAccount: pick("interbankAccount"),

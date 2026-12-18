@@ -15,6 +15,17 @@ const controlClass =
 
 function Field({ field, stored, fallback }: { field: SettingField; stored: string; fallback: string }) {
   const id = `ajuste-${field.key}`;
+  if (field.kind === "toggle") {
+    return (
+      <div className="sm:col-span-2">
+        <label htmlFor={id} className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-medium text-[#1F2421]">
+          <input id={id} name={field.key} type="checkbox" defaultChecked={stored !== "off"} className="size-5 accent-[#4A6B5D]" />
+          {field.label}
+        </label>
+        {field.help && <p className="mt-1 text-xs text-muted-foreground">{field.help}</p>}
+      </div>
+    );
+  }
   return (
     <div className={field.kind === "textarea" ? "sm:col-span-2" : ""}>
       <label htmlFor={id} className="text-sm font-medium text-[#1F2421]">{field.label}</label>

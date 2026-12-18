@@ -30,6 +30,7 @@ export const IMAGE_SLOTS = {
   recursoGuiaOracion: { label: "Destacado: Guía de petición de oración", page: "Recursos", fallback: "/images/WhatsApp Image 2026-11-22 at 3.10.54 PM.jpeg" },
   recursoDevocionales: { label: "Destacado: Devocionales para jóvenes", page: "Recursos", fallback: "/images/WhatsApp Image 2026-11-22 at 3.10.53 PM.jpeg" },
   recursoCultoFamilia: { label: "Destacado: Culto en familia", page: "Recursos", fallback: "/images/comunidad-gloria-y-fuego.jpeg" },
+  popupImage: { label: "Imagen del popup de bienvenida", page: "Popup de bienvenida", fallback: "/images/popup-comunidad.jpg" },
   colaboraQr: { label: "Código QR de Yape / Plin", page: "Colabora", fallback: "" },
 } as const satisfies Record<string, { label: string; page: string; fallback: string }>;
 
